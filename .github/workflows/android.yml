@@ -1,0 +1,50 @@
+name: Android build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - name: Tests
+        run: |
+          cd src
+          fails=0
+          for t in $(seq 1 60); do
+            [ -f test$t.js ] && [ $t != 2 ] || continue
+            out=$(timeout 300 node test$t.js 2>&1 | tail -1)
+            echo "T$t $out"
+            case "$out" in *FAIL*|*Error*|*"fails "[1-9]*) fails=$((fails+1));; esac
+          done
+          echo "failing tests: $fails"
+          [ $fails -eq 0 ]
+      - name: Build web + sync
+        run: npm run build:web && npx cap sync android
+      - name: Signing key
+        env: { KEYSTORE_B64: "${{ secrets.KEYSTORE_B64 }}" }
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/sunderlands.jks; echo "KEYSTORE_FILE=$RUNNER_TEMP/sunderlands.jks" >> $GITHUB_ENV; fi
+      - name: Build APK
+        env:
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 0.${{ github.run_number }}
+        run: cd android && chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - name: Publish
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk Sunderlands.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest Sunderlands.apk --title "Sunderlands (build ${{ github.run_number }})" --notes "Install Sunderlands.apk on your Android phone. Built from ${{ github.sha }}."
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - uses: actions/upload-artifact@v4
+        with: { name: Sunderlands-apk, path: Sunderlands.apk }

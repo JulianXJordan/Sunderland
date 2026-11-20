@@ -1,0 +1,16 @@
+const { X, G, run, flush, assert, els } = require('./harness.js');
+X.boot(); X.startNewGame({ name: 'B', raceI: 6, clsI: 17, seed: 'bossy' });
+G.graceT = 0; G.packs.clear();
+const c1 = G.lair; console.log('chapter', G.chapter, 'lair', Math.round(c1.x), Math.round(c1.z), 'dist', Math.round(Math.hypot(c1.x, c1.z)));
+G.P.pos.set(G.lair.x, 0, G.lair.z + 8); G.P.ch.level = 15; X.addXp(1);
+X.updateExplore(0.1); X.startEncounter(G.bossPack); flush();
+assert(G.state === 'combat', 'boss combat');
+let waves = G.waves.length;
+run(120, () => { G.P.hp = G.P.maxHp; for (const e of G.enemies) if (!e.dead) X.hurt(e, 1e9, G.P); });
+run(10); flush();
+console.log('waves in boss fight', waves, 'state', G.state, 'chapter', G.chapter, 'bossPack', !!G.bossPack);
+const c2 = G.lair; console.log('new lair', Math.round(c2.x), Math.round(c2.z), 'dist', Math.round(Math.hypot(c2.x, c2.z)));
+els.wps = { children: [0,1,2,3,4,5].map(() => ({ classList: { add() {}, remove() {} }, style: {}, firstChild: {}, lastChild: {} })) };
+console.log('waypoints', X.waypointList().map((x) => x.ic + ' ' + x.t).join(' ; '));
+assert(X.waypointList().some((w) => w.ic === '☠'), 'boss waypoint after chapter 2');
+console.log('TEST9 DONE'); process.exit(0);
