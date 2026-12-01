@@ -39,7 +39,7 @@ function cpvBuild() {
   if (CPV.m) { CPV.scene.remove(CPV.m.g); try { disposeGroup(CPV.m.g); } catch (e) {} CPV.m = null; }
   try {
     const m = buildHumanoid(cpvOpts()); m.idle = ({ tank: 'proud', martial: 'proud', arcane: 'scholar', divine: 'devout', shadow: 'wry', nature: 'feral', ranged: 'grim', support: 'cheerful' })[CLASSES[SEL.cls].arch] || 'cheerful'; CPV.m = m; CPV.scene.add(m.g);
-    const h = 2.35 * (RACES[SEL.race].sc || 1);
+    let h = 2.35 * (RACES[SEL.race].sc || 1); try { const oo = cpvOpts(); h = 2.35 * (oo.sc || 1) * bodyType(oo, oo.look || RACE_LOOK[oo.rid] || 'human')[2]; } catch (e) {}
     CPV.cam.position.set(0, h * 0.58, 2.6 + h * 1.75); CPV.cam.lookAt(new THREE.Vector3(0, h * 0.47, 0));
   } catch (e) { CPV.m = null; }
 }
@@ -50,7 +50,7 @@ function cpvFrame(now) {
   const dt = Math.min(0.05, CPV.last ? (now - CPV.last) / 1000 : 0.016); CPV.last = now; CPV.t += dt;
   if (CPV.m) {
     if (!CPV.drag) CPV.yaw += Math.sin(CPV.t * 0.35) * 0.0025; // a slow, gentle sway so the hero reads in 3D
-    CPV.m.g.rotation.y = CPV.yaw;
+    CPV.m.g.rotation.y = CPV.yaw + Math.PI;
     try { animHuman(CPV.m, CPV.t, 0, dt); } catch (e) {}
   }
   try { CPV.r.render(CPV.scene, CPV.cam); } catch (e) {}

@@ -227,9 +227,9 @@ function renderCreate() {
   h += '<div class="sub">' + esc(ARCH[cls.arch].d) + ' Evolves into <b>' + esc(cls.names[1]) + '</b> and then <b>' + esc(cls.names[2]) + '</b>.</div>';
   h += '<p><span class="tag">' + esc(race.pt) + '</span><span class="tag">Weapons: ' + wtypes(cls).map((k) => WPN[k].n).join(' · ') + '</span><span class="tag" style="color:' + EL[cls.el].c + '">' + EL[cls.el].n + ' leaning</span></p>';
   { const bl = bodyList(RACE_LOOK[race.id] || 'human'); SEL.body = (SEL.body || 0) % bl.length; h += '<p id="bodies">Build: ' + bl.map((b, i) => '<button class="chip' + (i === SEL.body ? ' on' : '') + '" data-body="' + i + '">' + BODY[b][0] + '</button>').join('') + '</p>'; }
-  h += '<h3 style="margin-top:8px">Your backstory</h3>';
-  h += ch.text.map((p) => '<p>' + esc(p) + '</p>').join('');
-  h += '<h3 style="margin-top:8px">Monsters of this world</h3><ul>' + ch.fams.map((f) => '<li><b style="color:' + f.acc + '">' + esc(f.name) + '</b> — ' + ABIL_TXT[f.abil] + '</li>').join('') + '</ul>';
+  if (false) {  h += '<h3 style="margin-top:8px">Your backstory</h3>'; }
+  if (false) {  h += ch.text.map((p) => '<p>' + esc(p) + '</p>').join(''); }
+  if (false) {  h += '<h3 style="margin-top:8px">Monsters of this world</h3><ul>' + ch.fams.map((f) => '<li><b style="color:' + f.acc + '">' + esc(f.name) + '</b> — ' + ABIL_TXT[f.abil] + '</li>').join('') + '</ul>'; }
   h += '<h3 style="margin-top:8px">Your skills (unique to this combination)</h3>';
   kit.forEach((s, i) => { h += '<div class="skl"><b style="color:' + EL[s.el].c + '">' + esc(s.name) + ' <span class="tag">Unlocks Lv ' + SLOT_LEVELS[i] + '</span></b>' + esc(skillDesc(s)) + '</div>'; });
   $('preview').innerHTML = h;
