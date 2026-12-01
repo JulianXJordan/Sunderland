@@ -5,7 +5,6 @@
 const GLBA = { st: 'idle', lib: {}, err: null, ms: 0, t0: 0, live: 0 };
 // what each embedded asset is and how it plugs into the game (see art/PIPELINE.md)
 const GLB_ART = {
-  p_column: { kind: 'prop', shadow: true }, // placement: GLB_PK (props section)
   // parked (looked worse than the procedural versions in the in-game comparison, see art/PROGRESS.txt): p_rocks, p_shrub; pilot w_mace/w_sword/w_staff superseded by w_set_*
   p_deadtree: { kind: 'prop', shadow: true, h: 4.2 },
   boar: { kind: 'creature', shape: 'beast', variant: 'boar', lum: 0.157, h: 1.9, wind: 0.45, head: [0, 1.06, -1.15], eyes: [[-0.215, 1.09, -1.5], [0.215, 1.09, -1.5]], eyeR: 0.034, look: ['neck', 'head'], legs: ['fu_L', 'fu_R', 'hu_L', 'hu_R'], tail: 'tail1', walk: 1.25, run: 2.9 },
@@ -29,7 +28,7 @@ function glbBoot() {
   const loader = new THREE.GLTFLoader(); loader.setMeshoptDecoder(V.MeshoptDecoder);
   // props first (chunks are built from them all the time), then creatures of the current chapter, then the rest
   const fams = (G && G.chapterInfo && G.chapterInfo.fams) || [], sh = fams.map((f) => f.shape);
-  const rank = (n) => { const A = GLB_ART[n] || {}; return A.kind === 'prop' || A.kind === 'props' || A.kind === 'weapons' ? 0 : (A.kind === 'creature' && sh.indexOf(A.shape) >= 0) || (A.kind === 'parts' && (sh.indexOf('humanoid') >= 0 || sh.indexOf('brute') >= 0)) ? 1 : 2; };
+  const rank = (n) => { const A = GLB_ART[n] || {}; return A.kind === 'prop' || A.kind === 'props' || A.kind === 'kit' || A.kind === 'weapons' ? 0 : (A.kind === 'creature' && sh.indexOf(A.shape) >= 0) || (A.kind === 'parts' && (sh.indexOf('humanoid') >= 0 || sh.indexOf('brute') >= 0)) ? 1 : 2; };
   GLBA.q = Object.keys(GLB_DATA).filter((n) => GLB_ART[n]).sort((a, b) => rank(a) - rank(b));
   let busy = 0, running = 0, propsLeft = GLBA.q.filter((n) => rank(n) === 0).length;
   const idle = (f) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(f, { timeout: 250 }) : setTimeout(f, 16));
@@ -39,7 +38,7 @@ function glbBoot() {
     const n = GLBA.q.shift(), t = performance.now(); running++;
     try {
       const buf = glbB64(GLB_DATA[n]);
-      loader.parse(buf, '', (gl) => { const t1 = performance.now(); let ok = false; try { GLBA.lib[n] = glbPrep(n, gl); ok = true; } catch (e) { GLBA.err = n + ': ' + e; } const w = performance.now() - t1; busy += w; GLBA.times[n] = [Math.round(GLBA.times[n + '_s'] + w), Math.round(performance.now() - t)]; delete GLBA.times[n + '_s']; running--; if (ok && (GLB_ART[n].kind === 'prop' || GLB_ART[n].kind === 'props' || GLB_ART[n].kind === 'weapons') && --propsLeft === 0) glbRefresh(); idle(next); },
+      loader.parse(buf, '', (gl) => { const t1 = performance.now(); let ok = false; try { GLBA.lib[n] = glbPrep(n, gl); ok = true; } catch (e) { GLBA.err = n + ': ' + e; } const w = performance.now() - t1; busy += w; GLBA.times[n] = [Math.round(GLBA.times[n + '_s'] + w), Math.round(performance.now() - t)]; delete GLBA.times[n + '_s']; running--; if (ok && (GLB_ART[n].kind === 'prop' || GLB_ART[n].kind === 'props' || GLB_ART[n].kind === 'kit' || GLB_ART[n].kind === 'weapons') && --propsLeft === 0) glbRefresh(); idle(next); },
         (e) => { GLBA.err = n + ': ' + (e && e.message); running--; idle(next); });
       const sync = performance.now() - t; busy += sync; GLBA.times[n + '_s'] = sync;
     } catch (e) { GLBA.err = n + ': ' + e; running--; idle(next); }
@@ -51,6 +50,7 @@ function glbBoot() {
 // one-time fix-ups of a decoded asset: cut-out fur/leaf materials, tint mask attribute, shadows
 function glbPrep(name, gl) {
   const A = GLB_ART[name], root = gl.scene || gl.scenes[0];
+  if (A.kind === 'kit') return glbKitPrep(name, A, root);
   root.traverse((o) => {
     if (!o.isMesh) return;
     o.castShadow = true; o.receiveShadow = false; o.frustumCulled = !o.isSkinnedMesh;
@@ -118,6 +118,7 @@ function glbRefresh() {
   if (!glbOn() || typeof G === 'undefined' || !G.P) return;
   try { if (G.P.ch && typeof buildViewmodel === 'function') buildViewmodel(); } catch (e) {}
   try { if (G.state === 'explore' && !G.inArena && typeof clearChunks === 'function') clearChunks(); } catch (e) {}
+  try { if (G.state === 'explore' && !G.inArena && typeof clearGates === 'function') clearGates(); } catch (e) {} // dungeon gates are stateless: rebuilt next update with the kit gate
 }
 // ===== creatures =====
 const GLB_V3 = typeof THREE !== 'undefined' && THREE.Vector3 ? [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] : [];
@@ -319,7 +320,15 @@ const GLB_OBJ = {}; // object name -> { set, meshes: [{ geo, mat, rel }], lod: s
 // p80 xk(s)); n/spread: a row of n; tint(): target colour (hex) for the masked texels; tree: { tile: { obj, tint } } sprite trees.
 // layout(k, h): [[obj, x, y, z, yaw, scale]] several pieces in the prop's frame. keep(item): procedural parts to keep.
 const GLB_PK = {
-  xp_columns: { obj: 'p_column', s: 1.0, n: 3, spread: 2.2 },
+  xp_columns: { obj: 's_column', man: 1, layout: () => [['s_column', -2.2, 0, 0, 0.3, 1], ['s_column_b', 0, 0, 0, 1.1, 1], ['s_column', 2.2, 0, 0, 2.0, 0.88], ['s_drum', 0.4, 0, 1.5, 0.3, 1], ['s_drum', -1.4, 0, 1.7, -0.5, 0.7]] },
+  xp_ruinarch: { obj: 's_arch', man: 1, s: 1.15, yawOf: () => 0, objOf: (L) => (typeof xgArch === 'function' && L.some((it) => it.geo === xgArch(true)) ? 's_arch_b' : 's_arch') },
+  xp_shrine: { obj: 's_shrine', man: 1 },
+  xp_runestone: { obj: 's_runestone', man: 1, s: 1.1, yawOf: () => 1, keep: (it, i) => i > 0 }, // the painted bands stay on the carved face
+  xp_dolmen: { obj: 's_dolmen' },
+  xp_well: { obj: 's_well', man: 1 },
+  xp_signpost: { obj: 's_signpost', man: 1 },
+  xp_tomb: { obj: 's_tomb', man: 1, s: 1.15 },
+  xp_stonelantern: { obj: 's_lantern', man: 1, yawOf: (L) => L.findIndex((it) => it.c && it.c[0] > 0.9 && it.c[1] > 0.7), keep: (it) => !!(it.c && it.c[0] > 0.9 && it.c[1] > 0.7) }, // lit panes stay
   cf_deadtree: { obj: 'p_deadtree', s: 1.0 },
   dead: { tree: { dead: { obj: 'p_deadtree' } } },
   oak: { tree: { oak: { obj: 't_oak', tint: '#4b6e37' }, autumn: { obj: 't_oak', tint: '#c0552a' }, blossom: { obj: 't_oak', tint: '#e4e2dc' } } }, // the jungle/swamp tile stays painted
@@ -414,7 +423,7 @@ function glbPlace(kind, P, r, x, y, z, s) {
   } else {
     const n = P.n || 1;
     for (let i = 0; i < n; i++) {
-      const obj = P.alt ? P.alt[(h >> (3 + i)) % P.alt.length] : P.obj; if (!glbObjReady(obj)) return r;
+      const obj = P.objOf ? P.objOf(r.items) : P.alt ? P.alt[(h >> (3 + i)) % P.alt.length] : P.obj; if (!glbObjReady(obj)) return r;
       const o = n > 1 ? (i - (n - 1) / 2) * (P.spread || 2) * s : 0, k = k0 * (n > 1 ? 0.85 + ((h >> (i * 3)) % 7) * 0.05 : 0.9 + (h >> 5) % 5 * 0.05);
       const px = x + Math.cos(yaw) * o, pz = z - Math.sin(yaw) * o, py = (n > 1 ? groundY(px, pz) : y) + (P.dy || 0) * k;
       out.push(glbMarkItem(obj, px, py, pz, yaw + i * 1.7, k, tint, [jv, jv, jv]));
@@ -431,6 +440,8 @@ const GLB_LODS = [], GLB_TREES = [];
   propMesh = function (items, town) {
     let marks = null, rest = items;
     if (GLB_HB && glbOn()) { try { rest = glbHarborItems(items); } catch (e) { GLBA.err = 'harbour: ' + e; rest = items; } }
+    if (GLB_CITY && glbOn()) { try { rest = glbCityItems(rest); } catch (e) { GLBA.err = 'city: ' + e; } }
+    if (GLB_GATE && glbOn()) { try { rest = glbGateItems(rest); } catch (e) { GLBA.err = 'gate: ' + e; } }
     for (const it of rest) if (it.geo && it.geo.isGlbMark) { marks = []; break; }
     if (marks) { const keep = []; for (const it of rest) (it.geo && it.geo.isGlbMark ? marks : keep).push(it); rest = keep; }
     const res = pm(rest, town);
@@ -610,7 +621,85 @@ if (typeof manorItems === 'function') {
     return r;
   };
 }
-// city walls / towers: parked (see art/PROGRESS.txt batch 4); buildCity's houses and halls go through manorItems above.
+// dungeon gates (p14 buildGate): the two pylons, lintel and caps become the k_gate kit piece (portal, beam, spikes and ramp stay)
+let GLB_GATE = 0;
+if (typeof buildGate === 'function') { const bg = buildGate; buildGate = function () { GLB_GATE++; try { return bg.apply(this, arguments); } finally { GLB_GATE--; } }; }
+function glbGateItems(items) {
+  if (!GLB_KITG.k_gate) { glbNeed('k_set'); return items; }
+  const P = new THREE.Vector3(), Q = new THREE.Quaternion(), Sc = new THREE.Vector3(), near = (a, b) => Math.abs(a - b) < 0.02;
+  const pyl = items.filter((it) => it.geo === GEO.box && it.m && (it.m.decompose(P, Q, Sc), near(Sc.x, 2.6) && near(Sc.y, 10)));
+  if (pyl.length !== 2) return items;
+  const a = new THREE.Vector3().setFromMatrixPosition(pyl[0].m), b = new THREE.Vector3().setFromMatrixPosition(pyl[1].m), c = a.clone().add(b).multiplyScalar(0.5);
+  const out = [glbKitItem('k_gate', c.x, c.y - 5, c.z, Math.atan2(-(b.z - a.z), b.x - a.x), 1, pyl[0].c)];
+  for (const it of items) {
+    if (it.m && (it.geo === GEO.box || it.geo === GEO.cone4)) { it.m.decompose(P, Q, Sc); if ((it.geo === GEO.box && ((near(Sc.x, 2.6) && near(Sc.y, 10)) || (near(Sc.x, 13.6) && near(Sc.y, 2.2)))) || (it.geo === GEO.cone4 && near(Sc.x, 3) && near(Sc.y, 3))) continue; }
+    out.push(it);
+  }
+  return out;
+}
+// raid houses (p55 houseItems): whole and burning houses get the b_set house (burning ones scorched dark); ruins stay procedural
+if (typeof houseItems === 'function') {
+  const hi0 = houseItems;
+  houseItems = function (items, x, y, z, w, h, d, ry, wall, roof, state, rng) {
+    if (state === 'ruin' || !glbOn() || !glbObjReady('b_body') || !Array.isArray(items)) return hi0.apply(this, arguments);
+    const tmp = [], r = hi0.apply(this, [tmp, x, y, z, w, h, d, ry, wall, roof, state, rng]);
+    try {
+      if (tmp.length !== 3) { for (const it of tmp) items.push(it); return r; }
+      const burn = state === 'burn', k = burn ? 0.5 : 1, rh = Math.max(1.8, d * 0.42), wt = glbKitCol(wall), rt = glbKitCol(roof), j = [k, k * 0.95, k * 0.9];
+      items.push(glbMarkXYZ('b_body', x, y, z, ry + Math.PI, w / B_W0, (h + 0.6) / B_H0, d / B_D0, wt, j));
+      items.push(glbMarkXYZ('b_gable', x, y + h + 0.55, z, ry + Math.PI, w / B_W0, rh / B_RH0, d / B_D0, wt, j));
+      items.push(glbMarkXYZ('b_roof', x, y + h + 0.6, z, ry + Math.PI, w / B_W0, rh / B_RH0, d / B_D0, rt, burn ? [0.35, 0.33, 0.32] : j));
+      items.push(tmp[2]); // the door
+    } catch (e) { GLBA.err = 'houseItems: ' + e; for (const it of tmp) items.push(it); }
+    return r;
+  };
+}
+// ===== kit geometry (batch 5): architecture shipped as plain geometry + a weathering vertex colour, merged like a GEO.box and drawn
+// with the game's own world-space tiling materials (ph 'w' masonry, 'f' shingles, 'p' planks, 'b' bark): crisp on 20 m faces, a few KB.
+const GLB_KITG = {}; // obj -> { geo (float, rgb colour, matrix baked), ph }
+function glbKitPrep(name, A, root) {
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  root.traverse((o) => {
+    if (!o.isMesh) return; let n = o; while (n.parent && n.parent !== root) n = n.parent; const it = A.items[n.name] || A.items[o.name]; if (!it) return;
+    const src = o.geometry, g = new THREE.BufferGeometry(), cnt = src.attributes.position.count;
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(src.attributes.position.array), 3));
+    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(src.attributes.normal.array), 3));
+    const c = src.attributes.color, col = new Float32Array(cnt * 3);
+    for (let i = 0; i < cnt; i++) { col[i * 3] = c ? c.getX(i) : 1; col[i * 3 + 1] = c ? c.getY(i) : 1; col[i * 3 + 2] = c ? c.getZ(i) : 1; }
+    if (c && c.normalized) { const mx = c.array instanceof Uint8Array ? 255 : c.array instanceof Uint16Array ? 65535 : 1; for (let i = 0; i < col.length; i++) col[i] /= mx; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3)); if (src.index) g.setIndex(src.index.clone());
+    g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+    GLB_KITG[n.name] = { geo: g, ph: it.ph || 'w' };
+  });
+  return { name, A, root, clips: {}, vgeo: {} };
+}
+// a merge item for a kit piece: its own colour multiplier times the game's colour (c), in the game's material class
+function glbKitItem(obj, x, y, z, yaw, s, c, ph) {
+  const K = GLB_KITG[obj]; if (!K) return null;
+  const g = K.geo.clone(), a = g.attributes.color.array, cc = typeof c === 'string' ? hexRgb(c) : c || [1, 1, 1];
+  for (let i = 0; i < a.length; i += 3) { a[i] *= cc[0]; a[i + 1] *= cc[1]; a[i + 2] *= cc[2]; }
+  GLB_V.q.setFromAxisAngle(GLB_V.up, yaw);
+  return { geo: g, m: new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), GLB_V.q.clone(), new THREE.Vector3(s, s, s)), c: null, ph: ph || K.ph, kit: 1 };
+}
+// city walls and towers (buildCity): wall boxes 20.8 x 11 x 3 (+ 21.6 x 1.2 x 4 caps), tower cylinders 7 x 19 (+ 8.4 x 6 cones)
+let GLB_CITY = 0;
+if (typeof buildCity === 'function') { const bc = buildCity; buildCity = function () { GLB_CITY++; try { return bc.apply(this, arguments); } finally { GLB_CITY--; } }; }
+function glbCityItems(items) {
+  if (!GLB_KITG.k_cwall) { glbNeed('k_set'); return items; }
+  const P = new THREE.Vector3(), Q = new THREE.Quaternion(), Sc = new THREE.Vector3(), E = new THREE.Euler(), near = (a, b) => Math.abs(a - b) < 0.02, out = [];
+  for (const it of items) {
+    if (!it.m || !it.geo || (it.geo !== GEO.box && it.geo !== GEO.cyl && it.geo !== GEO.cone)) { out.push(it); continue; }
+    it.m.decompose(P, Q, Sc); E.setFromQuaternion(Q, 'YXZ'); let k = null;
+    if (it.geo === GEO.box && near(Sc.x, 20.8) && near(Sc.y, 11) && near(Sc.z, 3)) k = glbKitItem('k_cwall', P.x, P.y - 5.5, P.z, E.y, 1, it.c);
+    else if (it.geo === GEO.box && near(Sc.x, 21.6) && near(Sc.y, 1.2) && near(Sc.z, 4)) continue;
+    else if (it.geo === GEO.cyl && near(Sc.x, 7) && near(Sc.y, 19)) k = glbKitItem('k_tower', P.x, P.y - 9.5, P.z, P.x * 0.37, 1, it.c);
+    else if (it.geo === GEO.cone && near(Sc.x, 8.4) && near(Sc.y, 6)) k = glbKitItem('k_troof', P.x, P.y - 22, P.z, 0, 1, it.c);
+    out.push(k || it);
+  }
+  return out;
+}
+
 
 // ===== humanoid/brute MONSTERS: sculpted heads (m_heads) swapped into the procedural rig's head pivot =====
 // Only buildMonster families (never heroes, companions, NPCs, factions: they call buildHumanoid directly), never uniques or custom looks.
