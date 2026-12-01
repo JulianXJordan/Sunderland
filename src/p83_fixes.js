@@ -27,6 +27,7 @@
     rt(tkey, why);
     try {
       for (const q of (G.quests || []).slice()) {
+        if (q.toTkey === tkey && q.tkey !== tkey) { G.quests = G.quests.filter((x) => x !== q); removeQuestObjects(q); if (G.track === q.id) G.track = G.quests.length ? G.quests[0].id : null; toast(q.toName + ' has fallen —  + q.title +  can no longer be delivered.'); continue; }
         if (q.tkey !== tkey) continue;
         q.tkey = null;
         if (q.ready) { completeQuest(q); toast(q.giver + ' paid you as the town burned.'); }

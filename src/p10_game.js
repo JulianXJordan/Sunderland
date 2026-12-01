@@ -245,9 +245,9 @@ function refreshPlayer(keep) {
 // ----- xp, loot, potions -----
 function addXp(n) {
   const ch = G.P.ch;
-  if (ch.level >= 30) return;
+  if (ch.level >= LEVEL_CAP) return;
   ch.xp += Math.round(n * (1 + (ch.race.p.xp || 0)));
-  while (ch.level < 30 && ch.xp >= xpNeed(ch.level)) {
+  while (ch.level < LEVEL_CAP && ch.xp >= xpNeed(ch.level)) {
     ch.xp -= xpNeed(ch.level);
     const old = className(ch.cls, ch.level);
     ch.level++;
@@ -263,7 +263,7 @@ function addXp(n) {
       buildViewmodel(); G.fKey = '';
     }
   }
-  if (ch.level >= 30) ch.xp = 0;
+  if (ch.level >= LEVEL_CAP) ch.xp = 0;
 }
 function usePotion() {
   const P = G.P;
@@ -323,7 +323,7 @@ function buildViewmodel() {
   const tr = tierOf(ch.level);
   if (tr >= 2) {
     const ec = EL[ch.cls.el].c; G.vmOrbs = [];
-    for (let i = 0; i < (tr >= 3 ? 4 : 2); i++) { const o = mkMesh(GEO.sph, ec, 0.045, 0.045, 0.045, 0, 0, 0, null, ec); g.add(o); G.vmOrbs.push(o); }
+    for (let i = 0; i < (tr >= 4 ? 6 : tr >= 3 ? 4 : 2); i++) { const o = mkMesh(GEO.sph, ec, 0.045, 0.045, 0.045, 0, 0, 0, null, ec); g.add(o); G.vmOrbs.push(o); }
   } else G.vmOrbs = null;
   try {
     let av = document.getElementById('auravig');

@@ -96,7 +96,7 @@ Chronomancer|Timewarden|Lord of Hours|arcane|staff|void|01301`;
 
 const CLASSES = CLS_SRC.split('\n').map((ln, i) => {
   const p = ln.split('|');
-  return { id: 'c' + i, i, names: [p[0], p[1], p[2]], n: p[0], arch: p[3], weapon: p[4], el: p[5], w: p[6].split('').map(Number) };
+  return { id: 'c' + i, i, names: [p[0], p[1], p[2], 'Exalted ' + p[2]], n: p[0], arch: p[3], weapon: p[4], el: p[5], w: p[6].split('').map(Number) };
 });
 
 const NM = {

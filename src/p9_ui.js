@@ -86,7 +86,7 @@ function updateHud() {
   set('hpb', P.hp, P.maxHp); set('mpb', P.mana, P.maxMana); set('stb', P.stam, P.maxStam);
   $('lvn').textContent = 'Lv ' + ch.level + ' ' + className(ch.cls, ch.level);
   $('gold').textContent = G.touch ? G.gold + 'g' : G.gold + 'g  •  H: potions ' + G.potions; // touch: the potion count is on the potion button
-  $('xpb').firstChild.style.width = (ch.level >= 30 ? 100 : (ch.xp / xpNeed(ch.level)) * 100) + '%';
+  $('xpb').firstChild.style.width = (ch.level >= LEVEL_CAP ? 100 : (ch.xp / xpNeed(ch.level)) * 100) + '%';
   const slots = $('skills').children;
   for (let i = 0; i < 5; i++) {
     const sk = P.kit[i], el = slots[i];
@@ -134,10 +134,10 @@ function renderMenu(tab) {
   if (tab === 'char') {
     const t = tierOf(ch.level);
     h += '<div class="cols"><div><h3 style="color:var(--gold)">' + esc(ch.race.n) + ' ' + esc(className(ch.cls, ch.level)) + ' • Level ' + ch.level + '</h3>';
-    h += '<div class="evo">' + ch.cls.names.map((n, i) => (i ? '<b>→</b>' : '') + '<span class="' + (t === i + 1 ? 'on' : '') + '">' + esc(n) + (i ? ' (Lv ' + (i === 1 ? EVO1 : EVO2) + ')' : '') + '</span>').join('') + '</div>';
+    h += '<div class="evo">' + ch.cls.names.map((n, i) => (i ? '<b>→</b>' : '') + '<span class="' + (t === i + 1 ? 'on' : '') + '">' + esc(n) + (i ? ' (Lv ' + [0, EVO1, EVO2, EVO3][i] + ')' : '') + '</span>').join('') + '</div>';
     h += '<p class="hint">' + esc(ARCH[ch.cls.arch].d) + ' Wields: ' + WPN[wtype(ch)].n.toLowerCase() + ' (can use ' + wtypes(ch.cls).map((k) => WPN[k].n.toLowerCase()).join(', ') + ').</p>';
     h += '<p class="hint">' + esc(ch.race.d) + '<br><b style="color:var(--teal)">' + esc(ch.race.pt) + '</b></p>';
-    h += '<p class="hint">Experience ' + ch.xp + ' / ' + (ch.level >= 30 ? 'max' : xpNeed(ch.level)) + '</p></div><div>';
+    h += '<p class="hint">Experience ' + ch.xp + ' / ' + (ch.level >= LEVEL_CAP ? 'max' : xpNeed(ch.level)) + '</p></div><div>';
     h += statRow('Health', Math.round(P.maxHp)) + statRow('Mana', Math.round(P.maxMana)) + statRow('Stamina', Math.round(P.maxStam)) + statRow('Attack power', d.atk.toFixed(1)) + statRow('Defense', d.def.toFixed(1)) + statRow('Crit chance', (d.crit * 100).toFixed(1) + '%') + statRow('Move speed', (d.spd * 100).toFixed(0) + '%');
     ['str', 'dex', 'int', 'wis', 'vit'].forEach((k) => { h += statRow(k.toUpperCase(), d.st[k].toFixed(1)); });
     h += '</div></div>';
@@ -162,7 +162,7 @@ function renderMenu(tab) {
     h += '<div class="skl"><b style="color:#d9a8ff">' + esc(cI.herald.full) + '</b><span class="hint">Waits at ' + esc(cI.herald.lair) + ', recommended level ' + cI.hlv + '+. Follow the beacon of light.</span></div>';
   } else if (tab === 'gear') {
     G.bag = G.bag || [];
-    const row = (it, slot, btns) => '<div class="skl"><span class="hint">' + SLOT_N[slot] + '</span> ' + (it ? '<b style="color:' + itemCol(it) + (it.el ? ';text-shadow:0 0 6px ' + EL[it.el].c : '') + '">' + esc(it.name) + '</b><br><span class="hint">' + esc(itemTip(it)) + '</span>' + (btns || '') : '<span class="hint">— empty —' + (slot === 'weapon' ? ' (worn ' + WPN[ch.cls.weapon].n.toLowerCase() + ', damage ' + (8 + ch.level * 2.2).toFixed(1) + ')' : '') + '</span>') + '</div>';
+    const row = (it, slot, btns) => '<div class="skl"><span class="hint">' + SLOT_N[slot] + '</span> ' + (it ? '<b style="color:' + itemCol(it) + (it.el ? ';text-shadow:0 0 6px ' + EL[it.el].c : '') + '">' + esc(it.name) + '</b><br><span class="hint">' + esc((typeof itemTipBase === 'function' ? itemTipBase : itemTip)(it)) + '</span>' + (typeof afxHtml === 'function' ? afxHtml(it) : '') + (btns || '') : '<span class="hint">— empty —' + (slot === 'weapon' ? ' (worn ' + WPN[ch.cls.weapon].n.toLowerCase() + ', damage ' + (8 + ch.level * 2.2).toFixed(1) + ')' : '') + '</span>') + '</div>';
     h += '<div class="cols"><div><h3>Equipped</h3>' + SLOTS.map((k) => row(equippedOf(ch, k), k)).join('') + '<p class="hint">Your class wields: ' + wtypes(ch.cls).map((k) => WPN[k].n).join(', ') + '. Favoured ' + WPN[ch.cls.weapon].n.toLowerCase() + ' kinds: ' + classVariants(ch.cls).map((i) => WVAR[ch.cls.weapon][i][0]).join(', ') + '.</p></div>';
     h += '<div><h3>Supplies</h3>' + statRow('Gold', G.gold) + statRow('Health potions', G.potions) + statRow('Defence', d.def.toFixed(0)) + statRow('Attack', d.atk.toFixed(0)) + statRow('Crit', (d.crit * 100).toFixed(1) + '%') + '<p><button class="btn alt" data-act="potion">Drink potion (H)</button></p>';
     h += '<h3>Bag (' + G.bag.length + '/' + BAG_MAX + ')</h3>' + (G.bag.length ? '<p><button class="btn alt" data-act="sellall">Sell everything weaker than what you wear</button></p>' : '<p class="hint">Gear that falls from monsters lands here when it is not an upgrade.</p>');
@@ -173,7 +173,7 @@ function renderMenu(tab) {
     h += '</div></div>';
   } else {
     h += '<div class="cols"><div><h3>Game</h3><p><button class="btn" data-act="save">Save game</button></p><p class="hint">The game also saves when you rest at an inn or finish a battle.</p>';
-    h += '<p><button class="btn alt" data-act="lvl">Sandbox: gain a level</button></p><p class="hint">Use this to preview class evolutions (Lv 18 and Lv 28) and unlock more skills.</p><p><button class="btn alt" data-act="mute">' + (G.mute ? 'Unmute' : 'Mute') + ' sound</button></p><p><button class="btn alt" data-act="music">Music: ' + (MUS.on ? 'On' : 'Off') + '</button> <button class="btn alt" data-act="mvol">Volume ' + Math.round(MUS.vol * 100) + '%</button></p><p><button class="btn alt" data-act="voice">Voices: ' + (G.voice === false ? 'Off' : 'On') + '</button></p><p class="hint">People you talk to speak their lines aloud, and your party calls out in battle (uses your device’s built-in speech).</p><p><button class="btn alt" data-act="gfx">Graphics: ' + GFX_N[G.gfx] + '</button></p><p class="hint">Low: no shadows (best for phones). Medium: soft shadows near you. High: sharper shadows and full resolution.</p><p class="hint">The score is composed live from your world seed, the biome, and the state of the fight.</p></div>';
+    h += '<p><button class="btn alt" data-act="lvl">Sandbox: gain a level</button></p><p class="hint">Use this to preview class evolutions (Lv 18, 28 and 45) and unlock more skills.</p><p><button class="btn alt" data-act="godrealm">' + (G.realm ? 'Sandbox: next god (from the Haven)' : 'Sandbox: open the Godrealm portal') + '</button></p><p class="hint">Normally the Sage of Calamity opens it after the 28th calamity falls.</p><p><button class="btn alt" data-act="mute">' + (G.mute ? 'Unmute' : 'Mute') + ' sound</button></p><p><button class="btn alt" data-act="music">Music: ' + (MUS.on ? 'On' : 'Off') + '</button> <button class="btn alt" data-act="mvol">Volume ' + Math.round(MUS.vol * 100) + '%</button></p><p><button class="btn alt" data-act="voice">Voices: ' + (G.voice === false ? 'Off' : 'On') + '</button></p><p class="hint">People you talk to speak their lines aloud, and your party calls out in battle (uses your device’s built-in speech).</p><p><button class="btn alt" data-act="gfx">Graphics: ' + GFX_N[G.gfx] + '</button></p><p class="hint">Low: no shadows (best for phones). Medium: soft shadows near you. High: sharper shadows and full resolution.</p><p class="hint">The score is composed live from your world seed, the biome, and the state of the fight.</p></div>';
     h += '<div><h3>Controls</h3>' + [['Move', 'W A S D'], ['Sprint', 'Shift'], ['Dodge', 'Space'], ['Attack', 'Left click / J'], ['Guard (parry on tap)', 'Right click / K'], ['Skills', '1 2 3 4 5'], ['Talk / interact', 'E'], ['Pick up loot', 'Walk over it'], ['Leave after a battle', 'E'], ['Potion', 'H'], ['Menu', 'Tab'], ['Turn (no mouse lock)', 'Arrow keys'], ['Touch', 'Stick, drag to look, ring buttons']].map((r) => statRow(r[0], r[1])).join('') + '</div></div>';
   }
   b.innerHTML = h;

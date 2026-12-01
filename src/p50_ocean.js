@@ -5,8 +5,9 @@ let OCEAN_KC = null;
 function oceanRaw(x, z) {
   if (!NZ) return -1;
   if (!NZ.o) NZ.o = new Noise(WORLD_SEED + 'o');
-  let o = NZ.o.fbm(x * 0.0007 + 11.3, z * 0.0007 - 7.1, 3);
-  o -= Math.max(0, 1 - Math.hypot(x, z) / 1000) * 0.75; // the land you start on is always land
+  // great oceans, several kilometres across, with a ragged coast (the low frequency makes the seas; the second term the bays and headlands)
+  let o = NZ.o.fbm(x * 0.00026 + 11.3, z * 0.00026 - 7.1, 3) * 1.08 + NZ.o.fbm(x * 0.0021 - 3.7, z * 0.0021 + 5.9, 2) * 0.16;
+  o -= Math.max(0, 1 - Math.hypot(x, z) / 1500) * 0.75; // the land you start on is always land
   if (!OCEAN_KC || OCEAN_KC.s !== WORLD_SEED) { OCEAN_KC = []; OCEAN_KC.s = WORLD_SEED; try { for (const k in kingdomCells()) { const [cx, cz] = k.split(',').map(Number); OCEAN_KC.push([(cx + 0.5) * LM_CELL, (cz + 0.5) * LM_CELL]); } } catch (e) {} }
   for (const [kx, kz] of OCEAN_KC) o -= Math.max(0, 1 - Math.hypot(x - kx, z - kz) / 520) * 0.75;
   return o;
@@ -69,7 +70,10 @@ function dockInfo(t) {
     if (!best || rw < best.rw) best = { a, rw, dx, dz };
   }
   let d = null;
-  if (best) { const { a, rw, dx, dz } = best; d = { a, rw, x0: t.x + dx * (rw - 22), z0: t.z + dz * (rw - 22), x1: t.x + dx * (rw + 26), z1: t.z + dz * (rw + 26), sx: t.x + dx * (rw + 36) - dz * 7, sz: t.z + dz * (rw + 36) + dx * 7, key: t.key, name: t.name }; }
+  if (best) { const { a, rw, dx, dz } = best;
+    // the pier's root sits where the shore is just above the water, not a fixed distance inland (cliffs, flooded flats)
+    let r0 = rw - 22; for (let r = rw - 2; r > rw - 42 && r > 10; r -= 1) { const h = heightAt(t.x + dx * r, t.z + dz * r); if (h >= WL + 0.3 && h <= WL + 2.2) { r0 = r; break; } if (h > WL + 2.2) { r0 = r + 1; break; } }
+    d = { a, rw, x0: t.x + dx * r0, z0: t.z + dz * r0, x1: t.x + dx * (rw + 26), z1: t.z + dz * (rw + 26), sx: t.x + dx * (rw + 36) - dz * 7, sz: t.z + dz * (rw + 36) + dx * 7, key: t.key, name: t.name }; }
   DOCKS.set(t.key, d); return d;
 }
 function isDockTown(t) { return !!dockInfo(t); }
@@ -108,7 +112,7 @@ function shipwrightData(t) { const rng = new RNG(WORLD_SEED + '|sw|' + t.key), r
   putEnvoys = function (put, t, n, angs, rr) {
     pe(put, t, n, angs, rr);
     const d = dockInfo(t); if (!d) return;
-    put(shipwrightData(t), d.a, Math.max(10, d.rw - 26));
+    // (p88) the shipwright now works at the harbour by the pier
   };
   const ue = updateExplore;
   let acc = 0;
@@ -187,7 +191,7 @@ function buildSeaLM(d) {
   const up = updatePlayer;
   updatePlayer = function (dt) {
     const P = G.P, x0 = P.pos.x, z0 = P.pos.z, r = up(dt);
-    if (G.state === 'explore' && !G.sail && heightAt(P.pos.x, P.pos.z) < WL - 2.0 && oceanRaw(P.pos.x, P.pos.z) > 0.1) {
+    if (G.state === 'explore' && !G.sail && heightAt(P.pos.x, P.pos.z) < WL - 2.0 && (oceanRaw(P.pos.x, P.pos.z) > 0.1 || (typeof PIERS !== 'undefined' && [...PIERS.values()].some((L) => L.some((p) => { const dx = P.pos.x - p.x0, dz = P.pos.z - p.z0, a = Math.max(0, Math.min(p.L + 30, dx * p.ux + dz * p.uz)); return Math.hypot(dx - p.ux * a, dz - p.uz * a) < 45; })))) && !(typeof onPier === 'function' && onPier(P.pos.x, P.pos.z) !== null)) {
       P.pos.x = x0; P.pos.z = z0;
       if (!(G._deepT > G.time)) { G._deepT = G.time + 6; toast('The water is too deep to wade. Find a dock town and a shipwright to cross the sea.'); }
     }

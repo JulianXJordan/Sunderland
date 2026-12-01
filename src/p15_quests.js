@@ -42,7 +42,7 @@ function dirText(x, z) {
 }
 function otherTown(loc, rng) {
   const cx = Math.floor(loc.x / CELL), cz = Math.floor(loc.z / CELL), list2 = [];
-  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const t = townInfo(cx + i, cz + j); if (t && t.key !== loc.tkey) list2.push(t); }
+  for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { const t = townInfo(cx + i, cz + j); if (t && t.key !== loc.tkey && !(typeof isRuined === 'function' && isRuined(t.key))) list2.push(t); }
   if (!list2.length) return null;
   list2.sort((a, b) => Math.hypot(a.x - loc.x, a.z - loc.z) - Math.hypot(b.x - loc.x, b.z - loc.z));
   return list2[Math.min(list2.length - 1, rng.int(0, 2))];
@@ -50,7 +50,7 @@ function otherTown(loc, rng) {
 function genQuest(d, n) {
   const rng = new RNG(WORLD_SEED + '|q|' + d.id + '|' + n + '|' + G.chapter);
   const loc = d.loc || { x: 0, z: 0, name: 'here', tkey: '' };
-  const level = clamp(packLevel(loc.x, loc.z) + (G.chapter - 1) * 2, 1, 45);
+  const level = clamp(packLevel(loc.x, loc.z) + (G.chapter - 1) * 2, 1, 70);
   const fams = G.chapterInfo.fams;
   const tier = loc.kind === 'town' ? tierOfKey(loc.tkey) : 1;
   let type;
@@ -245,7 +245,7 @@ function genSpecial(dg, ch) {
   if (sk.mods.length < 3 && pool.length) sk.mods.push(rng.pick(pool));
   if (rooms >= 12 && pool.length > 1) { const rest = pool.filter((m) => !sk.mods.includes(m)); if (rest.length) sk.mods.push(rng.pick(rest)); }
   if (tier > 1) sk = evolveSkill(sk, tier);
-  sk.special = true; sk.src = dg.name; sk.base = base.base; sk.name = T.pre + ' ' + base.base + ['', ' II', ' III'][tier - 1];
+  sk.special = true; sk.src = dg.name; sk.base = base.base; sk.name = T.pre + ' ' + base.base + ['', ' II', ' III', ' IV'][tier - 1];
   return sk;
 }
 function offerSpecial(dg) {

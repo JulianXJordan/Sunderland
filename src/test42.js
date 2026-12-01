@@ -27,7 +27,7 @@ ok(X.heightAt(G.sail.x, G.sail.z) < X.WL - 1, 'still on water');
 // pirates attack
 G.cutsOff = true; G.graceT = 0; X.seaBattle('pirates'); run(1.5);
 ok(G.state === 'combat' && G.arena.shipRects && G.arena.shipRects.length === 4, 'boarding arena: two ships + planks');
-ok(G.waves.length >= 3 && G.waves.length <= 5, 'waves ' + G.waves.length);
+ok(G.waves.length >= 2 && G.waves.length <= 3, 'waves ' + G.waves.length);
 ok(G.allies.some((a) => /Deckhand/.test(a.name)), 'deckhand fights');
 const allN = G.waves.flat(); ok(allN.some((s) => s.hero && s.hero.fid === 'pirate') && G.waves[G.waves.length - 1].some((s) => s.boss), 'pirates and a captain');
 console.log('wave mix', G.waves.map((w) => w.map((s) => s.hero ? (s.boss ? 'CAP' : 'P') : s.fam.name[0]).join('')).join(' / '));

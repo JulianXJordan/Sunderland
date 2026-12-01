@@ -35,11 +35,11 @@ const MODS = {
   echo: { t: 'repeats a moment later' },
 };
 const ABSTRACT = list('Ash,Ruin,Thorns,Silence,Dawn,Mourning,Iron,Embers,Sorrow,Glass,Tempests,Hunger,Oaths,Wolves,Echoes,Vigil');
-const TIER_ADJ = [[], list('Greater,Ascendant,Resounding,Empowered,Honed'), list('Apex,Mythic,Sovereign,Transcendent,Ultimate')];
+const TIER_ADJ = [[], list('Greater,Ascendant,Resounding,Empowered,Honed'), list('Apex,Mythic,Sovereign,Transcendent,Ultimate'), list('Exalted,Godforged,Eternal,Undying,Worldbreaking')];
 const SLOT_LEVELS = [1, 5, 10, 15, 20];
-const EVO1 = 18, EVO2 = 28;
-const tierOf = (lv) => (lv >= EVO2 ? 3 : lv >= EVO1 ? 2 : 1);
-const className = (cls, lv) => cls.names[tierOf(lv) - 1];
+const EVO1 = 18, EVO2 = 28, EVO3 = 45, LEVEL_CAP = 60;
+const tierOf = (lv) => (lv >= EVO3 ? 4 : lv >= EVO2 ? 3 : lv >= EVO1 ? 2 : 1);
+const className = (cls, lv) => cls.names[tierOf(lv) - 1] || ('Exalted ' + cls.names[2]);
 
 function genSkill(rng, race, cls, used, slot) {
   const arch = ARCH[cls.arch];

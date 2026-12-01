@@ -57,8 +57,8 @@ function steerShip(dt) {
   let thr = (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0), turn = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0);
   if (J) { thr += J.y; turn += J.x; }
   thr = clamp(thr, -1, 1); turn = clamp(turn, -1, 1);
-  const top = K.ShiftLeft ? 20 : 15;
-  s.v += thr * 7 * dt; s.v = clamp(s.v, -3, top); if (!thr) s.v *= 1 - dt * 0.35;
+  const top = typeof seaTop === 'function' ? seaTop(s, K.ShiftLeft || s.full) : K.ShiftLeft ? 20 : 15;
+  s.v += thr * 9 * dt; s.v = clamp(s.v, -3, top); if (!thr) s.v *= 1 - dt * 0.35;
   s.yaw -= turn * dt * (0.35 + Math.min(1, Math.abs(s.v) / 10) * 0.6);
   const [fx, fz] = fwdOf(s.yaw), nx = s.x + fx * s.v * dt, nz = s.z + fz * s.v * dt;
   if (heightAt(nx, nz) < WL - 1.3 && heightAt(nx + fx * 6, nz + fz * 6) < WL - 0.8) { s.x = nx; s.z = nz; }
@@ -67,9 +67,9 @@ function steerShip(dt) {
   // whirlpools drag at anything that sails too close
   try { const f = seaFeat(Math.floor(s.x / LM_CELL), Math.floor(s.z / LM_CELL)); if (f && f.kind === 'whirl') { const dx = f.x - s.x, dz = f.z - s.z, dd = Math.hypot(dx, dz), R = (f.r || 30) * 3; if (dd < R && dd > 1) { const pull = (1 - dd / R) * 6 * dt; s.x += (dx / dd) * pull + (-dz / dd) * pull * 0.8; s.z += (dz / dd) * pull + (dx / dd) * pull * 0.8; s.yaw += dt * 0.25 * (1 - dd / R); if (!s.whirlT || G.time - s.whirlT > 12) { s.whirlT = G.time; toast('The whirlpool drags at the hull!'); } } } } catch (e) {}
   const P = G.P; P.pos.set(s.x, WL, s.z); P.yaw = s.yaw; P.mv = 0;
-  s.g.position.set(s.x, WL - 0.2 + Math.sin(G.time * 1.3) * 0.18, s.z); s.g.rotation.set(Math.sin(G.time * 0.9) * 0.025, s.yaw, Math.sin(G.time * 1.1) * 0.045 - turn * 0.04 * Math.min(1, Math.abs(s.v) / 8));
+  if (typeof seaPose === 'function') seaPose(s, turn, dt); else { s.g.position.set(s.x, WL - 0.2 + Math.sin(G.time * 1.3) * 0.18, s.z); s.g.rotation.set(Math.sin(G.time * 0.9) * 0.025, s.yaw, Math.sin(G.time * 1.1) * 0.045 - turn * 0.04 * Math.min(1, Math.abs(s.v) / 8)); }
   for (let i = 0; i < s.crew.length; i++) try { animateModel(s.crew[i], G.time + i, 0, dt); } catch (e) {}
-  if (Math.abs(s.v) > 6 && (G.time * 3 | 0) !== ((G.time - dt) * 3 | 0)) fxSprite({ x: s.x - fx * 8, y: WL + 0.3, z: s.z - fz * 8 }, EL_TILE.tide, 0xd8f0f8, 2.2, 0.8);
+  if (false && Math.abs(s.v) > 6 && (G.time * 3 | 0) !== ((G.time - dt) * 3 | 0)) fxSprite({ x: s.x - fx * 8, y: WL + 0.3, z: s.z - fz * 8 }, EL_TILE.tide, 0xd8f0f8, 2.2, 0.8);
 }
 {
   const up = updatePlayer;
@@ -179,12 +179,12 @@ const SEA_FAM = {
     if (pack.enc !== 'sea') return bw(pack);
     const lv = pack.level, rng = new RNG(hashStr(pack.id)), k = pack.sea;
     if (k === 'pirates') {
-      const n = rng.int(3, 5), waves = [];
+      const n = rng.int(2, 3), waves = [];
       for (let w = 0; w < n; w++) {
         const l = [], sz = 4 + w + rng.int(0, 2);
         for (let i = 0; i < sz; i++) {
           const roll = rng.next();
-          if (roll < 0.55) l.push({ hero: pirateCh(lv, pack.id + 'p' + w + i), level: lv, elite: i === 0 && w > 0, k: w * 20 + i, aff: i === 0 && w > 0 ? rng.pick(AFFIX) : null });
+          if (roll < 0.55) l.push({ hero: pirateCh(lv, pack.id + 'p' + w + i), level: lv, elite: i === 0 && w > 0, k: w * 20 + i, aff: i === 0 && w === n - 1 ? rng.pick(AFFIX.filter((a) => !/brutal/i.test(a.id || a.n || a))) || null : null });
           else if (roll < 0.7) l.push({ fam: SEA_FAM.fish, level: lv, k: w * 20 + i });
           else if (roll < 0.82) l.push({ fam: SEA_FAM.shark, level: lv, k: w * 20 + i });
           else if (roll < 0.92) l.push({ fam: SEA_FAM.parrot, level: lv, k: w * 20 + i });
@@ -361,9 +361,9 @@ function washAshore(lost) {
   if (G.sail) { G.world.remove(G.sail.g); for (const f of G.seaFoes || []) G.world.remove(f.g); G.seaFoes = []; G.sail = null; }
   $('gameover') && $('gameover').classList.add('hidden');
   G.dgRoom = 0; leaveArena();
-  P.down = false; P.dead = false; P.hp = P.maxHp * 0.35; P.mana = P.maxMana * 0.5; P.stam = P.maxStam;
+  P.down = false; P.dead = false; P.hp = P.maxHp * 0.6; P.mana = P.maxMana * 0.5; P.stam = P.maxStam;
   P.pos.set(best.x, 0, best.z); P.pos.y = heightAt(best.x, best.z); G.savedPos = P.pos.clone();
-  G.state = 'explore'; G.graceT = 10; G.curBiome = ''; G.fKey = ''; if (G.vm) G.vm.visible = true; for (const f of G.followers || []) if (f.m) f.m.g.visible = true; syncFollowers(true); updateChunks(P.pos.x, P.pos.z, 40); refreshDocks(); saveGame(); fade(false);
+  G.state = 'explore'; G.graceT = 25; G.curBiome = ''; G.fKey = ''; if (G.vm) G.vm.visible = true; for (const f of G.followers || []) if (f.m) f.m.g.visible = true; syncFollowers(true); updateChunks(P.pos.x, P.pos.z, 40); refreshDocks(); saveGame(); fade(false);
   if (G.cutsOff) { banner('Washed ashore', 'Your ship is lost' + (lost ? ', and ' + lost + ' gold with it' : '') + '.', 4200); return; }
   const gy = heightAt(best.x, best.z);
   playCut([

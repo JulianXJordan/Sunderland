@@ -20,7 +20,7 @@ deathCut = function (a, rec) {
   const hold = () => { B = bodyPose(a); const ct = G.cut; if (ct && ct.hero) { ct.hero.g.position.set(K.x, groundY(K.x, K.z), K.z); ct.hero.g.rotation.y = kyaw; ct.dpose = 'kneel'; } };
   const shots = [];
   // 1. the body, from the far side, low
-  shots.push({ cam: (k) => { B = bodyPose(a); const cx = B.torso.x - B.n.x * side * (2.8 - k * 0.4), cz = B.torso.z - B.n.z * side * (2.8 - k * 0.4); return [cx, B.gy + 1.1, cz, B.torso.x, B.gy + 0.35, B.torso.z]; }, line: a.name + ' crumples to the ground — and this time does not try to rise.', d: 3, fn: () => { if (G.cut) G.cut.dpose = 'stand'; } });
+  shots.push({ cam: (k) => { B = bodyPose(a); const ax = B.head.x - B.torso.x, az = B.head.z - B.torso.z, cx = B.torso.x - B.n.x * side * (4.4 - k * 0.6) - ax * 0.8, cz = B.torso.z - B.n.z * side * (4.4 - k * 0.6) - az * 0.8; return [cx, B.gy + 1.5, cz, B.torso.x, B.gy + 0.45, B.torso.z]; }, line: a.name + ' crumples to the ground — and this time does not try to rise.', d: 3, fn: () => { if (G.cut) G.cut.dpose = 'stand'; } });
   // 2. the hero runs to them: a wide shot that holds both in frame
   const mx = (sx + K.x) / 2, mz = (sz + K.z) / 2, dx = K.x - sx, dz = K.z - sz, L = Math.hypot(dx, dz) || 1, px = -dz / L, pz = dx / L, back = Math.max(6, L * 0.75);
   shots.push({ cam: (k) => {
@@ -29,13 +29,13 @@ deathCut = function (a, rec) {
     return [mx + px * back, B.gy + 2.4, mz + pz * back, lerp(mx, B.torso.x, 0.5), B.gy + 0.9, lerp(mz, B.torso.z, 0.5)];
   }, who: H, line: r.pick(HERO_NO), col: '#ff8a7a', voice: { name: H, race: P.ch.race }, d: 3 });
   // 3. their last words: over the kneeling hero's shoulder, down onto the comrade's face
-  shots.push({ cam: (k) => { hold(); const ox = K.x + (K.x - B.torso.x) * 0.7, oz = K.z + (K.z - B.torso.z) * 0.7; return [lerp(ox, K.x, k * 0.3) + (B.head.x - B.torso.x) * 0.3, B.gy + 1.75 - k * 0.15, lerp(oz, K.z, k * 0.3) + (B.head.z - B.torso.z) * 0.3, B.head.x, B.gy + 0.35, B.head.z]; }, who: a.name, line: rec.words, col: '#9ff0b0', voice: a, d: 5 });
+  shots.push({ cam: (k) => { hold(); const ax = B.head.x - B.torso.x, az = B.head.z - B.torso.z, d = 2.6 - k * 0.3; return [B.head.x - B.n.x * side * d + ax * 0.9, B.gy + 1.25 - k * 0.1, B.head.z - B.n.z * side * d + az * 0.9, lerp(B.head.x, K.x, 0.35), B.gy + 0.55, lerp(B.head.z, K.z, 0.35)]; }, who: a.name, line: rec.words, col: '#9ff0b0', voice: a, d: 5 });
   // 4. the hero, holding them
-  shots.push({ cam: (k) => { hold(); const cx = B.head.x + (B.head.x - B.torso.x) * 1.6 + B.n.x * side * 0.6, cz = B.head.z + (B.head.z - B.torso.z) * 1.6 + B.n.z * side * 0.6; return [cx, B.gy + 1.0 + k * 0.2, cz, K.x, B.gy + 1.05, K.z]; }, who: H, line: r.pick(HERO_GRIEF), col: '#ff8a7a', voice: { name: H, race: P.ch.race }, d: 3.6 });
+  shots.push({ cam: (k) => { hold(); const ax = B.head.x - B.torso.x, az = B.head.z - B.torso.z, cx = B.torso.x - B.n.x * side * (1.9 + k * 0.3) + ax * 0.7, cz = B.torso.z - B.n.z * side * (1.9 + k * 0.3) + az * 0.7; return [cx, B.gy + 1.45, cz, K.x, B.gy + 1.15, K.z]; }, who: H, line: r.pick(HERO_GRIEF), col: '#ff8a7a', voice: { name: H, race: P.ch.race }, d: 3.6 });
   const others = G.allies.filter((x) => x.kind === 'ally' && !x.dead && !x.down && x !== a);
   if (others.length && r.chance(0.75)) { const o = r.pick(others); faceEach([o], B.torso.x, B.torso.z); shots.push({ cam: (k) => { hold(); return camClose(o, 0.5, 2.6)(k); }, who: o.name, line: r.pick([first + '! No…', 'They will pay for this. Every one of them.', 'Get up. Please get up.', 'Not ' + first + '. Anyone but ' + first + '.']), col: '#9ff0b0', voice: o, d: 3 }); }
   // 5. the camera rises away from the two of them
-  shots.push({ cam: (k) => { hold(); const e = k * k * (3 - 2 * k); return [B.torso.x + B.n.x * side * (2 + e * 3), B.gy + 2 + e * 7, B.torso.z + B.n.z * side * (2 + e * 3), B.torso.x, B.gy + 0.4, B.torso.z]; }, line: first + ' is gone.', d: 3.2 });
+  shots.push({ cam: (k) => { hold(); const e = k * k * (3 - 2 * k), ax = B.head.x - B.torso.x, az = B.head.z - B.torso.z; return [B.torso.x + B.n.x * side * (3.2 + e * 5) + ax * (1.2 + e * 1.5), B.gy + 1.3 + e * 2.6, B.torso.z + B.n.z * side * (3.2 + e * 5) + az * (1.2 + e * 1.5), B.torso.x, B.gy + 0.7, B.torso.z]; }, line: first + ' is gone.', d: 3.2 });
   playCut(shots, () => { B = bodyPose(a); banner(a.name + ' has died', 'They will be remembered', 2800); });
 };
 // ----- the funeral: after the battle, at the grave beside the nearest town, the whole party gathered -----
@@ -55,10 +55,11 @@ function townFuneral(dead) {
     const slots = [[-2.3, 1.2], [2.3, 1.2], [-2.6, 2.9], [2.6, 2.9], [-1.4, 4.2], [1.4, 4.2]];
     const mourners = G.party.slice(0, 6).map((c, i) => {
       const w = W(slots[i][0], slots[i][1]), y = heightAt(w.x, w.z); let m = null;
-      try { m = buildHumanoid(heroOpts(c)); m.g.position.set(w.x, y, w.z); m.g.rotation.y = Math.atan2(-(s.x - w.x), -(s.z - w.z)) + Math.PI; G.scene.add(m.g); } catch (e) { m = null; }
+      try { m = buildHumanoid(heroOpts(c)); m.g.position.set(w.x, y, w.z); m.g.rotation.y = Math.atan2(-(s.x - w.x), -(s.z - w.z)); G.scene.add(m.g); } catch (e) { m = null; }
       return { c, m, act: { pos: { x: w.x, y, z: w.z }, h: 2.3 * (c.race.sc || 1), yaw: Math.atan2(-(s.x - w.x), -(s.z - w.z)), name: c.name, hero: c } };
     });
     for (const f of G.followers || []) if (f.m) f.m.g.visible = false;
+    G._cutActors = mourners.map((mo) => mo.act);
     let tt = 0;
     const bow = () => { tt += 1 / 60; for (const mo of mourners) if (mo.m) { try { animateModel(mo.m, tt, 0, 1 / 60); } catch (e) {} if (mo.m.parts && mo.m.parts.head) mo.m.parts.head.rotation.x = 0.45; } };
     const r = CUT_RNG(), names = dead.map((d) => d.name.split(' ')[0]), N = names.join(' and '), tn = rec.tname || 'the town';
@@ -74,6 +75,7 @@ function townFuneral(dead) {
     shots.push({ cam: (k) => { bow(); const e = k * k * (3 - 2 * k), a = rot + Math.PI + 0.4; return [s.x + Math.sin(a) * (6 + e * 18), sy + 3 + e * 12, s.z + Math.cos(a) * (6 + e * 18), lerp(s.x, rec.tx, e * 0.5), sy + 1, lerp(s.z, rec.tz, e * 0.5)]; }, line: 'One by one they lay flowers on the stone. Then the road calls, and they answer it.', d: 4.6 });
     fade(false);
     playCut(shots, () => {
+      G._cutActors = null;
       for (const mo of mourners) if (mo.m && mo.m.g.parent) mo.m.g.parent.remove(mo.m.g);
       for (const f of G.followers || []) if (f.m) f.m.g.visible = true;
       G.fKey = ''; try { syncFollowers(true); } catch (e) {}

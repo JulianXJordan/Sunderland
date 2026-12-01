@@ -25,7 +25,7 @@ ch.level = 5; ch.xp = 0; X.refreshPlayer(true); X.ext().ins = 0;
 X.addXp(1e6); ok(X.ext().ins >= 8, 'insights queued ' + X.ext().ins + ' at Lv ' + ch.level);
 G.noInsights = false; G.state = "explore"; G.dialog = null; G.paused = false; run(0.3);
 ok(G.dialog && G.dialog.special && G.dialog.special.lv === ch.level, 'insight offered at current level');
-click('forget:0'); ok(P.kit[0].lv === ch.level && X.skScale(P.kit[0], ch.level) === 1, 'new skill full strength in slot 1');
+click('forget:0'); click('forgetok:0'); ok(P.kit[0].lv === ch.level && X.skScale(P.kit[0], ch.level) === 1, 'new skill full strength in slot 1');
 const new0 = P.kit[0];
 // the new one is much stronger than the level-1 skill it replaced
 ok(X.skScale(new0, ch.level) > 2 * X.skScale({ lv: 1 }, ch.level), 'replacement is the stronger choice');

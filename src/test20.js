@@ -70,7 +70,7 @@ const seen = new Set(); for (let i = 0; i < 4000; i++) seen.add(X.biomeAt((i % 6
 console.log('biomes', Array.from(seen).join(','));
 ok(seen.size >= 11, 'biome variety ' + seen.size);
 // progression
-ok(X.tierOf(17) === 1 && X.tierOf(18) === 2 && X.tierOf(50) === 3, 'tiers');
+ok(X.tierOf(17) === 1 && X.tierOf(18) === 2 && X.tierOf(30) === 3 && X.tierOf(50) === 4, 'tiers');
 ok(X.SLOT_LEVELS.join() === '1,5,10,15,20', 'slots');
 console.log('fails', fails);
 process.exit(fails ? 1 : 0);

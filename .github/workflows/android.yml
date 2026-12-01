@@ -16,6 +16,8 @@ jobs:
         with: { distribution: temurin, java-version: 21 }
       - uses: android-actions/setup-android@v3
       - run: npm ci
+      - name: Build web + sync
+        run: npm run build:web && npx cap sync android
       - name: Tests
         run: |
           cd src
@@ -28,8 +30,6 @@ jobs:
           done
           echo "failing tests: $fails"
           [ $fails -eq 0 ]
-      - name: Build web + sync
-        run: npm run build:web && npx cap sync android
       - name: Signing key
         env: { KEYSTORE_B64: "${{ secrets.KEYSTORE_B64 }}" }
         run: |
