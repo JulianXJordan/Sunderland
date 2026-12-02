@@ -233,7 +233,7 @@ function dressCloak(ug, F, kit, br) {
   C.add('cloth', GEO.panel, ox, -Lh / 2, 0.06, w, Lh, 0.7, c, 0, Math.PI, 0).add('cloth', GEO.panel, ox, -Lh / 2 + 0.02, 0.03, w * 0.96, Lh * 0.96, 0.7, shade(c, 0.7), 0, Math.PI, 0);
   if (F.cloak === 'tattered') for (let i = 0; i < 7; i++) C.add('cloth', GEO.cone3, ox + (i - 3) * w * 0.14, -Lh - 0.06 - (i % 2) * 0.08, 0.1 + Math.abs(i - 3) * 0.04, 0.14, 0.2 + (i % 3) * 0.06, 0.03, c, Math.PI, 0, 0);
   else C.add('cloth', GEO.box, ox, -Lh + 0.03, 0.1 + 0.08, w * 0.92, 0.04, 0.03, F.trimC === '#c9a24a' ? '#c9a24a' : shade(c, 0.6));
-  C.add('cloth', GEO.cowl, 0, 0.02, -0.18, 0.84 * br, 0.26, 0.56 * br, shade(c, 1.08)).add('metal', GEO.fsph, -0.22 * br, -0.02, -0.4, 0.08, 0.08, 0.05, '#b8a070').add('metal', GEO.fsph, 0.22 * br, -0.02, -0.4, 0.08, 0.08, 0.05, '#b8a070');
+  C.add('cloth', GEO.cowl, 0, -0.03, -0.2, 0.64 * br, 0.34, 0.5 * br, shade(c, 1.08)).add('metal', GEO.fsph, -0.22 * br, -0.02, -0.4, 0.08, 0.08, 0.05, '#b8a070').add('metal', GEO.fsph, 0.22 * br, -0.02, -0.4, 0.08, 0.08, 0.05, '#b8a070');
   ug.add(C.into(g)); return g;
 }
 // ----- the head: masks and mail coifs -----
