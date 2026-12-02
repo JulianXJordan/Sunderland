@@ -697,9 +697,11 @@ const GLB_KTC = new Map();
 function glbKitTint(obj, hex) { // the kit piece with the game colour multiplied in, cached so merge caches keep hitting
   const key = obj + '|' + hex; let g = GLB_KTC.get(key); if (g) return g; const K = GLB_KITG[obj]; if (!K) return null;
   g = K.geo.clone(); const a = g.attributes.color.array, c = typeof hex === 'string' ? hexRgb(hex) : hex; for (let i = 0; i < a.length; i += 3) { a[i] *= c[0]; a[i + 1] *= c[1]; a[i + 2] *= c[2]; }
-  g._pfKeep = 1; if (GLB_KTC.size > 600) GLB_KTC.clear(); GLB_KTC.set(key, g); return g;
+  g._pfKeep = 1; g._kit = 1; if (GLB_KTC.size > 600) GLB_KTC.clear(); GLB_KTC.set(key, g); return g;
 }
-const GLB_SLOTPH = { metal: 'metal', mail: 'mail', leather: 'leather', cloth: 'cloth' };
+const GLB_SLOTPH = { metal: 'metal', mail: 'mail', leather: 'leather', cloth: 'cloth', skin: 'skin', fur: 'fur', hide: 'hide' };
+// kit pieces carry their own baked shading: the body's crease occlusion (which darkens anything close to the body) is skipped for them
+if (typeof creaseShade === 'function') { const cs0 = creaseShade; creaseShade = function (g, it) { if (it && it.geo && it.geo._kit) return; return cs0.apply(this, arguments); }; }
 let GLB_HUM = null; // set while buildHumanoid runs with named gear: { head: {g, look} }
 { // Parts: buffer the adds while a humanoid with named gear is built; at the head's into() drop the procedural headgear and add the named piece
   const P0 = Parts;
@@ -708,11 +710,12 @@ let GLB_HUM = null; // set while buildHumanoid runs with named gear: { head: {g,
     if (GLB_COLLAR) { const add1 = api.add, br = GLB_COLLAR; api.add = function (slot, geo) { if (geo === GEO.cowl && GLB_KITG.cl_collar) { const a = []; glbKitAdd(a, 'cl_collar', arguments[8], br, 1, br); if (a.length) return add1.apply(api, a[0]); } return add1.apply(api, arguments); }; return api; }
     if (!GLB_HUM) return api;
     const rec = [], add0 = api.add, into0 = api.into, H = GLB_HUM;
+    api._rec = rec;
     api.add = function () { rec.push(arguments); return api; };
     api.into = function (parent) {
       try { if (parent && parent.isGroup && Math.abs(parent.position.y - 1.92) < 1e-6 && parent.position.x === 0 && !H.done) { H.done = 1;
         if (H.head) { const n = glbHeadPieces(H, rec); if (n !== null) rec.splice(rec.length - n.drop, n.drop, ...n.add); }
-        glbClassHelm(H, rec); } } catch (e) { GLBA.err = 'helm: ' + e; }
+        glbClassHelm(H, rec); try { glbRaceHead(H, rec); } catch (e) { GLBA.err = 'race: ' + e; } } } catch (e) { GLBA.err = 'helm: ' + e; }
       try { if (H.torso && parent && parent.isGroup && Math.abs(parent.position.y + 0.86) < 1e-6 && !H.tdone) { H.tdone = 1; for (const a of glbTorsoPieces(H)) rec.push(a); } } catch (e) { GLBA.err = 'torso: ' + e; }
       for (const a of rec) add0.apply(api, a);
       return into0.call(api, parent);
@@ -749,6 +752,52 @@ function glbClassHelm(H, rec) {
   }
   rec.splice(i, n, ...add);
 }
+// ===== faces (batch 6b): the painted-face height field gets more form per look (brow ridge and glabella, nose bridge and alae, cheekbones,
+// jaw line); elves finer and higher-cheeked, orcs heavy-browed with a broad nose and a jutting under-jaw, dwarves bulbous-nosed and craggy.
+// Pure geometry (no bytes); FACE_GEO caches per look.
+if (typeof faceParams === 'function' && typeof faceHeight === 'function') {
+  const fp0 = faceParams; faceParams = function (look) { const P = fp0.apply(this, arguments); try { P._look = look; } catch (e) {} return P; };
+  const fh0 = faceHeight;
+  faceHeight = function (x, y, P, b, flat) {
+    let h = fh0.apply(this, arguments); const lk = P && P._look; if (!lk || P.snout || lk === 'undead' || lk === 'crystal') return h;
+    const g = (dx, dy, sx, sy) => Math.exp(-(dx * dx) / (sx * sx) - (dy * dy) / (sy * sy)), ax = Math.abs(x), bY = P.browY || 0.1;
+    const K = { orc: [2.2, 1.6, 0.6, 2.0], giant: [1.8, 1.3, 0.8, 1.6], dwarf: [1.8, 1.4, 1.0, 1.2], elf: [0.6, 0.7, 1.5, 0.6], fey: [0.5, 0.6, 1.4, 0.5], goblin: [1.2, 1.2, 0.8, 0.8], gnome: [1.0, 1.3, 1.0, 0.8] }[lk] || [1, 1, 1, 1];
+    const [kb, kn, kc, kj] = K;
+    h += 0.012 * kb * g(ax - 0.07, y - (bY + 0.005), 0.06, 0.018) - 0.006 * g(x, y - (bY + 0.0), 0.018, 0.03); // brow mounds, glabella
+    h += 0.008 * kn * g(x, y - (bY - 0.06), 0.012 * (lk === 'elf' ? 0.7 : 1.2), 0.05);                          // nose bridge
+    h += 0.01 * kn * g(ax - 0.028 * (lk === 'orc' ? 1.5 : 1), y + 0.07, 0.014 * (lk === 'orc' ? 1.6 : 1), 0.014); // alae
+    if (lk === 'dwarf' || lk === 'gnome') h += 0.02 * g(x, y + 0.06, 0.03, 0.025);                              // bulbous tip
+    h += 0.012 * kc * g(ax - 0.14, y - 0.0, 0.045, 0.03) - 0.006 * kc * g(ax - 0.12, y + 0.07, 0.04, 0.03);     // cheekbones, hollows
+    h += 0.01 * kj * g(ax - 0.12, y + 0.22, 0.05, 0.04) + 0.012 * kj * g(x, y + 0.28, 0.06, 0.03) * (lk === 'orc' ? 1.8 : 1); // jaw angle, chin
+    if (lk === 'elf' || lk === 'fey') h -= 0.008 * g(ax - 0.16, y + 0.2, 0.06, 0.06);                         // a tapering jaw
+    return h;
+  };
+}
+// ===== race detail (batch 6b): sculpted ears, tusks, horns, crests, ruffs, braids, plates, halos in place of the cone/sphere stand-ins
+function glbRaceHead(H, rec) {
+  if (!GLB_KITG.rc_ear) { glbNeed('kr_set'); return; }
+  const lk = H.look, rid = H.rid, skin = H.skin, sh = (c, k) => shade(c, k), add = [], near = (a, b, e) => Math.abs(a - b) < (e || 0.002);
+  const put = (o, col, x, y, z) => glbKitAdd(add, o, col, 1, 1, 1, x, y, z);
+  const swap = (test, mk) => { for (let i = rec.length - 1; i >= 0; i--) { const a = rec[i]; if (test(a)) { const out = []; mk(a, out); rec.splice(i, 1, ...out); } } };
+  const ear = (o) => (a, out) => { glbKitAdd(out, o + (a[2] < 0 ? '_L' : ''), a[8] && typeof a[8] === 'string' ? skin : skin, 1, 1, 1); };
+  const ears = (x, geo) => (a) => a[0] === 'skin' && a[1] === geo && near(Math.abs(a[2]), x);
+  if (lk === 'elf' || lk === 'fey') swap(ears(0.3, GEO.cone), ear('rc_elf_ear'));
+  else if (lk === 'goblin' || lk === 'gnome') swap(ears(0.36, GEO.cone), ear('rc_gob_ear'));
+  else if (lk === 'orc') {
+    swap(ears(0.29, GEO.cone), ear('rc_orc_ear'));
+    let tk = false; swap((a) => (a[0] === 'metal' && ((a[1] === GEO.cone && near(Math.abs(a[2]), 0.11) && near(a[3], -0.16)) || (a[1] === GEO.cone3 && near(Math.abs(a[2]), 0.1) && near(a[3], -0.2)))), (a, out) => { if (!tk) { tk = true; glbKitAdd(out, 'rc_tusk', null, 1, 1, 1); glbKitAdd(out, 'rc_tusk_L', null, 1, 1, 1); } });
+  } else if (['human', 'dwarf', 'halfling', 'giant', 'tiefling'].indexOf(lk) >= 0) swap(ears(0.27, GEO.fsph), ear(rid === 'firbolg' ? 'rc_firbolg_ear' : 'rc_ear'));
+  if (lk === 'tiefling') { const hc = hexRgb('#2a1e1e'); let done = false; swap((a) => a[0] === 'metal' && a[8] && Math.abs((typeof a[8] === 'string' ? hexRgb(a[8]) : a[8])[0] - hc[0]) < 0.004 && Math.abs((typeof a[8] === 'string' ? hexRgb(a[8]) : a[8])[2] - hc[2]) < 0.004, (a, out) => { if (!done) { done = true; glbKitAdd(out, 'rc_tief_horn', H.hornC || '#2a1e1e', 1, 1, 1); glbKitAdd(out, 'rc_tief_horn_L', H.hornC || '#2a1e1e', 1, 1, 1); } }); }
+  if (lk === 'undine') swap((a) => a[0] === 'skin' && a[1] === GEO.cone3 && near(Math.abs(a[2]), 0.28), ear('rc_fins'));
+  if (lk === 'drake') { if (rid === 'saurian') put('rc_sail', sh(skin, 0.8)); else if (rid === 'kobold') put('rc_frill', sh(skin, 0.85)); else { put('rc_crest', sh(skin, 0.55)); put('rc_crest_L', sh(skin, 0.55)); } }
+  if (lk === 'beast' && rid !== 'minotaur') put('rc_ruff', sh(skin, 0.92));
+  if (lk === 'dwarf') put('rc_braid', H.hair || '#6a4a30');
+  if (rid === 'goliath') put('rc_stone', sh(skin, 0.8));
+  if (lk === 'crystal') put('rc_facets', sh(skin, 1.25));
+  if (rid === 'aasimar') put('rc_halo', null, 0, 0.42, 0);
+  if (rid === 'emberkin') put('rc_ember', null);
+  for (const a of add) rec.push(a);
+}
 function glbHeadPieces(H, rec) {
   const g = H.head, L = GLB_HELM[g.t] && GLB_HELM[g.t][g.n]; if (!L) return null;
   for (const o of L) if (!GLB_KITG[o]) { glbNeed('ka_head'); return null; }
@@ -778,7 +827,7 @@ let GLB_COLLAR = 0;
     let br = 1; try { br = (o.broad || 1) * bodyType(o, look)[4]; } catch (e) {}
     let of = null; try { of = outfitFor(Object.assign({}, o), look, br).key; } catch (e) {}
     if (!GLB_KITG.wa10 && (GR.waist || GR.legs || GR.boots || GR.arms)) glbNeed('ka_limb');
-    const prev = GLB_HUM; GLB_HUM = { head: hd ? GR.head : null, torso: to ? GR.torso : null, arms: GR.arms || null, tt: GR.torso ? GR.torso.t : -1, look, br, of, name: o.name, gear: GR };
+    const prev = GLB_HUM; GLB_HUM = { head: hd ? GR.head : null, torso: to ? GR.torso : null, arms: GR.arms || null, tt: GR.torso ? GR.torso.t : -1, look, br, of, name: o.name, gear: GR, rid: o.rid || '', skin: o.skin || '#c89a78', hair: o.hair || null, hornC: o.hornC || null };
     try { return bh1.apply(this, arguments); } finally { GLB_HUM = prev; }
   };
 }
@@ -800,7 +849,7 @@ if (typeof dressTorso === 'function') {
     const tab = F.surcoat && GLB_KITG.to_tabard; let r;
     if (tab) { F.surcoat = false; try { r = dt0.apply(this, arguments); } finally { F.surcoat = true; } } else r = dt0.apply(this, arguments);
     try { const a = [], br = F.br || 1; if (tab) { glbKitAdd(a, 'to_tabard', F.surC, br, 1, br); glbKitAdd(a, 'to_tabard_l', null, br, 1, br); glbKitAdd(a, 'to_emblem', F.emblem || '#c9a24a', br, 1, br); }
-      if (H.gear) for (const x of glbNamed('wa', H.gear.waist, br, 1, br)) a.push(x); for (const x of a) T.add.apply(T, x); } catch (e) { GLBA.err = 'tabard: ' + e; }
+      if (H.gear) for (const x of glbNamed('wa', H.gear.waist, br, 1, br)) a.push(x); if (F.top === 'bare' && GLB_KITG.bd_muscle && ['human', 'elf', 'orc', 'dwarf', 'giant', 'tiefling', 'halfling', 'gnome', 'goblin', 'fey', 'undine'].indexOf(H.look) >= 0) glbKitAdd(a, 'bd_muscle', F.skin, br, 1, br); for (const x of a) T.add.apply(T, x); } catch (e) { GLBA.err = 'tabard: ' + e; }
     return r;
   };
 }
@@ -809,6 +858,11 @@ if (typeof dressArm === 'function') {
   const da0 = dressArm;
   dressArm = function (U, L, F, side, aw, look) {
     const pd = F && F.pauldron, H = GLB_HUM;
+    if (H && GLB_KITG.bd_hand && L && L._rec) { const r1 = glbArmPd2.apply(this, arguments); try { const R = L._rec, i = R.findIndex((x) => x[1] === GEO.hand); if (i >= 0) { const hd = R[i], out = []; glbKitAdd(out, 'bd_hand' + (side < 0 ? '_L' : ''), hd[8], aw / 0.2, aw / 0.2, aw / 0.2); const thumb = R[i + 1] && R[i + 1][1] === GEO.box ? 1 : 0; if (out.length) R.splice(i, 1 + thumb, out[0].map((v, k) => (k === 0 ? hd[0] : v))); } } catch (e) { GLBA.err = 'hand: ' + e; } return r1; }
+    return glbArmPd2.apply(this, arguments);
+  };
+  const glbArmPd2 = function (U, L, F, side, aw, look) {
+    const H = GLB_HUM;
     if (H && H.gear && H.gear.arms) { const r0 = glbArmPd.apply(this, arguments); try { for (const x of glbNamed('ar', H.gear.arms, aw / 0.2, aw / 0.2, aw / 0.2)) L.add.apply(L, x); } catch (e) { GLBA.err = 'arms: ' + e; } return r0; }
     return glbArmPd.apply(this, arguments);
   };
@@ -853,7 +907,9 @@ function glbKitPrep(name, A, root) {
     g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
     { // box-projected UVs (~one texture repeat per 0.4 m): the body slot materials (mail rings, leather, cloth weave) are UV-mapped
       const P = g.attributes.position.array, Nn = g.attributes.normal.array, uv = new Float32Array(cnt * 2), k = 2.5;
+      const cyl = A.kind === 'kit' && /^(bd_|rc_|to_|lg|ar|wa|bt)/.test(n.name); // body-wrapping pieces: one texture turn around, like the game's body lofts
       for (let i = 0; i < cnt; i++) { const ax = Math.abs(Nn[i * 3]), ay = Math.abs(Nn[i * 3 + 1]), az = Math.abs(Nn[i * 3 + 2]), x = P[i * 3] * k, y = P[i * 3 + 1] * k, z = P[i * 3 + 2] * k;
+        if (cyl) { uv[i * 2] = Math.atan2(P[i * 3], P[i * 3 + 2]) / (2 * Math.PI) + 0.5; uv[i * 2 + 1] = P[i * 3 + 1] * 1.6; continue; }
         if (ax >= ay && ax >= az) { uv[i * 2] = z; uv[i * 2 + 1] = y; } else if (ay >= az) { uv[i * 2] = x; uv[i * 2 + 1] = z; } else { uv[i * 2] = x; uv[i * 2 + 1] = y; } }
       g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     }
