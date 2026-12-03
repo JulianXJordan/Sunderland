@@ -6,7 +6,7 @@
 // model untouched. Settings: "Realistic characters (beta)", on by default.
 const RC = {
   st: 'idle', on: true, lib: {}, act: new Set(), cand: [], cap: 12, near: 25, far: 27, err: '',
-  url: { human: 'assets/chars/human_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
+  url: { human_m: 'assets/chars/human_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
 };
 const RC_KEY = 'sunderlands-realchars';
 function rcAvail() {
@@ -59,14 +59,16 @@ function rcPrep(kind, gl) {
 }
 function rcPiece(o) { let p = o; while (p && !/^[hm]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
-const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.831, 0.812, 0.773], pants: [0.533, 0.514, 0.486], hide: [0.353, 0.227, 0.149] }; // hide: the game colour that maps to the authored fur
+const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
+const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
-function rcTintMat(mt, base, hex, key, mul) {
+function rcTintMat(mt, base, hex, key, mul, lum) {
   if (!hex) return mt;
   const k = mt.uuid + '|' + key + '|' + hex; let m = RC_MATS.get(k);
   if (!m) {
     m = mt.clone(); const c = new THREE.Color(hex);
     let r = c.r / base[0], g = c.g / base[1], b = c.b / base[2];
+    if (lum) { const l = Math.min(1.5, Math.max(0.6, (c.r * 0.3 + c.g * 0.59 + c.b * 0.11) / base[0])); r = g = b = l; }
     if (mul) { r *= mul[0]; g *= mul[1]; b *= mul[2]; }
     m.color.setRGB(Math.min(2.2, r), Math.min(2.2, g), Math.min(2.2, b));
     RC_MATS.set(k, m); if (RC_MATS.size > 400) RC_MATS.clear();
@@ -77,12 +79,14 @@ function rcTintMat(mt, base, hex, key, mul) {
 function rcNote(m, o) {
   if (!m || !o || m.shape !== 'humanoid') return;
   const look = o.look || (typeof RACE_LOOK !== 'undefined' && RACE_LOOK[o.rid]) || 'human';
-  const kind = o.rid === 'minotaur' ? 'minotaur' : look === 'human' && !o.robe ? 'human' : null;
+  // body from o.sex (p104); a body with no asset yet (e.g. human_f) simply stays procedural, never the wrong sex
+  const kind = o.rid === 'minotaur' ? 'minotaur' : look === 'human' && !o.robe ? (o.sex === 'f' ? 'human_f' : 'human_m') : null;
   if (!kind) return;
   let F = null; try { F = outfitFor(o, look, 1); } catch (e) {}
   const GR = o.gear || {}, coat = !!(GR.torso && GR.torso.t === 1) || !!o.rcCoat;
   let hair = null; try { hair = hairColour(o); } catch (e) {}
-  m._rc = { kind, coat, skin: o.skin || null, hair, shirt: F ? F.main : o.cloth, pants: F ? F.second : null, inst: null, on: false, seen: 0 };
+  const h = (typeof hashStr === 'function' ? hashStr('rcp|' + (o.name || '') + (o.skin || '')) >>> 0 : 0);
+  m._rc = { kind, coat, skin: o.skin || null, hair, shirt: F ? F.shirt : o.cloth, pants: RC_TROUSERS[h % RC_TROUSERS.length], inst: null, on: false, seen: 0 };
 }
 // ----- one skinned body per humanoid (made on first use, kept for reuse) -----
 function rcMake(m) {
@@ -95,9 +99,9 @@ function rcMake(m) {
     o.castShadow = true; o.frustumCulled = true;
     if (nm === 'skin') o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin');
     else if (nm === 'hair') o.material = rcTintMat(o.material, RC_BASE.hair, S.hair, 'hair');
-    else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // fully covered by jerkin + mail
+    else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt', [0.86, 0.82, 0.74]); o.visible = !S.coat; } // linen, never white // fully covered by jerkin + mail
     else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.pants, 'pants');
-    else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', [0.86, 0.95, 1.12]); // a touch less orange than the flat game colour
+    else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', null, true);
     else if (nm === 'coat' || nm === 'mail') o.visible = S.coat;
   });
   // the exported bodies face +Z; the game's people face -Z: a half-turn pivot above the model (drive maths stays in model space)
