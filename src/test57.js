@@ -19,3 +19,4 @@ ok(G.ext.look && G.ext.look.v === 2 && G.ext.look.bd === 6, 'look saved');
 const o = X.heroOpts(G.P.ch); ok(o.beard === 6 && o.hornK === 5 && o.sc > 1.2, 'hero opts ' + o.beard + ' ' + o.hornK + ' ' + o.sc);
 for (const t of ['body', 'hair', 'face', 'feat']) { require('./harness.js'); }
 console.log('built', built, 'fails', fails);
+{ const { X: X2 } = require('./harness.js'); let f = 0, m = 0; for (let i = 0; i < 200; i++) X2.sexOf({ name: 'N' + i, skin: '#c89a78' }) === 'f' ? f++ : m++; console.log('sex split', f, m); if (f < 70 || m < 70) console.log('FAIL sex split'); }
