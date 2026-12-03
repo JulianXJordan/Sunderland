@@ -11,4 +11,5 @@ cp "$ROOT/node_modules/three/build/three.min.js" "$ROOT/www/three.min.js"
   printf '\n<script>\n'; cat "$ROOT/src/app_shim.js"; printf '\n</script>\n'
   printf '\n</html>\n'
 } > "$ROOT/www/index.html"
+rm -rf "$ROOT/www/assets"; cp -r "$ROOT/src/assets" "$ROOT/www/assets"
 echo "www built: $(wc -c < "$ROOT/www/index.html") bytes"
