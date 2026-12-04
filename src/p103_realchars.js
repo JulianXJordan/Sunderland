@@ -62,6 +62,7 @@ function rcPiece(o) { let p = o; while (p && !/^[hm]_/.test(p.name)) p = p.paren
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
 const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
 const RC_LINEN = ['#5a5040', '#504838', '#564c3c', '#4c4434', '#5a4e40']; // displays as mid-tone undyed linen (~#b8a888) under the game's tone mapping
+const RC_HAIRMUL = [0.8, 0.82, 0.88, 0.45]; // [r, g, b mul, desaturate] // the game's hair colours read orange under its tone mapping: a little darker and cooler
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
 function rcTintMat(mt, base, hex, key, mul, lum) {
@@ -71,7 +72,7 @@ function rcTintMat(mt, base, hex, key, mul, lum) {
     m = mt.clone(); const c = new THREE.Color(hex);
     let r = c.r / base[0], g = c.g / base[1], b = c.b / base[2];
     if (lum) { const l = Math.min(1.5, Math.max(0.6, (c.r * 0.3 + c.g * 0.59 + c.b * 0.11) / base[0])); r = g = b = l; }
-    if (mul) { r *= mul[0]; g *= mul[1]; b *= mul[2]; }
+    if (mul) { r *= mul[0]; g *= mul[1]; b *= mul[2]; if (mul[3]) { const l = (r + g + b) / 3; r += (l - r) * mul[3]; g += (l - g) * mul[3]; b += (l - b) * mul[3]; } }
     m.color.setRGB(Math.min(2.2, r), Math.min(2.2, g), Math.min(2.2, b));
     RC_MATS.set(k, m); if (RC_MATS.size > 400) RC_MATS.clear();
   }
@@ -100,12 +101,13 @@ function rcMake(m) {
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
     if (nm === 'skin') o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin');
-    else if (nm === 'hair') o.material = rcTintMat(o.material, RC_BASE.hair, S.hair, 'hair');
-    else if (nm === 'hairc') { o.material = rcTintMat(o.material, RC_BASE.hairc, S.hair, 'hairc'); o.castShadow = false; } // alpha-tested strand cards
+    else if (nm === 'hair') o.material = rcTintMat(o.material, RC_BASE.hair, S.hair, 'hair', RC_HAIRMUL);
+    else if (nm === 'hairc') { o.material = rcTintMat(o.material, RC_BASE.hairc, S.hair, 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
     else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.pants, 'pants');
     else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', null, true);
     else if (nm === 'coat' || nm === 'mail') o.visible = S.coat;
+    else if (nm === 'bodice') o.visible = !S.coat; // women's plain set: laced bodice over the tunic
   });
   // the exported bodies face +Z; the game's people face -Z: a half-turn pivot above the model (drive maths stays in model space)
   const flip = new THREE.Group(); flip.add(root); flip.rotation.y = 0; flip.name = 'rc_' + S.kind; flip.userData.rc = 1;
