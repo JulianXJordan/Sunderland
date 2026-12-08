@@ -6,7 +6,7 @@
 // model untouched. Settings: "Realistic characters (beta)", on by default.
 const RC = {
   st: 'idle', on: true, lib: {}, act: new Set(), cand: [], cap: 12, near: 25, far: 27, err: '',
-  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
+  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
 };
 const RC_KEY = 'sunderlands-realchars';
 function rcAvail() {
@@ -50,6 +50,10 @@ function rcPrep(kind, gl) {
       if (mt.map) { mt.map.encoding = THREE.LinearEncoding; mt.map.anisotropy = 4; mt.map.needsUpdate = true; }
       if (nm !== 'skin' && nm !== 'eyes' && nm !== 'hide') mt.side = THREE.DoubleSide; // open clothing shells, hair, coat skirt
       if (nm === 'hairc') { mt.alphaTest = 0.5; mt.transparent = false; mt.depthWrite = true; }
+      if (nm === 'halo') { mt.emissive = new THREE.Color(1, 0.85, 0.45); mt.emissiveIntensity = 1.3; }
+      if (RC_FIRE[kind] && nm === 'skin') { mt.emissive = new THREE.Color(1, 1, 1); mt.emissiveMap = mt.map; mt.emissiveIntensity = 1.0; }
+      if (RC_FIRE[kind] && (nm === 'hair' || nm === 'hairc')) { mt.color = new THREE.Color(1, 0.5, 0.18); mt.emissive = new THREE.Color(1, 0.42, 0.1); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.9; }
+      if (nm === 'eyes' && RC_GLOW[kind]) { mt.emissive = new THREE.Color(1, 1, 1); mt.emissiveMap = mt.map; mt.emissiveIntensity = RC_GLOW[kind]; } // glowing eyes (dhampir red, duergar orange)
       mt.envMapIntensity = 0.6; mt.needsUpdate = true;
     }
     const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); g.boundingSphere.radius += 0.6; // arms swing out of the bind pose
@@ -63,6 +67,10 @@ function rcPiece(o) { let p = o; while (p && !/^[hm]_/.test(p.name)) p = p.paren
 const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
 const RC_LINEN = ['#5a5040', '#504838', '#564c3c', '#4c4434', '#5a4e40']; // displays as mid-tone undyed linen (~#b8a888) under the game's tone mapping
 const RC_HAIRMUL = [0.8, 0.82, 0.88, 0.45]; // [r, g, b mul, desaturate] // the game's hair colours read orange under its tone mapping: a little darker and cooler
+// race -> [asset stem, use the human body when this race has no asset for the sex]
+const RC_RACE = { halfelf: ['halfelf', 0], halforc: ['halforc', 0], dhampir: ['dhampir', 0], duergar: ['duergar', 0], aasimar: ['aasimar', 1], emberkin: ['emberkin', 0], firbolg: ['firbolg', 0] };
+const RC_GLOW = { dhampir_m: 0.9, duergar_m: 1.0, aasimar_f: 0.8, emberkin_f: 1.0 };
+const RC_FIRE = { emberkin_f: 1 }; // ember-cracked skin and flame hair: authored colours, self-lit
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
 function rcTintMat(mt, base, hex, key, mul, lum) {
@@ -83,13 +91,17 @@ function rcNote(m, o) {
   if (!m || !o || m.shape !== 'humanoid') return;
   const look = o.look || (typeof RACE_LOOK !== 'undefined' && RACE_LOOK[o.rid]) || 'human';
   // body from o.sex (p104); a body with no asset yet (e.g. human_f) simply stays procedural, never the wrong sex
-  const kind = o.rid === 'minotaur' ? 'minotaur' : look === 'human' && !o.robe ? (o.sex === 'f' ? 'human_f' : 'human_m') : null;
+  const sx = o.sex === 'f' ? 'f' : 'm', race = RC_RACE[o.rid];
+  // candidates in order; the first one with a loaded asset is used (a race without an asset for this sex stays procedural,
+  // except where RC_RACE lists the human body as a fallback)
+  const kinds = o.rid === 'minotaur' ? ['minotaur'] : race ? [race[0] + '_' + sx].concat(race[1] ? ['human_' + sx] : []) : look === 'human' && !o.robe ? ['human_' + sx] : null;
+  const kind = kinds && kinds[0];
   if (!kind) return;
   let F = null; try { F = outfitFor(o, look, 1); } catch (e) {}
-  const GR = o.gear || {}, coat = !!(GR.torso && GR.torso.t === 1) || !!o.rcCoat;
+  const GR = o.gear || {}, coat = !!(GR.torso && (race ? GR.torso.t >= 1 : GR.torso.t === 1)) || !!o.rcCoat; // a race's signature set shows with any torso armour
   let hair = null; try { hair = hairColour(o); } catch (e) {}
   const h = (typeof hashStr === 'function' ? hashStr('rcp|' + (o.name || '') + (o.skin || '')) >>> 0 : 0);
-  m._rc = { kind, coat, skin: o.skin || null, hair, shirt: RC_LINEN[(h >>> 3) % RC_LINEN.length], pants: RC_TROUSERS[h % RC_TROUSERS.length], inst: null, on: false, seen: 0 };
+  m._rc = { kind, kinds, coat, skin: o.skin || null, hair, shirt: RC_LINEN[(h >>> 3) % RC_LINEN.length], pants: RC_TROUSERS[h % RC_TROUSERS.length], inst: null, on: false, seen: 0 };
 }
 // ----- one skinned body per humanoid (made on first use, kept for reuse) -----
 function rcMake(m) {
@@ -100,13 +112,13 @@ function rcMake(m) {
     if (!o.isMesh) return;
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
-    if (nm === 'skin') o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin');
-    else if (nm === 'hair') o.material = rcTintMat(o.material, RC_BASE.hair, S.hair, 'hair', RC_HAIRMUL);
-    else if (nm === 'hairc') { o.material = rcTintMat(o.material, RC_BASE.hairc, S.hair, 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
+    if (nm === 'skin') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin'); }
+    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, S.hair, 'hair', RC_HAIRMUL); }
+    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, S.hair, 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
     else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.pants, 'pants');
     else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', null, true);
-    else if (nm === 'coat' || nm === 'mail') o.visible = S.coat;
+    else if (nm === 'coat' || nm === 'mail' || nm === 'metal') o.visible = S.coat;
     else if (nm === 'bodice') o.visible = !S.coat; // women's plain set: laced bodice over the tunic
   });
   // the exported bodies face +Z; the game's people face -Z: a half-turn pivot above the model (drive maths stays in model space)
@@ -240,7 +252,8 @@ function rcDrive(m) {
     const r = ah.apply(this, arguments);
     const S = m && m._rc; if (!S) return r;
     if (RC.st === 'idle') { RC.st = 'wait'; setTimeout(() => { RC.st = 'idle'; rcLoad(); }, 1500); } // after boot, never in its way
-    if (RC.st !== 'ready' || !RC.lib[S.kind]) return r;
+    if (RC.st !== 'ready') return r;
+    if (!RC.lib[S.kind]) { const k = S.kinds && S.kinds.find((q) => RC.lib[q]); if (!k) return r; S.kind = k; }
     const pv = typeof CPV !== 'undefined' && CPV.m === m; // the creation preview always shows it
     if (pv) { if (RC.on) { if (rcAttach(m)) try { rcDrive(m); } catch (e) { RC.err = String(e); rcDetach(m); } } else rcDetach(m); return r; }
     S.seen = RC.frame; RC.cand.push(m);
