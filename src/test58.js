@@ -74,7 +74,9 @@ run(10, keep);
 ok(G.dvo.length === 0, 'dv lingers ' + G.dvo.length);
 // elite affixes spawn and work
 ok(X.AFFIX.includes('venomous') && X.AFFIX.length >= 9, 'affixes');
-{ const e = X.makeEnemy(fam, 8, { elite: true, aff: 'chilling' }); ok(e.aff === 'chilling', 'affix kept ' + e.aff); }
+{ const e = X.makeEnemy(fam, 8, { elite: true, aff: 'chilling' }); ok(e.aff === 'chilling', 'affix kept ' + e.aff);
+  e.aff = 'venomous'; P.inv = 0; P.buffs.st = {}; X.hurt(P, 5, e, {}); ok(X.stHas(P, 'poison'), 'melee affix applies');
+  const th = live()[0]; th.aff = 'thorned'; const al = G.allies.find((a) => !a.dead && !a.down); if (al) { const h = al.hp; X.dealHit(al, th, 1, null, 0, 1); ok(al.hp >= h, 'thorns spare companions'); } }
 ok(errs.length === 0, 'logged errors: ' + errs.slice(0, 3).join(' / '));
 console.log = log0;
 console.log(fails ? 'FAILS ' + fails : 'ALL OK'); process.exit(0);

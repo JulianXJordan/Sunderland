@@ -109,6 +109,17 @@ function xpSpiritBurst(t, src) {
     const amt = typeof a === 'number' ? a : dmg * m;
     const mk = stHas(t, 'mark'); if (mk) mk.store = (mk.store || 0) + amt;
     const dm = stHas(t, 'doom'); if (dm) dm.store = (dm.store || 0) + amt;
+    if (!(o && o.reaction) && src && src.team === 'e' && t.team === 'p' && amt > 0 && !t.dead) {
+      // elite affixes and the family's element ride on every monster blow, melee and slams included
+      const R = Math.random(), A = src.aff;
+      if (A === 'venomous') stAdd(t, 'poison', 6, src, 2);
+      else if (A === 'chilling') stAdd(t, 'chill', 5, src);
+      else if (A === 'vampiric') try { heal(src, amt * 0.3); } catch (e) {}
+      else if (A === 'cursed') stAdd(t, 'mark', 4, src);
+      else if (A === 'blinding' && R < 0.3) stAdd(t, 'blind', 2, src);
+      const fe = src.fam && src.fam.el, PR = { tide: 'wet', fire: 'scorch', frost: 'chill', storm: 'shock', shadow: 'dusk', radiant: 'gleam', venom: 'poison', acid: 'corrode', spirit: 'haunt' };
+      if (fe && PR[fe] && Math.random() < (src.boss ? 0.5 : 0.25)) stAdd(t, PR[fe], 4, src);
+    }
     if (!(o && o.reaction)) {
       // a mirror sends part of the wound back
       if (stHas(t, 'mirror') && src && src !== t && alive(src)) { hu.call(this, src, amt * 0.4, t, { reaction: true }); try { fxText(src, 'REFLECT', '#e8f0ff'); } catch (e) {} }
@@ -141,6 +152,7 @@ Object.assign(MODS, {
   haunt: { t: 'haunts foes with spirits that burst out' },
   toxin: { t: 'stacks poison' },
   doom: { t: 'dooms foes to suffer again what they suffered' },
+  lunacy: { t: 'can drive foes mad, so they strike their own kind' },
 });
 
 // ===== elemental reactions =====
@@ -198,7 +210,7 @@ function xpReact(src, t, el, d) {
       case 'venom': stAdd(t, 'poison', 6, src); break;
       case 'arcane': if (R < 0.2) { const pick = ['fire', 'frost', 'storm', 'void'][Math.floor(Math.random() * 4)]; hurt(t, dmg * 0.35, src, { reaction: true }); try { fxBurst(center(t), elHex(pick), 6, 5); } catch (e) {} xpReact(src, t, pick, dmg * 0.35); } break;
       case 'sonic': if (R < 0.25) t.buffs.stun = Math.max(t.buffs.stun, t.boss ? 0.15 : 0.35); t.buffs.expose = Math.max(t.buffs.expose || 0, 2); break;
-      case 'lunar': if (R < 0.3) stAdd(t, 'blind', 2.5, src); break;
+      case 'lunar': if (R < 0.3) stAdd(t, 'blind', 2.5, src); else if (R < 0.4 && !t.boss) stAdd(t, 'confuse', 2.5, src); break;
       case 'spirit': stAdd(t, 'haunt', 6, src); try { if (src.mp !== undefined && src.maxMp) src.mp = Math.min(src.maxMp, src.mp + src.maxMp * 0.02); } catch (e) {} break;
       case 'acid': stAdd(t, 'corrode', 6, src); break;
       case 'gravity': if (!t.boss) knock(t, -(dx || 0), -(dz || 0), 3); if (R < 0.3) stAdd(t, 'root', 1.2, src); break;
@@ -214,16 +226,7 @@ function xpReact(src, t, el, d) {
     if (mods.includes('haunt')) stAdd(t, 'haunt', 6, src);
     if (mods.includes('toxin')) stAdd(t, 'poison', 6, src, 2);
     if (mods.includes('doom') && !stHas(t, 'doom')) stAdd(t, 'doom', 5, src);
-    // elite affixes on enemy attacks
-    if (src.team === 'e' && src.aff) {
-      if (src.aff === 'venomous') stAdd(t, 'poison', 6, src, 2);
-      else if (src.aff === 'chilling') stAdd(t, 'chill', 5, src);
-      else if (src.aff === 'vampiric') try { heal(src, dmg * 0.3); } catch (e) {}
-      else if (src.aff === 'cursed') stAdd(t, 'mark', 4, src);
-      else if (src.aff === 'blinding' && R < 0.3) stAdd(t, 'blind', 2, src);
-    }
-    // thorned elites hurt you back
-    if (t.team === 'e' && t.aff === 'thorned' && src.team === 'p' && !G._react) { G._react = true; try { hurt(src, dmg * 0.15, t, { reaction: true }); } finally { G._react = false; } }
+    if (mods.includes('lunacy') && R < 0.3 && !t.boss) stAdd(t, 'confuse', 3, src);
   };
 }
 // new elite affixes join the pool
