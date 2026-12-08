@@ -177,7 +177,8 @@ function xpReact(src, t, el, d) {
   if (!el || !t || !t.buffs || G._react) return;
   const now = G.time || 0; if ((t._reactT || 0) > now) return;
   for (const R of REACT) {
-    if (!R[1].includes(el) || !stHas(t, R[0])) continue;
+    const need = Array.isArray(R[0]) ? R[0] : [R[0]];
+    if (!R[1].includes(el) || !need.every((k) => stHas(t, k))) continue;
     G._react = true;
     try {
       const bonus = R[4](src, t, d || (src.atk || 10));
@@ -213,7 +214,8 @@ function xpReact(src, t, el, d) {
       case 'lunar': if (R < 0.3) stAdd(t, 'blind', 2.5, src); else if (R < 0.4 && !t.boss) stAdd(t, 'confuse', 2.5, src); break;
       case 'spirit': stAdd(t, 'haunt', 6, src); try { if (src.mp !== undefined && src.maxMp) src.mp = Math.min(src.maxMp, src.mp + src.maxMp * 0.02); } catch (e) {} break;
       case 'acid': stAdd(t, 'corrode', 6, src); break;
-      case 'gravity': if (!t.boss) knock(t, -(dx || 0), -(dz || 0), 3); if (R < 0.3) stAdd(t, 'root', 1.2, src); break;
+      case 'gravity': if (!t.boss) knock(t, -(dx || 0), -(dz || 0), 3); stAdd(t, 'weighted', 5, src); break;
+      case 'earth': if (R < 0.4) stAdd(t, 'calcify', 6, src); break;
       default: break;
     }
     if (mods.includes('freeze')) stAdd(t, 'chill', 5, src, 2);
@@ -439,7 +441,7 @@ Object.assign(NEW_CAST, XP_CAST);
 }
 // skill tooltips mention what the element does
 {
-  const EL_TXT = { arcane: 'Arcane hits sometimes erupt in a random element.', sonic: 'Sonic hits daze and expose.', lunar: 'Lunar hits can blind.', spirit: 'Spirit hits haunt foes and restore your mana.', acid: 'Acid hits corrode armour.', gravity: 'Gravity hits drag foes and can root them.', tide: 'Tide soaks foes.', fire: 'Fire scorches foes.', frost: 'Frost chills foes until they freeze.', storm: 'Storm shocks foes.', venom: 'Venom stacks poison.', shadow: 'Shadow dusks foes.', radiant: 'Radiant makes foes gleam.' };
+  const EL_TXT = { arcane: 'Arcane hits sometimes erupt in a random element.', sonic: 'Sonic hits daze and expose.', lunar: 'Lunar hits can blind.', spirit: 'Spirit hits haunt foes and restore your mana.', acid: 'Acid hits corrode armour.', gravity: 'Gravity hits drag foes and weigh them down until they are rooted.', tide: 'Tide soaks foes.', fire: 'Fire scorches foes.', frost: 'Frost chills foes until they freeze.', storm: 'Storm shocks foes.', venom: 'Venom stacks poison.', shadow: 'Shadow dusks foes.', radiant: 'Radiant makes foes gleam.' };
   const sd = skillDesc;
   skillDesc = function (sk) { let t = sd(sk); if (EL_TXT[sk.el]) t += ' ' + EL_TXT[sk.el]; return t; };
 }

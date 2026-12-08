@@ -6,7 +6,7 @@
 // model untouched. Settings: "Realistic characters (beta)", on by default.
 const RC = {
   st: 'idle', on: true, lib: {}, act: new Set(), cand: [], cap: 12, near: 25, far: 27, err: '',
-  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', duergar_m: 'assets/chars/duergar_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
+  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', duergar_m: 'assets/chars/duergar_m.glb.json', aasimar_f: 'assets/chars/aasimar_f.glb.json', emberkin_f: 'assets/chars/emberkin_f.glb.json', firbolg_m: 'assets/chars/firbolg_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
 };
 const RC_KEY = 'sunderlands-realchars';
 function rcAvail() {
@@ -51,7 +51,7 @@ function rcPrep(kind, gl) {
       if (nm !== 'skin' && nm !== 'eyes' && nm !== 'hide') mt.side = THREE.DoubleSide; // open clothing shells, hair, coat skirt
       if (nm === 'hairc') { mt.alphaTest = 0.5; mt.transparent = false; mt.depthWrite = true; }
       if (nm === 'halo') { mt.emissive = new THREE.Color(1, 0.85, 0.45); mt.emissiveIntensity = 1.3; }
-      if (RC_FIRE[kind] && nm === 'skin') { mt.emissive = new THREE.Color(1, 1, 1); mt.emissiveMap = mt.map; mt.emissiveIntensity = 1.0; }
+      if (RC_FIRE[kind] && nm === 'skin') { mt.emissive = new THREE.Color(1, 0.8, 0.6); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.7; }
       if (RC_FIRE[kind] && (nm === 'hair' || nm === 'hairc')) { mt.color = new THREE.Color(1, 0.5, 0.18); mt.emissive = new THREE.Color(1, 0.42, 0.1); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.9; }
       if (nm === 'eyes' && RC_GLOW[kind]) { mt.emissive = new THREE.Color(1, 1, 1); mt.emissiveMap = mt.map; mt.emissiveIntensity = RC_GLOW[kind]; } // glowing eyes (dhampir red, duergar orange)
       mt.envMapIntensity = 0.6; mt.needsUpdate = true;
@@ -62,6 +62,7 @@ function rcPrep(kind, gl) {
   const L = { kind, root, R, headY: R.head.wp.y, len: { a: R.farmL.p.length(), b: R.handL.p.length() } };
   return L;
 }
+function rcHair(S) { const f = RC_HAIRFIX[S.kind]; return f ? f[(S.h >>> 7) % f.length] : S.hair; }
 function rcPiece(o) { let p = o; while (p && !/^[hm]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
 const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
@@ -73,7 +74,10 @@ const RC_GLOW = { dhampir_m: 0.9, duergar_m: 1.0, aasimar_f: 0.8, emberkin_f: 1.
 const RC_FIRE = { emberkin_f: 1 }; // ember-cracked skin and flame hair: authored colours, self-lit
 // races whose skin is canonical (sheet), not the game's colour: authored texture (texel median 'base') tinted to one of a few shades,
 // stored ~0.55x of the displayed colour because the game's tone mapping lifts it (duergar: cool slate #6a6e7a..#8a8e9a on screen)
-const RC_SKIN = { duergar_m: { base: [0.4, 0.412, 0.471], pal: ['#363b47', '#3f4450', '#484d59', '#31353f'] } };
+const RC_SKIN = { duergar_m: { base: [0.4, 0.412, 0.471], pal: ['#363b47', '#3f4450', '#484d59', '#31353f'] },
+  firbolg_m: { base: [0.792, 0.592, 0.482], pal: ['#3e4a62', '#46526a', '#36425a', '#4a5468'] } };   // firbolg blue-grey
+// canonical hair per race (sheet), replacing the game's colour: aasimar silver-white, firbolg tawny
+const RC_HAIRFIX = { aasimar_f: ['#b8b8c0', '#c4c2c8', '#aeb0b8'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] };
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
 function rcTintMat(mt, base, hex, key, mul, lum) {
@@ -116,8 +120,8 @@ function rcMake(m) {
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
     if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin'); }
-    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, S.hair, 'hair', RC_HAIRMUL); }
-    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, S.hair, 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
+    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', RC_HAIRMUL); }
+    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
     else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.pants, 'pants');
     else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', null, true);
