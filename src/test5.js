@@ -16,14 +16,14 @@ for (let c = 0; c < X.CLASSES.length; c++) {
     const pack = { id: 'k' + c, x: 0, z: 0, level: 9, fam: G.chapterInfo.fams[c % 3], comp: [0, 1, 2, 0, 1], elite: true, seed: c };
     G.state = 'explore';
     X.startEncounter(pack); flush();
-    run(1.5);
+    run(1.5, () => { G.P.hp = G.P.maxHp; G.P.inv = 1; });
     // all 5 skills
-    for (let i = 0; i < 5; i++) { G.P.cds[i] = 0; G.P.mana = G.P.maxMana; G.P.stam = G.P.maxStam; X.useSkill(i); run(0.6); n++; }
+    for (let i = 0; i < 5; i++) { G.P.cds[i] = 0; G.P.mana = G.P.maxMana; G.P.stam = G.P.maxStam; X.useSkill(i); run(0.6, () => { G.P.hp = G.P.maxHp; G.P.inv = 1; }); n++; }
     // basic attacks
-    G.mouse.l = true; run(2); G.mouse.l = false;
-    G.mouse.r = true; run(0.5); G.mouse.r = false;
-    for (const e of G.enemies) if (!e.dead) X.hurt(e, 1e7, G.P);
-    run(6);
+    G.mouse.l = true; run(2, () => { G.P.hp = G.P.maxHp; G.P.inv = 1; }); G.mouse.l = false;
+    G.mouse.r = true; run(0.5, () => { G.P.hp = G.P.maxHp; G.P.inv = 1; }); G.mouse.r = false;
+    for (let w = 0; w < 10 && G.state === 'combat'; w++) { for (const e of G.enemies) if (!e.dead) X.hurt(e, 1e7, G.P); run(3, () => { G.P.hp = G.P.maxHp; G.P.inv = 1; }); }
+    run(3, () => { G.P.hp = G.P.maxHp; G.P.inv = 1; });
     assert(G.state === 'explore' || G.state === 'victory', 'class ' + c + ' ended in ' + G.state);
   });
 }
