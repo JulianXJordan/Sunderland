@@ -6,7 +6,7 @@
 // model untouched. Settings: "Realistic characters (beta)", on by default.
 const RC = {
   st: 'idle', on: true, lib: {}, act: new Set(), cand: [], cap: 12, near: 25, far: 27, err: '',
-  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', duergar_m: 'assets/chars/duergar_m.glb.json', aasimar_f: 'assets/chars/aasimar_f.glb.json', emberkin_f: 'assets/chars/emberkin_f.glb.json', firbolg_m: 'assets/chars/firbolg_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
+  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', duergar_m: 'assets/chars/duergar_m.glb.json', aasimar_f: 'assets/chars/aasimar_f.glb.json', emberkin_f: 'assets/chars/emberkin_f.glb.json', firbolg_m: 'assets/chars/firbolg_m.glb.json', felinari_m: 'assets/chars/felinari_m.glb.json', saurian_m: 'assets/chars/saurian_m.glb.json', kobold_m: 'assets/chars/kobold_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
 };
 const RC_KEY = 'sunderlands-realchars';
 function rcAvail() {
@@ -69,9 +69,10 @@ const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt:
 const RC_LINEN = ['#5a5040', '#504838', '#564c3c', '#4c4434', '#5a4e40']; // displays as mid-tone undyed linen (~#b8a888) under the game's tone mapping
 const RC_HAIRMUL = [0.8, 0.82, 0.88, 0.45]; // [r, g, b mul, desaturate] // the game's hair colours read orange under its tone mapping: a little darker and cooler
 // race -> [asset stem, use the human body when this race has no asset for the sex]
-const RC_RACE = { halfelf: ['halfelf', 0], halforc: ['halforc', 0], dhampir: ['dhampir', 0], duergar: ['duergar', 0], aasimar: ['aasimar', 1], emberkin: ['emberkin', 0], firbolg: ['firbolg', 0] };
+const RC_RACE = { halfelf: ['halfelf', 0], halforc: ['halforc', 0], dhampir: ['dhampir', 0], duergar: ['duergar', 0], aasimar: ['aasimar', 1], emberkin: ['emberkin', 0], firbolg: ['firbolg', 0], felinari: ['felinari', 0], saurian: ['saurian', 0], kobold: ['kobold', 0] };
 const RC_GLOW = { dhampir_m: 0.9, duergar_m: 1.0, aasimar_f: 0.8, emberkin_f: 1.0 };
-const RC_FIRE = { emberkin_f: 1 }; // ember-cracked skin and flame hair: authored colours, self-lit
+const RC_FIRE = { emberkin_f: 1 };
+const RC_AUTH = { felinari_m: 1, saurian_m: 1, kobold_m: 1 }; // fur / scale skin: authored colours (the sheet), not the game's skin colour // ember-cracked skin and flame hair: authored colours, self-lit
 // races whose skin is canonical (sheet), not the game's colour: authored texture (texel median 'base') tinted to one of a few shades,
 // stored ~0.55x of the displayed colour because the game's tone mapping lifts it (duergar: cool slate #6a6e7a..#8a8e9a on screen)
 const RC_SKIN = { duergar_m: { base: [0.4, 0.412, 0.471], pal: ['#363b47', '#3f4450', '#484d59', '#31353f'] },
@@ -119,7 +120,7 @@ function rcMake(m) {
     if (!o.isMesh) return;
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
-    if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin'); }
+    if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin'); }
     else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', RC_HAIRMUL); }
     else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
