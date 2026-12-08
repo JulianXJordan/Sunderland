@@ -120,6 +120,8 @@ function xpSpiritBurst(t, src) {
       const fe = src.fam && src.fam.el, PR = { tide: 'wet', fire: 'scorch', frost: 'chill', storm: 'shock', shadow: 'dusk', radiant: 'gleam', venom: 'poison', acid: 'corrode', spirit: 'haunt' };
       if (fe && PR[fe] && Math.random() < (src.boss ? 0.5 : 0.25)) stAdd(t, PR[fe], 4, src);
     }
+    // thorned elites bite the hero back
+    if (!(o && o.reaction) && t.team === 'e' && t.aff === 'thorned' && src === G.P && amt > 0 && alive(src)) { hu.call(this, src, amt * 0.15, t, { reaction: true }); try { fxText(src, 'THORNS', '#7aa040'); } catch (e) {} }
     if (!(o && o.reaction)) {
       // a mirror sends part of the wound back
       if (stHas(t, 'mirror') && src && src !== t && alive(src)) { hu.call(this, src, amt * 0.4, t, { reaction: true }); try { fxText(src, 'REFLECT', '#e8f0ff'); } catch (e) {} }
