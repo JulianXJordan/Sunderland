@@ -6,7 +6,7 @@
 // model untouched. Settings: "Realistic characters (beta)", on by default.
 const RC = {
   st: 'idle', on: true, lib: {}, act: new Set(), cand: [], cap: 12, near: 25, far: 27, err: '',
-  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', duergar_m: 'assets/chars/duergar_m.glb.json', aasimar_f: 'assets/chars/aasimar_f.glb.json', emberkin_f: 'assets/chars/emberkin_f.glb.json', firbolg_m: 'assets/chars/firbolg_m.glb.json', felinari_m: 'assets/chars/felinari_m.glb.json', saurian_m: 'assets/chars/saurian_m.glb.json', kobold_m: 'assets/chars/kobold_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
+  url: { human_m: 'assets/chars/human_m.glb.json', human_f: 'assets/chars/human_f.glb.json', halfelf_m: 'assets/chars/halfelf_m.glb.json', halforc_m: 'assets/chars/halforc_m.glb.json', dhampir_m: 'assets/chars/dhampir_m.glb.json', duergar_m: 'assets/chars/duergar_m.glb.json', aasimar_f: 'assets/chars/aasimar_f.glb.json', emberkin_f: 'assets/chars/emberkin_f.glb.json', firbolg_m: 'assets/chars/firbolg_m.glb.json', felinari_m: 'assets/chars/felinari_m.glb.json', saurian_m: 'assets/chars/saurian_m.glb.json', kobold_m: 'assets/chars/kobold_m.glb.json', minotaur: 'assets/chars/minotaur.glb.json', set_plate_m: 'assets/chars/set_plate_m.glb.json', set_plate_f: 'assets/chars/set_plate_f.glb.json', set_mail_m: 'assets/chars/set_mail_m.glb.json', set_mail_f: 'assets/chars/set_mail_f.glb.json' }, stats: { act: 0, cand: 0, ms: 0 },
 };
 const RC_KEY = 'sunderlands-realchars';
 function rcAvail() {
@@ -18,20 +18,22 @@ function rcAvail() {
 }
 try { RC.on = lsGet(RC_KEY) !== '0'; } catch (e) {}
 // ----- loading -----
-function rcLoad() {
+function rcLoad() {   // sets up the loader only; each asset is fetched the first time a character needs it (rcNeed)
   if (RC.st !== 'idle') return;
   if (!rcAvail()) { RC.st = 'off'; return; }
-  RC.st = 'loading';
-  let V; try { V = glbVendor(); } catch (e) { RC.st = 'off'; RC.err = String(e); return; }
-  const loader = new THREE.GLTFLoader(); loader.setMeshoptDecoder(V.MeshoptDecoder);
-  const kinds = Object.keys(RC.url); let left = kinds.length;
-  const done = () => { if (--left <= 0) RC.st = Object.keys(RC.lib).some((k) => RC.lib[k]) ? 'ready' : 'off'; };
-  for (const k of kinds) {
-    fetch(RC.url[k]).then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))).then((j) => { const b = atob(j.glb), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; })
-      .then((buf) => V.MeshoptDecoder.ready.then(() => new Promise((ok, no) => loader.parse(buf, '', ok, no))))
-      .then((gl) => { try { RC.lib[k] = rcPrep(k, gl); } catch (e) { RC.lib[k] = null; RC.err = k + ': ' + e; } done(); })
-      .catch((e) => { RC.lib[k] = null; RC.err = k + ': ' + (e && e.message); done(); });
-  }
+  try { RC.V = glbVendor(); } catch (e) { RC.st = 'off'; RC.err = String(e); return; }
+  RC.loader = new THREE.GLTFLoader(); RC.loader.setMeshoptDecoder(RC.V.MeshoptDecoder); RC.st = 'ready';
+}
+// RC.lib[k]: undefined = not asked for yet, 0 = loading, null = failed (stays procedural), object = ready
+function rcNeed(k) {
+  if (RC.st !== 'ready' || !RC.url[k] || RC.lib[k] !== undefined) return RC.lib[k];
+  RC.lib[k] = 0; RC.busy = (RC.busy || 0) + 1;
+  const V = RC.V, loader = RC.loader;
+  fetch(RC.url[k]).then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))).then((j) => { const b = atob(j.glb), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; })
+    .then((buf) => V.MeshoptDecoder.ready.then(() => new Promise((ok, no) => loader.parse(buf, '', ok, no))))
+    .then((gl) => { try { RC.lib[k] = rcPrep(k, gl); } catch (e) { RC.lib[k] = null; RC.err = k + ': ' + e; } RC.busy--; })
+    .catch((e) => { RC.lib[k] = null; RC.err = k + ': ' + (e && e.message); RC.busy--; });
+  return 0;
 }
 // bone names arrive sanitised by GLTFLoader ('hand.L' -> 'handL')
 const RC_B = ['hips', 'spine', 'chest', 'neck', 'head', 'clavL', 'uarmL', 'farmL', 'handL', 'clavR', 'uarmR', 'farmR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
@@ -52,7 +54,9 @@ function rcPrep(kind, gl) {
       if (nm === 'hairc') { mt.alphaTest = 0.5; mt.transparent = false; mt.depthWrite = true; }
       if (nm === 'halo') { mt.emissive = new THREE.Color(1, 0.85, 0.45); mt.emissiveIntensity = 1.3; }
       if (RC_FIRE[kind] && nm === 'skin') { mt.emissive = new THREE.Color(1, 0.8, 0.6); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.7; }
-      if (RC_FIRE[kind] && (nm === 'hair' || nm === 'hairc')) { mt.color = new THREE.Color(1, 0.5, 0.18); mt.emissive = new THREE.Color(1, 0.42, 0.1); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.9; }
+      if (RC_FIRE[kind] && nm === 'hair') { mt.color = new THREE.Color(0.35, 0.12, 0.04); mt.emissive = new THREE.Color(0.9, 0.3, 0.05); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.5; } // smouldering scalp
+      if (RC_FIRE[kind] && nm === 'hairc') { mt.emissive = new THREE.Color(1, 1, 1); mt.emissiveMap = mt.map; mt.emissiveIntensity = 1.1; } // flame cards: authored ember->yellow gradient, self-lit
+      if (kind === 'aasimar_f' && (nm === 'hair' || nm === 'hairc')) { mt.emissive = new THREE.Color(0.55, 0.55, 0.6); mt.emissiveMap = mt.map; mt.emissiveIntensity = 0.35; } // faint silver sheen
       if (nm === 'eyes' && RC_GLOW[kind]) { mt.emissive = new THREE.Color(1, 1, 1); mt.emissiveMap = mt.map; mt.emissiveIntensity = RC_GLOW[kind]; } // glowing eyes (dhampir red, duergar orange)
       mt.envMapIntensity = 0.6; mt.needsUpdate = true;
     }
@@ -63,7 +67,7 @@ function rcPrep(kind, gl) {
   return L;
 }
 function rcHair(S) { const f = RC_HAIRFIX[S.kind]; return f ? f[(S.h >>> 7) % f.length] : S.hair; }
-function rcPiece(o) { let p = o; while (p && !/^[hm]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
+function rcPiece(o) { let p = o; while (p && !/^[hms]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
 const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
 const RC_LINEN = ['#5a5040', '#504838', '#564c3c', '#4c4434', '#5a4e40']; // displays as mid-tone undyed linen (~#b8a888) under the game's tone mapping
@@ -72,13 +76,57 @@ const RC_HAIRMUL = [0.8, 0.82, 0.88, 0.45]; // [r, g, b mul, desaturate] // the 
 const RC_RACE = { halfelf: ['halfelf', 0], halforc: ['halforc', 0], dhampir: ['dhampir', 0], duergar: ['duergar', 0], aasimar: ['aasimar', 1], emberkin: ['emberkin', 0], firbolg: ['firbolg', 0], felinari: ['felinari', 0], saurian: ['saurian', 0], kobold: ['kobold', 0] };
 const RC_GLOW = { dhampir_m: 0.9, duergar_m: 1.0, aasimar_f: 0.8, emberkin_f: 1.0 };
 const RC_FIRE = { emberkin_f: 1 };
+const RC_SKINMUL = { aasimar_f: [1.04, 0.98, 0.9] }; // warmer
 const RC_AUTH = { felinari_m: 1, saurian_m: 1, kobold_m: 1 }; // fur / scale skin: authored colours (the sheet), not the game's skin colour // ember-cracked skin and flame hair: authored colours, self-lit
 // races whose skin is canonical (sheet), not the game's colour: authored texture (texel median 'base') tinted to one of a few shades,
 // stored ~0.55x of the displayed colour because the game's tone mapping lifts it (duergar: cool slate #6a6e7a..#8a8e9a on screen)
 const RC_SKIN = { duergar_m: { base: [0.4, 0.412, 0.471], pal: ['#363b47', '#3f4450', '#484d59', '#31353f'] },
   firbolg_m: { base: [0.792, 0.592, 0.482], pal: ['#3e4a62', '#46526a', '#36425a', '#4a5468'] } };   // firbolg blue-grey
 // canonical hair per race (sheet), replacing the game's colour: aasimar silver-white, firbolg tawny
-const RC_HAIRFIX = { aasimar_f: ['#b8b8c0', '#c4c2c8', '#aeb0b8'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] };
+const RC_HAIRFIX = { aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] };
+// ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
+const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
+const RC_CAPES = ['#26324e', '#5a1a22', '#2e3a2a', '#3a2a40'];
+function rcSetWish(GR, o, sx) {
+  const P = new Set(), t = (k) => (GR[k] ? GR[k].t : -1), n = (k) => (GR[k] && GR[k].n) || '';
+  if (t('torso') === 3) { P.add('torso_plate'); P.add('cape'); } else if (t('torso') === 2) P.add('torso_mail');
+  if (t('arms') === 3) P.add('arms_plate'); else if (t('arms') === 2 || t('torso') === 3) P.add('arms_mail');
+  if (t('legs') === 3) P.add('legs_plate');
+  if (t('boots') === 3) P.add('boots_plate');
+  if (t('head') === 3) P.add(/Great|Visored/.test(n('head')) ? 'head_great' : 'head_sallet');
+  else if (t('head') === 2) P.add(/Coif|Mail Hood/.test(n('head')) ? 'head_coif' : 'head_sallet');
+  if (!P.size) return null;
+  const files = [];
+  if ([...P].some((p) => /plate|great|sallet|cape/.test(p))) files.push('set_plate_' + sx);
+  if ([...P].some((p) => /mail|coif/.test(p))) files.push('set_mail_' + sx);
+  return { pieces: P, files };
+}
+// set pieces hide the body pieces they cover
+const RC_SETHIDE = { torso_plate: ['shirt', 'coat', 'mail', 'bodice'], torso_mail: ['shirt', 'coat', 'mail', 'bodice'], boots_plate: ['boots'],
+  head_great: ['hair', 'hairc'], head_sallet: ['hair', 'hairc'], head_coif: ['hair', 'hairc'] };
+function rcAddSets(m) {
+  const S = m._rc, I = S.inst; if (!I || !S.wish || S.setDone) return;
+  if (S.sets.some((k) => RC.lib[k] === 0 || RC.lib[k] === undefined)) return;   // wait until every file has arrived (or failed)
+  S.setDone = true;
+  const hide = new Set(); for (const p of S.wish) for (const h of RC_SETHIDE[p] || []) hide.add(h);
+  for (const k of S.sets) {
+    const L = RC.lib[k]; if (!L) continue;
+    const root = THREE.SkeletonUtils.clone(L.root), skin = [];
+    root.traverse((o) => { if (o.isSkinnedMesh) skin.push(o); });
+    for (const o of skin) {
+      const nm = rcPiece(o); if (!S.wish.has(nm)) { o.visible = false; continue; }
+      // bind to the body instance's own bones (same rig, same rest pose): the set then follows every pose of the body
+      const sk = new THREE.Skeleton(o.skeleton.bones.map((b) => I.by[b.name.replace(/[^A-Za-z]/g, '')] || b), o.skeleton.boneInverses);
+      o.bind(sk, o.bindMatrix); o.castShadow = true; o.frustumCulled = true;
+      if (nm === 'cape') o.material = rcTintMat(o.material, [0.78, 0.76, 0.72], S.capeC, 'cape');
+      else if (S.gilt) o.material = rcTintMat(o.material, [1, 1, 1], S.gilt > 1 ? '#d8b070' : '#c4c6cc', 'gilt' + S.gilt);   // banneret warm steel, paragon gilt
+    }
+    root.traverse((o) => { if (o.isBone) o.visible = false; });
+    I.model.add(root);
+  }
+  I.model.traverse((o) => { if (o.isMesh && hide.has(rcPiece(o)) && !/^s_/.test(o.parent && o.parent.name || '')) o.visible = false; });
+  const lay = I.root.parent ? I.root.layers.mask : null; if (lay !== null) I.root.traverse((o) => { o.layers.mask = lay; });
+}
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
 function rcTintMat(mt, base, hex, key, mul, lum) {
@@ -109,7 +157,8 @@ function rcNote(m, o) {
   const GR = o.gear || {}, coat = !!(GR.torso && (race ? GR.torso.t >= 1 : GR.torso.t === 1)) || !!o.rcCoat; // a race's signature set shows with any torso armour
   let hair = null; try { hair = hairColour(o); } catch (e) {}
   const h = (typeof hashStr === 'function' ? hashStr('rcp|' + (o.name || '') + (o.skin || '')) >>> 0 : 0);
-  m._rc = { kind, kinds, h, coat, skin: o.skin || null, hair, shirt: RC_LINEN[(h >>> 3) % RC_LINEN.length], pants: RC_TROUSERS[h % RC_TROUSERS.length], inst: null, on: false, seen: 0 };
+  const SW = RC_SETS_ON && kind && /^human_/.test(kind) ? rcSetWish(GR, o, sx) : null;
+  m._rc = { kind, kinds, h, coat, sets: SW && SW.files, wish: SW && SW.pieces, gilt: o.tier >= 3 ? 2 : o.tier >= 2 ? 1 : 0, capeC: o.cape || (F && F.cloakC) || RC_CAPES[h % RC_CAPES.length], skin: o.skin || null, hair, shirt: RC_LINEN[(h >>> 3) % RC_LINEN.length], pants: RC_TROUSERS[h % RC_TROUSERS.length], inst: null, on: false, seen: 0 };
 }
 // ----- one skinned body per humanoid (made on first use, kept for reuse) -----
 function rcMake(m) {
@@ -120,7 +169,7 @@ function rcMake(m) {
     if (!o.isMesh) return;
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
-    if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin'); }
+    if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
     else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', RC_HAIRMUL); }
     else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
@@ -165,7 +214,7 @@ function rcDetach(m) {
 function rcPivQ(p, out) { p.matrixWorld.decompose(RCV.v, out, RCV.s); return out.premultiply(RCV.qgi).multiply(RCV.qF); }
 function rcLocal(pt, out) { return out.copy(pt).applyMatrix4(RCV.inv); }
 function rcDrive(m) {
-  rcV(); const S = m._rc, I = S.inst, L = I.L, R = L.R, B = I.by, P = m.parts, root = I.root, g = m.g;
+  rcAddSets(m); rcV(); const S = m._rc, I = S.inst, L = I.L, R = L.R, B = I.by, P = m.parts, root = I.root, g = m.g;
   // place + scale: the realistic head sits where the procedural head pivot sits
   const bs = m.body.scale, k = Math.max(0.2, (bs.y * (P.head ? P.head.position.y : 2.0)) / L.headY), wx = Math.pow(bs.x / bs.y, 0.6), wz = Math.pow(bs.z / bs.y, 0.6);
   root.position.copy(m.body.position); root.scale.set(k * wx, k, k * wz);
@@ -261,7 +310,12 @@ function rcDrive(m) {
     const S = m && m._rc; if (!S) return r;
     if (RC.st === 'idle') { RC.st = 'wait'; setTimeout(() => { RC.st = 'idle'; rcLoad(); }, 1500); } // after boot, never in its way
     if (RC.st !== 'ready') return r;
-    if (!RC.lib[S.kind]) { const k = S.kinds && S.kinds.find((q) => RC.lib[q]); if (!k) return r; S.kind = k; }
+    if (!RC.lib[S.kind]) {   // fetch this body on first need; fall back down the candidate list only once a fetch has failed
+      let k = null;
+      for (const q of S.kinds || [S.kind]) { const v = rcNeed(q); if (v) { k = q; break; } if (v === 0) break; }
+      if (!k) return r; S.kind = k;
+    }
+    if (S.sets) for (const k of S.sets) rcNeed(k);
     const pv = typeof CPV !== 'undefined' && CPV.m === m; // the creation preview always shows it
     if (pv) { if (RC.on) { if (rcAttach(m)) try { rcDrive(m); } catch (e) { RC.err = String(e); rcDetach(m); } } else rcDetach(m); return r; }
     S.seen = RC.frame; RC.cand.push(m);
