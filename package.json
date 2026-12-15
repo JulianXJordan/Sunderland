@@ -1,0 +1,20 @@
+{
+  "name": "sunderlands",
+  "version": "0.55.0",
+  "private": true,
+  "description": "Sunderlands — a first-person procedural dark-fantasy RPG",
+  "scripts": {
+    "build:web": "bash tools/build_app_web.sh",
+    "sync": "npm run build:web && npx cap sync android",
+    "test": "cd src && for t in $(seq 1 60); do [ -f test$t.js ] && [ $t != 2 ] && echo \"T$t $(timeout 300 node test$t.js 2>&1 | tail -1)\"; done"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "^8.0.0",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/status-bar": "^8.0.0",
+    "@capacitor-community/keep-awake": "*",
+    "three": "0.128.0"
+  },
+  "devDependencies": { "@capacitor/cli": "8.6.2" }
+}

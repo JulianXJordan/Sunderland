@@ -1,0 +1,63 @@
+<canvas id="gl" tabindex="0"></canvas>
+<div id="hud" class="hidden">
+  <div id="hurt"></div>
+  <div id="cross"></div>
+  <div id="top"><div id="loc"></div><div id="obj"></div></div>
+  <div id="wave"></div>
+  <div id="toast"></div>
+  <div id="banner"></div>
+  <div id="prompt" class="hidden"></div>
+  <div id="party"></div>
+  <div id="bars">
+    <div id="lvl"><span id="lvn"></span><span id="gold"></span></div>
+    <div class="bar" id="hpb"><b></b><span></span></div>
+    <div class="bar" id="mpb"><b></b><span></span></div>
+    <div class="bar" id="stb"><b></b><span></span></div>
+    <div id="xpb"><b></b></div>
+  </div>
+  <div id="skills"></div>
+</div>
+<div id="dmgbox"></div>
+<div id="fade"></div>
+
+<div id="create" class="ov">
+  <div class="cwrap">
+    <div class="title"><h1>SUNDERLANDS</h1><p>A first-person hack and slash across a world that writes its own history.</p></div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box"><h3>Your name and world</h3>
+        <div class="row"><input type="text" id="cname" maxlength="18" placeholder="Hero name" aria-label="Hero name"><button class="btn alt" id="rname" title="Random name">Roll</button></div>
+        <div class="row" style="margin-top:8px"><input type="text" id="cseed" maxlength="24" placeholder="World seed" aria-label="World seed"><button class="btn alt" id="rseed" title="New world">New world</button></div>
+        <p class="hint" style="margin:8px 0 0">The seed decides your backstory, the calamity, the monsters, your skills and the land itself.</p>
+      </div>
+      <div class="box"><h3>Race (17)</h3><div class="chips" id="races"></div></div>
+      <div class="box"><h3>Class (35)</h3><div class="chips" id="classes"></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="box pv" id="preview"></div>
+      <div class="row"><button class="btn big" id="begin">Begin your tale</button><button class="btn alt hidden" id="cont">Continue</button><button class="btn alt" id="rall">Random hero</button></div>
+      <p class="hint" id="keyhint">Keys: WASD move, Shift sprint, Space dodge, click attack, right-click guard, 1-5 skills, E talk, H potion, Tab menu. Arrow keys also turn the camera.</p>
+    </div>
+  </div>
+</div>
+
+<div id="menu" class="ov hidden"><div class="panel">
+  <div class="row" style="justify-content:space-between"><h2 id="mtitle">Character</h2><button class="btn alt" id="mclose">Close (Tab)</button></div>
+  <div class="tabs" id="mtabs"></div>
+  <div id="mbody"></div>
+</div></div>
+
+<div id="dialog" class="ov hidden"><div class="dlg">
+  <div class="who" id="dwho"></div><div class="hint" id="dsub"></div>
+  <div class="tx" id="dtx"></div>
+  <div class="row" id="dopts"></div>
+</div></div>
+
+<div id="pause" class="ov hidden"><div class="dlg" style="text-align:center">
+  <h2>Paused</h2><p class="hint">Click to return to the fight. The mouse is released while paused.</p>
+  <div class="row" style="justify-content:center"><button class="btn" id="resume">Resume</button><button class="btn alt" id="pmenu">Menu</button></div>
+</div></div>
+
+<div id="gameover" class="ov hidden"><div class="dlg" style="text-align:center">
+  <h2 style="color:var(--red)">You fall</h2><p id="gotx" class="tx"></p>
+  <button class="btn" id="goreturn">Wake at the nearest hearth</button>
+</div></div>

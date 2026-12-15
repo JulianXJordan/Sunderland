@@ -1,0 +1,7 @@
+{
+  "appId": "com.sunderlands.game",
+  "appName": "Sunderlands",
+  "webDir": "www",
+  "android": { "backgroundColor": "#000000", "allowMixedContent": false, "webContentsDebuggingEnabled": false },
+  "plugins": { "StatusBar": { "overlaysWebView": true } }
+}
