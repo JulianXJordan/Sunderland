@@ -1,0 +1,27 @@
+error: Failed to load resource: net::ERR_FAILED
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+warning: [.WebGL-0x34e40036a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x34e40036a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x34e40036a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x34e40036a000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+log: GLB ready p_deadtree,k_set,ka_misc,w_set_a,w_set_b,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,h_set,c_dragon,c_eyehand,ka_head,c_stag,ka_torso,ka_limb,kr_set,f_set,c_ooze,c_spider,boar,c_serpent,c_wolf,c_kraken,c_skeleton,c_eyeball in 39127ms (main-thread 85ms) {"p_deadtree":[4,5790],"k_set":[5,6],"ka_misc":[2,4],"w_set_a":[1,8611],"w_set_b":[1,8333],"b_set":[1,3330],"m_heads":[2,3881],"c_avian":[3,4062],"x_set":[2,3572],"t_set":[4,3549],"c_bear":[1,3948],"s_set":[1,3395],"h_set":[1,3883],"c_dragon":[11,3493],"c_eyehand":[1,3730],"ka_head":[4,6],"c_stag":[2,3213],"ka_torso":[7,9],"ka_limb":[15,34],"kr_set":[2,3],"f_set":[1,2783],"c_ooze":[1,2360],"c_spider":[1,2364],"boar":[1,1887],"c_serpent":[1,3192],"c_wolf":[1,3196],"c_kraken":[3,3236],"c_skeleton":[3,2480],"c_eyeball":[2,2479]}
+log: GLB ready p_deadtree,k_set,ka_misc,w_set_a,w_set_b,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,h_set,c_dragon,c_eyehand,ka_head,c_stag,ka_torso,ka_limb,kr_set,f_set,c_ooze,c_spider,boar,c_serpent,c_wolf,c_kraken,c_skeleton,c_eyeball in 39377ms (main-thread 85ms) {"p_deadtree":[4,5790],"k_set":[5,6],"ka_misc":[2,4],"w_set_a":[1,8611],"w_set_b":[1,8333],"b_set":[1,3330],"m_heads":[2,3881],"c_avian":[3,4062],"x_set":[2,3572],"t_set":[4,3549],"c_bear":[1,3948],"s_set":[1,3395],"h_set":[1,3883],"c_dragon":[11,3493],"c_eyehand":[1,3730],"ka_head":[4,6],"c_stag":[2,3213],"ka_torso":[7,9],"ka_limb":[15,34],"kr_set":[2,3],"f_set":[1,2783],"c_ooze":[1,2360],"c_spider":[1,2364],"boar":[1,1887],"c_serpent":[1,3192],"c_wolf":[1,3196],"c_kraken":[3,3236],"c_skeleton":[3,2480],"c_eyeball":[2,2479]}
+log: RCX start {"st":"ready","town":"0,0"}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":2,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":3,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":4,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"m","view":1,"tod":0.93,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":2,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":3,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":4,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"darkelf","sex":"f","view":1,"tod":0.93,"on":true,"rc":true,"kind":"base_f","err":""}

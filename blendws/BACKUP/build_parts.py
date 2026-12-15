@@ -39,6 +39,13 @@ RACES = {
                                      'armslegs/r-lowerleg-scale-vert-decr': 0.3}, build={'heavy': 0.35}),
 }
 KEEP = ('skin', 'eyes', 'hair', 'hairc')
+def slot_mat():
+    mt = bpy.data.materials.get('rc_slot')
+    if mt: return mt
+    mt = bpy.data.materials.new('rc_slot'); mt.use_nodes = True; nt = mt.node_tree
+    im = bpy.data.images.new('rc_slot', 4, 4); im.pixels = [0.5] * 64
+    t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; nt.links.new(t.outputs['Color'], nt.nodes['Principled BSDF'].inputs['Base Color'])
+    return mt
 def tusks(mc, names_obj):
     bm = bmesh.new()
     for sx in (-1, 1):
@@ -71,7 +78,8 @@ def build(rid, s):
         for kb in o.data.shape_keys.key_blocks:
             a = np.empty(len(kb.data) * 3, np.float32); kb.data.foreach_get('co', a); kb.data.foreach_set('co', (a.reshape(-1, 3) + Dl).ravel())
         o.data.update(); o.name = 'r_' + k; o.data.name = 'r_' + k
-        o.data.materials.clear()                         # the runtime uses the base instance's material
+        o.data.materials.clear(); o.data.materials.append(slot_mat())   # the runtime swaps in the base instance's material (a textured
+                                                                        # stand-in keeps the exporter writing the UVs)
     objs = list(P.values())
     if 'tusks' in R.get('extras', ()):
         mc = mh.to_bl(np.stack([mh.joint(Vf, j) for j in ('oris01', 'oris05', 'oris03.L', 'oris03.R')]).mean(0)[None])[0]
@@ -86,7 +94,8 @@ def build(rid, s):
     hip = float((Jp['hips'][2] - (Jp['foot.L'][2] + Jp['foot.R'][2]) / 2) / (J0['hips'][2] - (J0['foot.L'][2] + J0['foot.R'][2]) / 2))
     # proportions only: the runtime already sizes the whole figure to the game's race height, so divide out the overall height change
     H = float((Jp['head'][2] - (Jp['foot.L'][2] + Jp['foot.R'][2]) / 2) / (J0['head'][2] - (J0['foot.L'][2] + J0['foot.R'][2]) / 2))
-    sc = {k: round(min(1.3, max(0.72, v / H)), 4) for k, v in sc.items()}; hip = min(1.3, max(0.72, hip / H))
+    lat = ('clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'thigh.L', 'thigh.R')   # sideways offsets: the meshes do not widen with them, keep small
+    sc = {k: round(min(1.12, max(0.92, v / H)) if k in lat else min(1.2, max(0.8, v / H)), 4) for k, v in sc.items()}; hip = min(1.2, max(0.8, hip / H))
     json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build', {})}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
     p = K.export('%s/game_assets/chars/%s.glb' % (WS, name), objs, arm)
     print('[part] exported', p, os.path.getsize(p), 'hips', round(hip, 3), 'legs', sc['shin.L'], sc['foot.L'])
