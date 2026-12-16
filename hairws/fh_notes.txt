@@ -5,3 +5,4 @@ FH031/032 B07/B08: face drift (narrower, younger) like B01 - flag
 FH035/036 U02: dots on both cheeks ok
 FH048 U08 f brand: reads as faint scratch, weak
 TIER A APPROVED 2026-12-16 (52). Face drift on B01/B07/B08 irrelevant: beards are meshes on base head. U08 brand: use masculine decal for both.
+TierB: FH053 HighElf marking faint; FH063/064 DarkElf rune lines faint (male barely visible); FH071 Orc marking m: scars on cheek/tusk weak in front view; FH066/068 Dwarf f good braids

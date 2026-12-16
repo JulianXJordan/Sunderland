@@ -26,3 +26,12 @@ Batch 1 (base + parts): highelf, woodelf, darkelf, dwarf, orc, halfling x m/f.
         (dwarf auburn, wood elf/halfling browns, orc near-black), highelf barefoot, proof camera tweaks. test57 0 fails; dup check bark/speak only.
   shots: art/shots/b1 (runbatch), sheets: art/shots/b1/sheets/rc_part_<race>.png (partsheet.py). Re-render after any wbuild.
   NEXT: batch 2 (tiefling, dragonborn, goliath, gnome, goblin). refs now also have Human_m/f; Fey_f replaced (adult).
+
+2026-12-16 hair-and-face pass (batch 1, NOT merged; no batch 2 yet)
+  art/chars/build_hair.py: hairstyle library, one file per style on the shared base head: hair_<F02|M04|F07|BR2|BR4|UC|CU|CL|B05|B05L>_<s>
+    (refs /home/claude/hairws/refs/facehair: FH014 long loose = F02, FH004 = M04, FH019 twin braids = F07, FH029 = B05; note FH016 is the
+    crown braid, FH015 the ponytail). hairgen.parted(): centre parting, strands sweep sideways off the parting and round the face.
+  race parts no longer carry hair: rc.json 'hairs' (style list) + 'hairfit' (scalp/jaw scale+shift about the head centre, glTF axes);
+    p103 rcApplyHair folds the fit into each hair mesh's bind matrix; hair files load before the realistic body shows.
+  decals: overlay_skin(kinds): U07 freckles (wood elf), U05 claw scars (orc), shave (male elves/halfling). Halfling rounder face + softer build.
+  hair tints darker/cooler (RC_HAIRRACE). Before shots: art/shots/b1_before ; after: art/shots/b2.
