@@ -1,0 +1,16 @@
+H023 Mage II Wizard m: front view head turned 3/4 left, not front-facing - flag at end
+H037 Cryomancer III m: ice crown missing in front view, present in side/back/portrait - flag
+H032 Pyromancer III f: staff short (~hip height), optional
+H062 Cleric III f: staff short (~hip height), optional
+H061/H062 Cleric III m/f: crown shapes differ (m tall spikes, f sunburst halo-crown) - consistency note
+H079/H080 Shaman III m/f: feather headdress reads as a real-world Plains war bonnet - recommend redo with non-real-world headgear (antler/bone crown, spirit mask)
+H085 Bard III m: carries both a lute (front/side) and a lyre (back) - instrument inconsistent across views; f has lyre only
+H105/H106 Gladiator I: shield shown mounted on the spear butt (spear+shield fused) - weapon read issue, flag
+H107-H110 Gladiator II/III: same spear+shield fused in some views - flag
+H122 Sentinel III f: shield+hammer only in front view (missing from side/back) - minor
+H135 Dragoon I m: hair turns grey/white at the back in side+back views (doesn't match HB1) - flag
+H136 Dragoon I f: spear only in front view (missing side/back) - minor
+H141/H142 Corsair I: flintlock pistols are firearms - check fits setting (bible has guns?) - query
+H157 Grand Inquisitor m: stovepipe top hat reads anachronistic/comic - redo with tall capotain or mitre-like hat
+H158 Grand Inquisitor f: tricorn-style hat, differs from m - align headgear
+H153-H156: real-world Christian crosses on Inquisitor gear - suggest in-world sun/eye sigil (bible faiths)
