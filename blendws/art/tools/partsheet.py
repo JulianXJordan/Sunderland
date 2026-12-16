@@ -20,13 +20,22 @@ def row(title, ims, labels):
     for im, lb in zip(ims, labels): r.paste(im, (x, 36)); d.text((x + 4, 40 + H), lb, fill=(200, 200, 200), font=FS); x += im.width + 12
     return r
 FACE = (0.1, 0.0, 0.9, 0.8)
+REFN = {'highelf': 'High_Elf', 'woodelf': 'Wood_Elf', 'darkelf': 'Dark_Elf', 'dwarf': 'Dwarf', 'orc': 'Orc', 'halfling': 'Halfling'}
+def ref(race, sx, k):
+    # turnaround sheet (1920x1080): front, side, back, 3/4 portrait from left to right
+    p = '/home/claude/blendws/refs/races/%s_%s.webp' % (REFN.get(race, race), sx)
+    if not os.path.exists(p): return shot('__none__')
+    im = Image.open(p).convert('RGB'); w, h = im.size
+    box = [(0.0, 0.0, 0.17, 1.0), (0.17, 0.0, 0.33, 1.0), (0.33, 0.0, 0.5, 1.0), (0.5, 0.0, 1.0, 1.0)][k]
+    im = im.crop((int(w * box[0]), int(h * box[1]), int(w * box[2]), int(h * box[3]))); return im.resize((int(im.width * H / im.height), H), Image.LANCZOS)
 for race in RACES:
     rows = []
     for sx, sn in (('m', 'male'), ('f', 'female')):
         P = 'P_%s_%s_' % (race, sx)
-        rows.append(row('%s (%s); reference: the game description' % (DESC.get(race, race), sn),
-                        [shot(P + str(v)) for v in range(3)] + [shot(P + 'face_0', FACE), shot(P + 'face_3', FACE), shot(P + 'plain_1'), shot(P + 'night_1')],
-                        ['front', '3/4', 'back', 'face', 'face 3/4', 'plain set', 'night 3/4']))
+        rows.append(row('%s (%s): turnaround reference beside the in-game render' % (DESC.get(race, race), sn),
+                        [ref(race, sx, 0), shot(P + '0'), ref(race, sx, 2), shot(P + '2'), ref(race, sx, 3), shot(P + 'face_0', FACE), shot(P + 'face_3', FACE)],
+                        ['ref front', 'game front', 'ref back', 'game back', 'ref portrait', 'game face', 'game face 3/4']))
+        rows.append(row('%s (%s): more in-game views' % (race, sn), [shot(P + '1'), shot(P + 'plain_1'), shot(P + 'night_1')], ['3/4', 'plain set (linen)', 'night 3/4']))
     W = max(r.width for r in rows); o = Image.new('RGB', (W, sum(r.height for r in rows)), (24, 22, 20)); y = 0
     for r in rows: o.paste(r, (0, y)); y += r.height
     p = os.path.join(OUT, 'rc_part_' + race + '.png'); o.save(p); print(p, o.size)

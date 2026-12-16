@@ -13,16 +13,16 @@ from scipy.spatial import cKDTree
 from mathutils import Vector
 WS = '/home/claude/blendws'
 def g(s): return 'female' if s == 'f' else 'male'
-EARS = {'ears/l-ear-shape-pointed': 1.0, 'ears/r-ear-shape-pointed': 1.0, 'ears/l-ear-scale-vert-incr': 1.0, 'ears/r-ear-scale-vert-incr': 1.0,
+EARS = {'ears/l-ear-rot-backward': 0.6, 'ears/r-ear-rot-backward': 0.6, 'ears/l-ear-shape-pointed': 1.0, 'ears/r-ear-shape-pointed': 1.0, 'ears/l-ear-scale-vert-incr': 1.0, 'ears/r-ear-scale-vert-incr': 1.0,
         'ears/l-ear-scale-incr': 0.6, 'ears/r-ear-scale-incr': 0.6, 'ears/l-ear-wing-incr': 1.0, 'ears/r-ear-wing-incr': 1.0}
 # face: head/face/ear targets (shape field) ; prop: height/limb targets (bone proportions only) ; build: default morph weights
 RACES = {
-    'highelf': dict(ear_amp=2.2, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.7, 'cheek/r-cheek-bones-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.3, 'chin/chin-prominent-incr': 0.2,
+    'highelf': dict(ear_amp=3.6, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.7, 'cheek/r-cheek-bones-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.3, 'chin/chin-prominent-incr': 0.2,
                                                  'eyebrows/eyebrows-angle-up': 0.4, 'head/head-oval': 0.6}),
                     prop=lambda s: {'neck/neck-scale-vert-incr': 0.5, f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.6}, build={'slim': 0.55}),
-    'woodelf': dict(ear_amp=2.2, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5, 'nose/nose-point-up': 0.3, 'eyebrows/eyebrows-angle-up': 0.3,
+    'woodelf': dict(ear_amp=3.6, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5, 'nose/nose-point-up': 0.3, 'eyebrows/eyebrows-angle-up': 0.3,
                                                  'chin/chin-triangle': 0.4}), prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25}, build={'slim': 0.45}),
-    'darkelf': dict(ear_amp=2.2, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5,
+    'darkelf': dict(ear_amp=3.6, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5,
                                                  'eyebrows/eyebrows-angle-up': 0.6, 'nose/nose-scale-horiz-decr': 0.2, 'chin/chin-prominent-incr': 0.3}), prop=lambda s: {}, build={'slim': 0.5}),
     'dwarf': dict(face=lambda s: {'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-volume-incr': 0.7, 'nose/nose-point-width-incr': 0.5, 'eyebrows/eyebrows-trans-forward': 0.8,
                                   'head/head-square': 0.6, 'head/head-scale-horiz-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.8},
@@ -49,8 +49,8 @@ def slot_mat():
 def tusks(mc, names_obj):
     bm = bmesh.new()
     for sx in (-1, 1):
-        base = Vector((mc[0] + sx * 0.018, mc[1] - 0.004, mc[2] - 0.016)); tip = base + Vector((sx * 0.004, 0.012, 0.03))
-        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.0068, radius2=0.0012, depth=(tip - base).length)
+        base = Vector((mc[0] + sx * 0.02, mc[1] - 0.006, mc[2] - 0.02)); tip = base + Vector((sx * 0.006, 0.014, 0.042))
+        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.0085, radius2=0.0015, depth=(tip - base).length)
         rot = (tip - base).to_track_quat('Z', 'Y').to_matrix().to_4x4(); bmesh.ops.transform(bm, matrix=rot, verts=r['verts'])
         bmesh.ops.translate(bm, verts=r['verts'], vec=(base + tip) / 2)
     me = bpy.data.meshes.new('r_x_tusks'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('r_x_tusks', me); bpy.context.scene.collection.objects.link(o)
@@ -71,7 +71,7 @@ def build(rid, s):
     V0 = mh.morph(bm); Vf = mh.morph(dict(bm, **R['face'](s)))
     Q0 = mh.pose_to(V0, G)[body]; D = mh.pose_to(Vf, G, Vref=V0)[body] - Q0
     if R.get('ear_amp'):   # the MakeHuman ear targets are subtle: exaggerate the ear region for elves so the points read at game distance
-        T = mh.targets(); ei = np.unique(np.concatenate([T['targets/ears/%s-ear-shape-pointed.index' % sd] for sd in ('l', 'r')]).astype(np.int64))
+        T = mh.targets(); ei = np.unique(np.concatenate([T['targets/ears/%s-ear-%s.index' % (sd, k)] for sd in ('l', 'r') for k in ('shape-pointed', 'scale-vert-incr', 'wing-incr')]).astype(np.int64))
         Vfx = Vf.copy(); Vfx[ei] = V0[ei] + (Vf[ei] - V0[ei]) * R['ear_amp']; D = mh.pose_to(Vfx, G, Vref=V0)[body] - Q0
     hw = (W[:, mh.NAMES.index('head')] + W[:, mh.NAMES.index('neck')] * 0.5)[body]; D *= np.clip(hw * 1.5, 0, 1)[:, None]   # head/face/ears only
     tree = cKDTree(Q0)

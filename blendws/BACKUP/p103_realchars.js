@@ -87,6 +87,14 @@ const RC_AUTH = { felinari_m: 1, saurian_m: 1, kobold_m: 1 }; // fur / scale ski
 const RC_SKIN = { duergar_m: { base: [0.4, 0.412, 0.471], pal: ['#363b47', '#3f4450', '#484d59', '#31353f'] },
   firbolg_m: { base: [0.792, 0.592, 0.482], pal: ['#3e4a62', '#46526a', '#36425a', '#4a5468'] } };   // firbolg blue-grey
 // canonical hair per race (sheet), replacing the game's colour: aasimar silver-white, firbolg tawny
+// race-sheet skin for the base+part races (refs/races turnarounds): stored ~0.55-0.7x of the displayed colour (tone mapping lifts it)
+const RC_SB = [0.8, 0.596, 0.478];
+Object.assign(RC_SKIN, {
+  race_orc: { base: RC_SB, pal: ['#55624a', '#4c5a44', '#5c6a50', '#48543f'] },          // grey-green
+  race_darkelf: { base: RC_SB, pal: ['#5e5a6e', '#665f78', '#575466', '#6a6478'] },      // ash-grey to lilac
+  race_highelf: { base: RC_SB, pal: ['#d4c2ae', '#dccab6', '#ccb9a4'] },                 // pale ivory
+  race_woodelf: { base: RC_SB, pal: ['#9c6e4c', '#a87a56', '#8e6244', '#b08460'] },      // bronze
+});
 const RC_HAIRFIX = { aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] };
 // ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
 const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
@@ -174,7 +182,7 @@ function rcMake(m) {
     if (!o.isMesh) return;
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
-    if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
+    if (nm === 'skin') { const SKP = (S.part && RC_SKIN[S.part.replace(/_[mf]$/, '')]) || RC_SKIN[S.kind]; if (SKP) o.material = rcTintMat(o.material, SKP.base, SKP.pal[(S.h >>> 5) % SKP.pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
     else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', RC_HAIRMUL); }
     else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
