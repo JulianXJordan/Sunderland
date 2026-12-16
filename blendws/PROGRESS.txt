@@ -22,3 +22,7 @@ Batch 1 (base + parts): highelf, woodelf, darkelf, dwarf, orc, halfling x m/f.
         (dwarf_m, orc_m), bun (r_x_hairknot). Orc: brawn .9 + hulk 1.3, clav x1.12, barefoot. Dwarf: barrel/brawn/hulk/heavy. Elf ears smaller.
   runtime p103: one skin material on skin/bare/feet (race overlay included); RC_PLAIN greige tunic/trousers + rope belt; bodice hidden for parts.
   tools: art/tools/preview.py (Cycles CPU quick preview, flat colours, no bone proportions).
+  later: male shave overlay (elves, halfling: atlas stubble smoothed below the eyes), grey hair-tint base RC_GREY for parts, darker hair tints
+        (dwarf auburn, wood elf/halfling browns, orc near-black), highelf barefoot, proof camera tweaks. test57 0 fails; dup check bark/speak only.
+  shots: art/shots/b1 (runbatch), sheets: art/shots/b1/sheets/rc_part_<race>.png (partsheet.py). Re-render after any wbuild.
+  NEXT: batch 2 (tiefling, dragonborn, goliath, gnome, goblin). refs now also have Human_m/f; Fey_f replaced (adult).

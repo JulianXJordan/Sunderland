@@ -23,7 +23,7 @@
     const cx = x + Math.sin(ang) * d, cz = z - Math.cos(ang) * d;
     // aim at the realistic head when there is one (races differ in height)
     await frames(12); m.g.updateMatrixWorld(true);
-    let hy = y + 1.98 * k; try { if (face && m._rc && m._rc.on) { const v = new THREE.Vector3(); m._rc.inst.by.head.getWorldPosition(v); hy = v.y + 0.08; } } catch (e) {}
+    let hy = y + 1.98 * k; try { if (face && m._rc && m._rc.on) { const v = new THREE.Vector3(); m._rc.inst.by.head.getWorldPosition(v); hy = v.y - 0.12; } } catch (e) {}
     CAM = face ? [cx, hy + 0.16, cz, x, hy + 0.12, z] : [cx, y + 1.45 * k, cz, x, y + 1.15 * k, z];
     G.P.pos.x = cx; G.P.pos.z = cz; G.P.pos.y = heightAt(cx, cz); await frames(30);
     const mats = []; try { if (view === 3) m._rc.inst.model.traverse((q) => { if (q.isMesh && q.visible) mats.push(rcPiece(q) + ':' + q.material.color.getHexString() + ':' + (q.material.map && q.material.map.image ? (q.material.map.image.width || 0) : '-') + ':' + (q.morphTargetInfluences ? q.morphTargetInfluences.map((x) => x.toFixed(2)).join('/') : '')); }); } catch (e) { mats.push('E' + e); }

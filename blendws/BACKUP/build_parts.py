@@ -126,10 +126,10 @@ def overlay_skin(o, kind, Qf, G):
         lis = list(poly.loop_indices)
         for a_, b_, c_ in ((lis[0], lis[i], lis[i + 1]) for i in range(1, len(lis) - 1)):
             ids = [me.loops[l].vertex_index for l in (a_, b_, c_)]; P3 = Wv[ids]
-            if P3[:, 2].min() < ec[2] - 0.12 or P3[:, 1].max() < ec[1] - 0.06: continue   # the face only
+            if P3[:, 2].min() < ec[2] - 0.16 or P3[:, 1].max() < ec[1] - (0.13 if shave else 0.06): continue   # the face only
             UV = np.array([uvl[l].uv[:] for l in (a_, b_, c_)]) * sc + lo; X = UV * [Wd, Ht]
             x0, y0 = np.floor(X.min(0)).astype(int); x1, y1 = np.ceil(X.max(0)).astype(int)
-            if x1 - x0 > 60 or y1 - y0 > 60: continue
+            if x1 - x0 > 160 or y1 - y0 > 160: continue
             ys, xs = np.mgrid[max(0, y0):min(Ht, y1 + 1), max(0, x0):min(Wd, x1 + 1)]; pts = np.stack([xs + 0.5, ys + 0.5], -1).reshape(-1, 2)
             T = np.array([[X[1, 0] - X[0, 0], X[2, 0] - X[0, 0]], [X[1, 1] - X[0, 1], X[2, 1] - X[0, 1]]])
             if abs(np.linalg.det(T)) < 1e-9: continue
@@ -138,7 +138,7 @@ def overlay_skin(o, kind, Qf, G):
             Pp = w[inside] @ P3; yy = ys.reshape(-1)[inside]; xx = xs.reshape(-1)[inside]
             if shave:   # stubble (dark, low-red texels) -> the skin median, below the eyes
                 sk = np.array([0.8, 0.596, 0.478], np.float32); low = Pp[:, 2] < ec[2] - 0.02; c = px[yy, xx, :3]
-                dark = np.clip((sk.sum() - c.sum(1)) / 0.5, 0, 1) * low * (c[:, 0] / (c[:, 1] + 1e-3) < 1.5)
+                lips = (c[:, 0] / (c[:, 1] + 1e-3) > 1.55) & (c.sum(1) > 1.35); dark = 0.88 * low * ~lips
                 px[yy, xx, :3] = c * (1 - dark[:, None]) + sk * dark[:, None]
             if kind == 'freckles':
                 d = np.min(np.stack([np.linalg.norm(Pp - s_, axis=1) for s_ in spots]), 0); a = np.clip(1 - d / 0.0022, 0, 1) * 0.45
