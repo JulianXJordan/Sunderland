@@ -9,3 +9,6 @@ TierB: FH053 HighElf marking faint; FH063/064 DarkElf rune lines faint (male bar
 FH077 Halfling hair M: full-body sheet not head-and-shoulders AND reads childlike (chubby child proportions) - REDO
 FH079 Halfling marking M: face reads childlike - REDO with adult features
 FH073-076 Goblin ok; FH081/082 Gnome ok
+FH083/084 Gnome marking: geometric eye-corner dot tattoos not visible - REDO candidate
+FH087 Tiefling marking m: brow sigil faint, ok-ish
+Dragonborn FH089-092 good
