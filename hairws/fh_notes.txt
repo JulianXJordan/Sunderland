@@ -1,3 +1,5 @@
 FH010 M10 ridge: reads as mohawk, OK
 FH025 B01 clean-shaven: face differs noticeably from HB1 (younger, narrower, scar faint) - flag
 FH026 B02 stubble: face drift, softer - minor
+FH031/032 B07/B08: face drift (narrower, younger) like B01 - flag
+FH035/036 U02: dots on both cheeks ok
