@@ -26,7 +26,7 @@ function rcLoad() {   // sets up the loader only; each asset is fetched the firs
 }
 // RC.lib[k]: undefined = not asked for yet, 0 = loading, null = failed (stays procedural), object = ready
 function rcNeed(k) {
-  if (!RC.url[k] && /^(race|base)_/.test(k)) RC.url[k] = 'assets/chars/' + k + '.glb.json';
+  if (!RC.url[k] && /^(race|base|hair)_/.test(k)) RC.url[k] = 'assets/chars/' + k + '.glb.json';
   if (RC.st !== 'ready' || !RC.url[k] || RC.lib[k] !== undefined) return RC.lib[k];
   RC.lib[k] = 0; RC.busy = (RC.busy || 0) + 1;
   const V = RC.V, loader = RC.loader;
@@ -205,7 +205,7 @@ function rcMake(m) {
   // the exported bodies face +Z; the game's people face -Z: a half-turn pivot above the model (drive maths stays in model space)
   const flip = new THREE.Group(); flip.add(root); flip.rotation.y = 0; flip.name = 'rc_' + S.kind; flip.userData.rc = 1;
   const I = { root: flip, model: root, by, L };
-  if (S.part && RC.lib[S.part]) rcApplyPart(m, I, RC.lib[S.part]);
+  if (S.part && RC.lib[S.part]) { rcApplyPart(m, I, RC.lib[S.part]); for (const k of S.hairK || []) if (RC.lib[k]) rcApplyHair(m, I, RC.lib[k], RC.lib[S.part].rc || {}); }
   return I;
 }
 // ----- race part on the shared base (all-races plan) -----
@@ -261,6 +261,31 @@ function rcApplyPart(m, I, PL) {
     const d = o.morphTargetDictionary; o.morphTargetInfluences.fill(0); for (const k in W) if (d[k] !== undefined) o.morphTargetInfluences[d[k]] = W[k];
   });
   S.wx = 0;
+}
+// ----- hairstyle library (hair_<style>_<sex>: built on the shared base head, reused by every race) -----
+// r_hair / r_hairc replace the base fallback hair; r_x_ring* keep their own metal material. The race fits the style to its head with a
+// scale about the head centre (rc.hairfit.scalp | jaw, from the race part), folded into each skinned mesh's bind matrix.
+function rcApplyHair(m, I, HL, prc) {
+  const S = m._rc, base = {};
+  I.model.traverse((o) => { if (o.isMesh && !o.userData.rcHair) base[rcPiece(o)] = base[rcPiece(o)] || o; });
+  const f = (prc.hairfit || {})[(HL.rc && HL.rc.fit) || 'scalp'], M = new THREE.Matrix4();
+  if (f) { const c = f.c, s = f.s, t = f.t || [0, 0, 0]; M.makeTranslation(c[0] + t[0], c[1] + t[1], c[2] + t[2]).multiply(new THREE.Matrix4().makeScale(s[0], s[1], s[2])).multiply(new THREE.Matrix4().makeTranslation(-c[0], -c[1], -c[2])); }
+  const root = THREE.SkeletonUtils.clone(HL.root), skin = [];
+  root.traverse((o) => { if (o.isSkinnedMesh) skin.push(o); });
+  for (const o of skin) {
+    const nm = rcPiece(o), b = base[nm === 'hairc' ? 'hairc' : nm === 'hair' ? 'hair' : ''] ;
+    const sk = new THREE.Skeleton(o.skeleton.bones.map((bn) => I.by[bn.name.replace(/[^A-Za-z]/g, '')] || bn), o.skeleton.boneInverses);
+    o.bind(sk, M.clone().multiply(o.bindMatrix)); o.castShadow = nm !== 'hairc'; o.frustumCulled = true; o.userData.rcHair = 1;
+    const own = o.material && o.material.map, src = b || (/^x_hair/.test(nm) ? base.hair : null);
+    if (src && own) {
+      const k = 'hairlib|' + src.material.uuid + '|' + HL.kind; let mm = RC_MATS.get(k);
+      if (!mm) { mm = src.material.clone(); mm.map = own; own.encoding = THREE.LinearEncoding; if (nm === 'hairc') { mm.alphaTest = 0.5; mm.transparent = false; mm.side = THREE.DoubleSide; } RC_MATS.set(k, mm); }
+      o.material = mm;
+    }
+    if (b) { b.visible = false; b.userData.rcPart = 1; }
+  }
+  root.traverse((o) => { if (o.isBone) o.visible = false; });
+  I.model.add(root);
 }
 let RCV = null; // scratch maths objects, made on first use (the Node harness has no real THREE)
 function rcV() { return RCV || (RCV = { qF: new THREE.Quaternion(), qa: new THREE.Quaternion(), qgi: new THREE.Quaternion(), v: new THREE.Vector3(), v2: new THREE.Vector3(), s: new THREE.Vector3(), inv: new THREE.Matrix4(), Y: new THREE.Vector3(0, 1, 0), X: new THREE.Vector3(1, 0, 0) }); }
@@ -396,6 +421,8 @@ function rcDrive(m) {
       if (!k) return r; S.kind = k;
     }
     if (S.part && !rcNeed(S.part)) return r;   // the race part is required: until it arrives (or if it fails) the procedural model stays
+    if (S.part && !S.hairK) S.hairK = (((RC.lib[S.part] || {}).rc || {}).hairs || []).map((h) => 'hair_' + h);   // the race's hairstyle files
+    if (S.hairK && S.hairK.some((k) => rcNeed(k) === 0)) return r;   // wait for them (a failed one is simply left out)
     if (S.sets) for (const k of S.sets) rcNeed(k);
     const pv = typeof CPV !== 'undefined' && CPV.m === m; // the creation preview always shows it
     if (pv) { if (RC.on) { if (rcAttach(m)) try { rcDrive(m); } catch (e) { RC.err = String(e); rcDetach(m); } } else rcDetach(m); return r; }

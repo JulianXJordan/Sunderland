@@ -50,10 +50,10 @@ def build(sid, s):
         cw = cap(lift=0.005); HG.parted(H, cw, 0.1, n=120, layers=2, back_to=True)
         for sx in (-1, 1):   # twin braids from behind the ears, down the front of the shoulders
             r = cw[np.argmin(np.abs(cw[:, 0] - sx * 0.062) * 3 + np.abs(cw[:, 1] - (ear_y - 0.03)) + np.abs(cw[:, 2] - (eye[2] - 0.01)))]
-            Pth = H.path(r, 0.42, comb=0.0, clear=0.022, drift=(sx * 0.06, 0.32, 0)); H.braid(Pth, 0.03); braid_ties(Pth)
+            Pth = H.path(r, 0.42, comb=0.0, clear=0.016, drift=(sx * 0.02, 0.15, 0)); H.braid(Pth, 0.03); braid_ties(Pth)
     elif sid == 'BR2':
         for sx in (-1, 1):
-            r = np.array([sx * 0.06, ear_y - 0.035, eye[2] + 0.0], np.float32); Pth = H.path(r, 0.34, comb=0.0, clear=0.022, drift=(sx * 0.06, 0.3, 0)); H.braid(Pth, 0.028); braid_ties(Pth)
+            r = np.array([sx * 0.06, ear_y - 0.035, eye[2] + 0.0], np.float32); Pth = H.path(r, 0.34, comb=0.0, clear=0.016, drift=(sx * 0.02, 0.12, 0)); H.braid(Pth, 0.028); braid_ties(Pth)
     elif sid == 'BR4':
         for sx, dy, L in ((-0.062, -0.02, 0.4), (0.062, -0.02, 0.4), (-0.05, -0.06, 0.32), (0.05, -0.06, 0.32)):
             r = np.array([sx, ear_y + dy, eye[2] + 0.03], np.float32); Pth = H.path(r, L, comb=0.1, clear=0.026, drift=(np.sign(sx) * 0.05, 0.2 if dy > -0.04 else -0.1, 0)); H.braid(Pth, 0.017); braid_ties(Pth)
@@ -70,11 +70,11 @@ def build(sid, s):
     elif sid in ('B05', 'B05L'):
         fit = 'jaw'; long_ = sid == 'B05L'
         H.beard(0.13 if long_ else 0.055, n=110 if long_ else 90, width=0.03)
-        Pth = H.path(np.array([0, mouth[1] + 0.004, mouth[2] - 0.055], np.float32), 0.3 if long_ else 0.2, comb=-0.3, clear=0.03, drift=(0, 0.25, 0))
+        Pth = H.path(np.array([0, mouth[1] + 0.004, mouth[2] - 0.055], np.float32), 0.3 if long_ else 0.2, comb=-0.1, clear=0.024, drift=(0, 0.06, 0))
         H.braid(Pth, 0.03 if long_ else 0.026); braid_ties(Pth, (0.35, 0.7) if long_ else (0.45, 0.8))
         if long_:
             for sx in (-0.03, 0.03):
-                P2 = H.path(np.array([sx, mouth[1] - 0.006, mouth[2] - 0.045], np.float32), 0.24, comb=-0.3, clear=0.032, drift=(np.sign(sx) * 0.04, 0.25, 0)); H.braid(P2, 0.022); braid_ties(P2, (0.85,))
+                P2 = H.path(np.array([sx, mouth[1] - 0.006, mouth[2] - 0.045], np.float32), 0.24, comb=-0.1, clear=0.026, drift=(np.sign(sx) * 0.03, 0.06, 0)); H.braid(P2, 0.022); braid_ties(P2, (0.85,))
     o = H.build('r_hairc', groups, mc)
     if o: objs.append(o)
     for ob in objs:

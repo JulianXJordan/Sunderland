@@ -115,15 +115,19 @@ class Hair:
     def beard(self, L, n=70, width=0.035, braids=0):
         """strands rooted on the jaw, chin, cheeks and upper lip, falling onto the chest"""
         B = self.B; e, mo = self.F['eye'], self.F['mouth']
-        m = (B[:, 2] < mo[2] + 0.02) & (B[:, 2] > mo[2] - 0.075) & (B[:, 1] > e[1] - 0.075) & (np.abs(B[:, 0]) < 0.065)
+        m = (B[:, 2] < mo[2] - 0.012) & (B[:, 2] > mo[2] - 0.075) & (B[:, 1] > e[1] - 0.075) & (np.abs(B[:, 0]) < 0.065)
         m &= ~((np.abs(B[:, 0]) < 0.022) & (B[:, 2] > mo[2] - 0.012) & (B[:, 2] < mo[2] + 0.006))   # keep the lips clear
         d = np.linalg.norm((B - self.hc)[:, [0, 1]], axis=1); idx = np.nonzero(m)[0]
         if not len(idx): return
         for k in range(2):
             for r in B[self.R.choice(idx, size=min(n, len(idx)), replace=False)]:
                 o = r - np.array([0, self.hc[1], r[2]], np.float32); o /= np.linalg.norm(o) + 1e-6
-                P = self.path(r + o * (0.006 + 0.006 * k), L * self.R.uniform(0.6, 1.0) * (1 - 2.5 * max(0, abs(r[0]) - 0.03)), comb=-0.3, clear=0.012 + 0.008 * k, drift=(0, 0.25, 0))
+                P = self.path(r + o * (0.006 + 0.006 * k), L * self.R.uniform(0.6, 1.0) * (1 - 2.5 * max(0, abs(r[0]) - 0.03)), comb=-0.1, clear=0.008 + 0.006 * k, drift=(0, 0.1, 0))
                 self.strip(P, width * self.R.uniform(0.8, 1.2), 'straight', taper=0.45)
+        for sd in (-1, 1):   # moustache: short strands from the upper lip sweeping down past the mouth corners
+            for j in range(10):
+                r = np.array([sd * (0.006 + 0.0025 * j), mo[1] + 0.012 - 0.001 * j, mo[2] + 0.012], np.float32)
+                P = self.path(r, 0.035 + 0.002 * j, comb=-0.1, clear=0.006, drift=(sd * 0.6, 0.1, 0)); self.strip(P, 0.012, 'straight', taper=0.4)
         for sx in ([-0.022, 0.022] if braids == 2 else [0.0] if braids == 1 else []):
             r = np.array([sx, mo[1] + 0.005, mo[2] - 0.06], np.float32); P = self.path(r, L * 1.1, comb=-0.3, clear=0.03, drift=(0, 0.25, 0)); self.braid(P, 0.024)
     def side_braids(self, cap, L, xs=(-0.06, 0.06), y=None, width=0.024):
