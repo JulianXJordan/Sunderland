@@ -9,7 +9,7 @@ SKIN = {'highelf': (0.9, 0.75, 0.65), 'darkelf': (0.5, 0.48, 0.58), 'woodelf': (
 K.reset()
 def imp(p):
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); return [o for o in bpy.data.objects if o not in before]
-A = imp('%s/art/build/src/base_%s.glb' % (WS, s)) if os.path.exists('%s/art/build/src/base_%s.glb' % (WS, s)) else imp('%s/game_assets/chars/base_%s.glb' % (WS, s))
+_s = '%s/game_assets/chars/base_%s.glb' % (WS, s); A = imp(_s if b'EXT_meshopt' not in open(_s, 'rb').read(4096) else '%s/art/build/src/base_%s.glb' % (WS, s))
 B = imp('%s/game_assets/chars/race_%s.glb' % (WS, n))
 def piece(o):
     p = o

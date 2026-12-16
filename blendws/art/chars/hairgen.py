@@ -59,13 +59,13 @@ class Hair:
         v = np.array([n0[0] * 0.3, -comb, 0.4 * n0[2]], np.float32); v /= np.linalg.norm(v); s = 0.0
         hz = float(self.G['head'][2])
         while s < L:
-            c = comb if p[2] > hz + 0.06 else 0.2
+            c = comb if p[2] > hz + 0.06 else (0.2 if comb >= 0 else 0.0)
             g = np.array([drift[0], -c * 0.6 + drift[1], -1.0], np.float32); g /= np.linalg.norm(g)
             v = v * 0.55 + g * 0.45; v /= np.linalg.norm(v); q = p + v * (step if p[2] > hz - 0.04 else step * 2.2)
             d, i = self.bt.query(q); cl = clear if q[2] > hz - 0.06 else clear + 0.012
             if d < cl:
                 nrm = q - self.B[i]; nrm /= np.linalg.norm(nrm) + 1e-6; q = self.B[i] + nrm * cl
-            v = (q - p) / (np.linalg.norm(q - p) + 1e-6); p = q; s += step; out.append(p.copy())
+            dl = np.linalg.norm(q - p); v = (q - p) / (dl + 1e-6); p = q; s += dl; out.append(p.copy())
         return np.array(out)
     def strip(self, P, width, kind='straight', taper=0.6, sub=None):
         n = len(P); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1, keepdims=True) + 1e-6
@@ -98,12 +98,14 @@ class Hair:
         if behind_ears is not None: m &= ~((np.abs(W[:, 0]) > 0.045) & (W[:, 1] > behind_ears))
         if zmin is not None: m &= W[:, 2] > zmin
         idx = np.nonzero(m)[0]; pick = self.R.choice(idx, size=min(n, len(idx)), replace=False); return W[pick]
-    def long(self, cap, L, n=80, width=0.04, kind='straight', ear_y=None, layers=2):
+    def long(self, cap, L, n=80, width=0.04, kind='straight', ear_y=None, layers=2, front=0.0):
         eye = self.F['eye']; fc = eye[1] - 0.035
         for k in range(layers):
             for r in self.roots(cap, n, front_cut=fc, behind_ears=ear_y):
                 l = L * self.R.uniform(0.85, 1.05) * (0.75 if r[1] > eye[1] - 0.06 and abs(r[0]) > 0.05 else 1)
-                P = self.path(r + (r - self.hc) / np.linalg.norm(r - self.hc) * (0.004 + 0.006 * k), l, comb=1.0, clear=0.012 + 0.006 * k)
+                fwd = abs(r[0]) > 0.045 and r[1] > (ear_y if ear_y is not None else eye[1] - 0.1) - 0.045 and self.R.random() < front
+                P = self.path(r + (r - self.hc) / np.linalg.norm(r - self.hc) * (0.001 + 0.005 * k), l * (0.8 if fwd else 1), comb=1.0, clear=0.009 + 0.006 * k,
+                              drift=(np.sign(r[0]) * 0.12, 0.35, 0) if fwd else (0, -0.15, 0))
                 self.strip(P, width * self.R.uniform(0.8, 1.2), kind)
     def short(self, cap, L, n=60, width=0.035, kind='curly'):
         eye = self.F['eye']
@@ -189,29 +191,26 @@ def bun(top, r, like_groups, mat, kind='curly'):
 def skin_cap(skin, groups_like, face, ear_pts, crest=None, lift=0.0055):
     """a smooth scalp cap cut from the race head skin above a hairline curve (front hairline high on the forehead, over the ears, down to
     the nape), lifted along the normals (edge on the skin, `lift` inside), its rim snapped onto the curve (no zigzag edge)"""
-    eye = face['eye']; W = K_world(skin); me = skin.data
-    gi = {g.index: g.name for g in skin.vertex_groups}; hw = np.zeros(len(W), np.float32)
-    for v in me.vertices:
-        for g in v.groups:
-            if gi[g.group] == 'head': hw[v.index] = g.weight
+    """skin = (Q, faces, head_w, ear_idx): the posed MakeHuman body (dense scalp, race face) instead of the shipped head skin (decimated scalp)"""
+    eye = face['eye']; Q, FACES, hw, ear_idx = skin; W = Q
     cy = eye[1] - 0.085; th = np.abs(np.arctan2(W[:, 0], W[:, 1] - cy))
     zl = eye[2] + np.interp(th, [0, 0.6, 1.25, 1.9, 2.4, np.pi], [0.058, 0.052, 0.032, 0.03, -0.02, -0.065])
-    ear = np.zeros(len(W), bool)
-    if ear_pts is not None and len(ear_pts):
-        d, _ = cKDTree(ear_pts).query(W); ear = d < 0.012
-    ear |= np.abs(W[:, 0]) > 0.076
+    ear = np.zeros(len(W), bool); ear[ear_idx] = True
     ok = (W[:, 2] > zl) & (hw > 0.5) & ~ear
     if crest is not None: ok &= np.abs(W[:, 0]) < crest
-    faces = [p for p in me.polygons if all(ok[i] for i in p.vertices)]
-    used = sorted({i for p in faces for i in p.vertices}); ix = {v: k for k, v in enumerate(used)}
-    nr = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('normal', nr); M = np.array(skin.matrix_world, np.float32); N = nr.reshape(-1, 3) @ M[:3, :3].T
-    N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-6
-    bm = bmesh.new(); vs = []
-    for i in used: vs.append(bm.verts.new(W[i]))
-    for p in faces:
-        try: bm.faces.new([vs[ix[i]] for i in p.vertices])
+    faces = [f for f in FACES if all(ok[i] for i in f)]
+    used = sorted({i for f in faces for i in f}); ix = {v: k for k, v in enumerate(used)}
+    print('[cap] faces', len(faces))
+    bm = bmesh.new(); vs = [bm.verts.new(W[i]) for i in used]
+    for f in faces:
+        try: bm.faces.new([vs[ix[i]] for i in f])
         except ValueError: pass
-    bm.verts.ensure_lookup_table(); bnd = np.array([v.is_boundary for v in bm.verts]); U = np.array(used)
+    bm.normal_update(); bm.verts.ensure_lookup_table(); U = np.array(used)
+    N = np.array([v.normal for v in bm.verts], np.float32); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-6
+    W = W[U]; zl = zl[U]
+    c0 = np.array([0, eye[1] - 0.085, eye[2]], np.float32)
+    if np.mean(np.sum(N * (W - c0), 1)) < 0: N = -N
+    bnd = np.array([v.is_boundary for v in bm.verts]); used = list(range(len(U))); U = np.arange(len(U))
     # distance (in hops) from the rim: the lift grows from 0 at the rim to `lift` three rings in
     hop = np.where(bnd, 0, 99); fr = list(np.nonzero(bnd)[0]); k = 0
     while fr and k < 3:
@@ -234,8 +233,8 @@ def skin_cap(skin, groups_like, face, ear_pts, crest=None, lift=0.0055):
                 nb = [e.other_vert(v) for e in v.link_edges if e.is_boundary]
                 if len(nb) == 2: new[v] = (v.co * 2 + nb[0].co + nb[1].co) / 4
             for v, c in new.items(): v.co = c
-    me2 = bpy.data.meshes.new('r_hair'); bm.to_mesh(me2); bm.free(); me2.uv_layers.new(name='UVMap')
-    o = bpy.data.objects.new('r_hair', me2); bpy.context.scene.collection.objects.link(o)
+    me2 = bpy.data.meshes.new('r_hair_new'); bm.to_mesh(me2); bm.free(); me2.uv_layers.new(name='UVMap')
+    o = bpy.data.objects.new('r_hair_new', me2); bpy.context.scene.collection.objects.link(o)
     for n in groups_like: o.vertex_groups.new(name=n)
     o.vertex_groups['head'].add(list(range(len(me2.vertices))), 1.0, 'REPLACE')
     for p in me2.polygons: p.use_smooth = True

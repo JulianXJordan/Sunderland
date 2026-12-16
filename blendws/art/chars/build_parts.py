@@ -17,12 +17,12 @@ EARS = {'ears/l-ear-rot-backward': 0.6, 'ears/r-ear-rot-backward': 0.6, 'ears/l-
         'ears/l-ear-scale-incr': 0.6, 'ears/r-ear-scale-incr': 0.6, 'ears/l-ear-wing-incr': 1.0, 'ears/r-ear-wing-incr': 1.0}
 # face: head/face/ear targets (shape field) ; prop: height/limb targets (bone proportions only) ; build: default morph weights
 RACES = {
-    'highelf': dict(ear_amp=2.3, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.7, 'cheek/r-cheek-bones-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.3, 'chin/chin-prominent-incr': 0.2,
+    'highelf': dict(ear_amp=1.9, front=0.45, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.7, 'cheek/r-cheek-bones-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.3, 'chin/chin-prominent-incr': 0.2,
                                                  'eyebrows/eyebrows-angle-up': 0.4, 'head/head-oval': 0.6}),
                     prop=lambda s: {'neck/neck-scale-vert-incr': 0.5, f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.6}, build={'slim': 0.55}, style={'m': [('long', 0.42)], 'f': [('long', 0.56)]}),
-    'woodelf': dict(ear_amp=2.3, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5, 'nose/nose-point-up': 0.3, 'eyebrows/eyebrows-angle-up': 0.3,
+    'woodelf': dict(ear_amp=1.9, front=0.35, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5, 'nose/nose-point-up': 0.3, 'eyebrows/eyebrows-angle-up': 0.3,
                                                  'chin/chin-triangle': 0.4}), prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25}, build={'slim': 0.45}, overlay='freckles', style={'m': [('long', 0.36), ('braids', 0.36)], 'f': [('long', 0.48), ('braids', 0.46)]}),
-    'darkelf': dict(ear_amp=2.5, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5,
+    'darkelf': dict(ear_amp=2.1, front=0.3, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5,
                                                  'eyebrows/eyebrows-angle-up': 0.6, 'nose/nose-scale-horiz-decr': 0.2, 'chin/chin-prominent-incr': 0.3}), prop=lambda s: {}, build={'slim': 0.5}, style={'m': [('long', 0.38)], 'f': [('long', 0.52)]}),
     'dwarf': dict(face=lambda s: {'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-volume-incr': 0.7, 'nose/nose-point-width-incr': 0.5, 'eyebrows/eyebrows-trans-forward': 0.8,
                                   'head/head-square': 0.6, 'head/head-scale-horiz-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.8},
@@ -214,14 +214,14 @@ def hair_style(R, s, P, Qf, body, G, proxy, arm):
     H = HG.Hair(np.concatenate([proxy, headpts]), P['hair'], G, {'eye': eye, 'mouth': mouth})
     im = HG.atlas(); mc, mcap = HG.mats(im); groups = [g_.name for g_ in P['skin'].vertex_groups]; extra = []
     st = R['style'][s]; kinds = [k for k, _ in st]
-    ears = Qf[ei] if R.get('ear_amp') or True else None
-    cap = HG.skin_cap(P['skin'], groups, H.F, ears, crest=0.04 if 'undercut' in kinds else None, lift=0.012 if 'curly' in kinds else 0.0055)
-    bpy.data.objects.remove(P['hair'], do_unlink=True); P['hair'] = cap; cap.parent = arm; mm = cap.modifiers.new('arm', 'ARMATURE'); mm.object = arm; extra.append(cap)
+    eidx = np.unique(np.concatenate([T['targets/ears/%s-ear-%s.index' % (sd, k)] for sd in ('l', 'r') for k in ('shape-pointed', 'scale-incr', 'wing-incr')])).astype(np.int64)
+    cap = HG.skin_cap((Qf, mh.FACES, W_[:, mh.NAMES.index('head')], eidx), groups, H.F, None, crest=0.04 if 'undercut' in kinds else None, lift=0.012 if 'curly' in kinds else 0.0055)
+    bpy.data.objects.remove(P['hair'], do_unlink=True); cap.name = 'r_hair'; cap.data.name = 'r_hair'; P['hair'] = cap; cap.parent = arm; mm = cap.modifiers.new('arm', 'ARMATURE'); mm.object = arm; extra.append(cap)
     if 'curly' in kinds: cap.shape_key_add(name='Basis'); HG.cap_puff(cap, 0.01)
     HG.cap_uv(cap, 'curly' if 'curly' in kinds else 'straight'); cap.data.materials.clear(); cap.data.materials.append(mcap)
     capW = K.world_verts(cap)
     for k, L in st:
-        if k == 'long': H.long(capW, L, n=85 if s == 'f' else 70, ear_y=ear_y - 0.005)
+        if k == 'long': H.long(capW, L, n=85 if s == 'f' else 70, ear_y=ear_y - 0.005, front=R.get('front', 0.0))
         elif k == 'mane': H.long(capW, L, n=70, width=0.045, ear_y=None)
         elif k == 'braids': H.side_braids(capW, L, xs=(-0.055, 0.055), width=0.02); H.side_braids(capW, L * 0.8, xs=(-0.035, 0.035), y=eye[1] - 0.1, width=0.018)
         elif k == 'braids2': H.side_braids(capW, L, xs=(-0.06, 0.06), y=ear_y - 0.03, width=0.03)

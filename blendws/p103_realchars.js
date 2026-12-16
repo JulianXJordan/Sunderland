@@ -73,7 +73,7 @@ function rcPrep(kind, gl) {
 function rcHair(S) { const f = RC_HAIRFIX[S.kind] || (S.part && RC_HAIRFIX[S.part.replace(/_[mf]$/, '')]); return f ? f[(S.h >>> 7) % f.length] : S.hair; }
 function rcPiece(o) { let p = o; while (p && !/^[hmsr]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
-const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
+const RC_BASE = { belt: [0.3, 0.22, 0.15], skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
 const RC_LINEN = ['#5a5040', '#504838', '#564c3c', '#4c4434', '#5a4e40']; // displays as mid-tone undyed linen (~#b8a888) under the game's tone mapping
 const RC_HAIRMUL = [0.8, 0.82, 0.88, 0.45]; // [r, g, b mul, desaturate] // the game's hair colours read orange under its tone mapping: a little darker and cooler
 // race -> [asset stem, use the human body when this race has no asset for the sex]
@@ -141,6 +141,8 @@ function rcAddSets(m) {
   I.model.traverse((o) => { if (o.isMesh && hide.has(rcPiece(o)) && !/^s_/.test(o.parent && o.parent.name || '')) o.visible = false; });
   const lay = I.root.parent ? I.root.layers.mask : null; if (lay !== null) I.root.traverse((o) => { o.layers.mask = lay; });
 }
+// the race sheets' plain set (every base+part race unarmoured): undyed linen sleeveless tunic + linen trousers + rope belt
+const RC_PLAIN = { tunic: ['#a49a86', '#9c927e', '#a89e8a', '#968c7a'], trousers: ['#8e8674', '#958c7a', '#88806e'], rope: '#5c4a32' };
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
 function rcTintMat(mt, base, hex, key, mul, lum) {
@@ -188,13 +190,17 @@ function rcMake(m) {
     if (nm === 'skin') { const SKP = (S.part && RC_SKIN[S.part.replace(/_[mf]$/, '')]) || RC_SKIN[S.kind]; if (SKP) o.material = rcTintMat(o.material, SKP.base, SKP.pal[(S.h >>> 5) % SKP.pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
     else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); }
     else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
-    else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
-    else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.pants, 'pants');
+    else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.part ? RC_PLAIN.tunic[(S.h >>> 3) % RC_PLAIN.tunic.length] : S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
+    else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.part && !S.coat ? RC_PLAIN.trousers[S.h % RC_PLAIN.trousers.length] : S.pants, 'pants');
+    else if (nm === 'belt' && S.part && !S.coat) o.material = rcTintMat(o.material, RC_BASE.belt, RC_PLAIN.rope, 'belt');
     else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', null, true);
     else if (nm === 'coat' || nm === 'mail' || nm === 'metal') o.visible = S.coat;
-    else if (nm === 'bodice') o.visible = !S.coat; // women's plain set: laced bodice over the tunic
+    else if (nm === 'bodice') o.visible = !S.coat && !S.part; // women's plain set: laced bodice over the tunic (race parts: the sheets' bare tunic)
     else if (nm === 'feet') { o.visible = false; S.feetMat = o; }   // bare feet: shown by barefoot races in the plain set (rcApplyPart)
   });
+  // every skin-bearing piece wears the one tinted skin material (head, hands, bare torso/arms, feet): no mask seam
+  let skm = null; root.traverse((o) => { if (o.isMesh && rcPiece(o) === 'skin') skm = o.material; });
+  if (skm) root.traverse((o) => { if (o.isMesh && (rcPiece(o) === 'bare' || rcPiece(o) === 'feet')) o.material = skm; });
   // the exported bodies face +Z; the game's people face -Z: a half-turn pivot above the model (drive maths stays in model space)
   const flip = new THREE.Group(); flip.add(root); flip.rotation.y = 0; flip.name = 'rc_' + S.kind; flip.userData.rc = 1;
   const I = { root: flip, model: root, by, L };
@@ -219,13 +225,15 @@ function rcApplyPart(m, I, PL) {
       if (own) { const k = 'race|' + b.material.uuid + '|' + S.part; let mm = RC_MATS.get(k); if (!mm) { mm = b.material.clone(); mm.map = own; own.encoding = THREE.LinearEncoding; RC_MATS.set(k, mm); } o.material = mm; }
       else o.material = b.material;
       o.visible = b.visible; b.visible = false; b.userData.rcPart = 1;
-    } else if (/^x_topknot/.test(nm) && base.hair) o.material = base.hair.material;
-    if (nm === 'hairc' && rc.hair === 'undercut') o.visible = false;   // orc: shaved sides + topknot, no long strands
+    } else if (/^x_hair/.test(nm) && base.hair) {   // bun / topknot: the race hair texture on the instance's tinted hair material
+      const own = o.material && o.material.map, k = 'racex|' + base.hair.material.uuid + '|' + S.part; let mm = RC_MATS.get(k);
+      if (!mm) { mm = base.hair.material.clone(); if (own) { mm.map = own; own.encoding = THREE.LinearEncoding; } RC_MATS.set(k, mm); } o.material = mm;
+    }
+    if (nm === 'skin') S.skinMat = o.material;
   }
+  if (S.skinMat) for (const k of ['bare', 'feet']) if (base[k]) base[k].material = S.skinMat;   // the race skin (overlays included) on every skin mesh
   if (rc.feet && !S.coat && base.feet && base.skin) {   // barefoot in the plain set
     base.feet.visible = true; if (base.boots) base.boots.visible = false;
-    const sk = base.skin.material, k = 'feet|' + sk.uuid; let fm = RC_MATS.get(k);
-    if (!fm) { fm = base.feet.material.clone(); fm.color.copy(sk.color).multiplyScalar(0.92); RC_MATS.set(k, fm); } base.feet.material = fm;
   }
   proot.traverse((o) => { if (o.isBone) o.visible = false; });
   I.model.add(proot);
