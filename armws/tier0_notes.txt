@@ -5,3 +5,5 @@ H062 Cleric III f: staff short (~hip height), optional
 H061/H062 Cleric III m/f: crown shapes differ (m tall spikes, f sunburst halo-crown) - consistency note
 H079/H080 Shaman III m/f: feather headdress reads as a real-world Plains war bonnet - recommend redo with non-real-world headgear (antler/bone crown, spirit mask)
 H085 Bard III m: carries both a lute (front/side) and a lyre (back) - instrument inconsistent across views; f has lyre only
+H105/H106 Gladiator I: shield shown mounted on the spear butt (spear+shield fused) - weapon read issue, flag
+H107-H110 Gladiator II/III: same spear+shield fused in some views - flag
