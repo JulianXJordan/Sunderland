@@ -70,7 +70,7 @@ function rcPrep(kind, gl) {
   L.rc = RC.meta[kind] || null;   // race proportions + default build (from the .glb.json wrapper)
   return L;
 }
-function rcHair(S) { const f = RC_HAIRFIX[S.kind]; return f ? f[(S.h >>> 7) % f.length] : S.hair; }
+function rcHair(S) { const f = RC_HAIRFIX[S.kind] || (S.part && RC_HAIRFIX[S.part.replace(/_[mf]$/, '')]); return f ? f[(S.h >>> 7) % f.length] : S.hair; }
 function rcPiece(o) { let p = o; while (p && !/^[hmsr]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
 const RC_BASE = { skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
@@ -90,12 +90,14 @@ const RC_SKIN = { duergar_m: { base: [0.4, 0.412, 0.471], pal: ['#363b47', '#3f4
 // race-sheet skin for the base+part races (refs/races turnarounds): stored ~0.55-0.7x of the displayed colour (tone mapping lifts it)
 const RC_SB = [0.8, 0.596, 0.478];
 Object.assign(RC_SKIN, {
-  race_orc: { base: RC_SB, pal: ['#55624a', '#4c5a44', '#5c6a50', '#48543f'] },          // grey-green
-  race_darkelf: { base: RC_SB, pal: ['#5e5a6e', '#665f78', '#575466', '#6a6478'] },      // ash-grey to lilac
-  race_highelf: { base: RC_SB, pal: ['#d4c2ae', '#dccab6', '#ccb9a4'] },                 // pale ivory
-  race_woodelf: { base: RC_SB, pal: ['#9c6e4c', '#a87a56', '#8e6244', '#b08460'] },      // bronze
+  race_orc: { base: RC_SB, pal: ['#6a7a58', '#627252', '#708060', '#5c6c4e'] },          // grey-green
+  race_darkelf: { base: RC_SB, pal: ['#7a7488', '#80788f', '#726e80', '#847c92'] },      // ash-grey to lilac
+  race_highelf: { base: RC_SB, pal: ['#d0aa92', '#d4ae98', '#caa48c'] },                 // pale ivory (texel-relative: stays shaded, not porcelain)
+  race_woodelf: { base: RC_SB, pal: ['#a8724e', '#b07a54', '#9c6a48', '#b48058'] },      // bronze
 });
-const RC_HAIRFIX = { aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] };
+const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_darkelf: ['#ececf0', '#e4e4ea', '#f2f2f4'], race_woodelf: ['#5a3a22', '#6a4428', '#4e321e'],
+  race_orc: ['#1e1a18', '#262020', '#18161a'], race_dwarf: ['#8a3a1a', '#9a4420', '#7a3418'], race_halfling: ['#5a3a20', '#4a3020', '#6a4426'] };
+const RC_HAIRFIX = Object.assign({ aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] }, RC_HAIRRACE);
 // ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
 const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
 const RC_CAPES = ['#26324e', '#5a1a22', '#2e3a2a', '#3a2a40'];
@@ -180,16 +182,18 @@ function rcMake(m) {
   root.traverse((o) => {
     if (o.isBone) by[o.name.replace(/[^A-Za-z]/g, '')] = o;
     if (!o.isMesh) return;
+    if (o.morphTargetInfluences) o.morphTargetInfluences.fill(0);   // build blends start off (the files carry default weights)
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
     if (nm === 'skin') { const SKP = (S.part && RC_SKIN[S.part.replace(/_[mf]$/, '')]) || RC_SKIN[S.kind]; if (SKP) o.material = rcTintMat(o.material, SKP.base, SKP.pal[(S.h >>> 5) % SKP.pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
-    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', RC_HAIRMUL); }
-    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
+    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); }
+    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
     else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.pants, 'pants');
     else if (nm === 'hide') o.material = rcTintMat(o.material, RC_BASE.hide, S.skin, 'hide', null, true);
     else if (nm === 'coat' || nm === 'mail' || nm === 'metal') o.visible = S.coat;
     else if (nm === 'bodice') o.visible = !S.coat; // women's plain set: laced bodice over the tunic
+    else if (nm === 'feet') { o.visible = false; S.feetMat = o; }   // bare feet: shown by barefoot races in the plain set (rcApplyPart)
   });
   // the exported bodies face +Z; the game's people face -Z: a half-turn pivot above the model (drive maths stays in model space)
   const flip = new THREE.Group(); flip.add(root); flip.rotation.y = 0; flip.name = 'rc_' + S.kind; flip.userData.rc = 1;
@@ -210,7 +214,18 @@ function rcApplyPart(m, I, PL) {
     const nm = rcPiece(o), b = base[nm];
     const sk = new THREE.Skeleton(o.skeleton.bones.map((bn) => I.by[bn.name.replace(/[^A-Za-z]/g, '')] || bn), o.skeleton.boneInverses);
     o.bind(sk, o.bindMatrix); o.castShadow = nm !== 'hairc'; o.frustumCulled = true;
-    if (b) { o.material = b.material; o.visible = b.visible; b.visible = false; b.userData.rcPart = 1; }
+    if (b) {
+      const own = o.material && o.material.map && o.material.name !== 'rc_slot' ? o.material.map : null;   // the race's own skin marks (scars, freckles)
+      if (own) { const k = 'race|' + b.material.uuid + '|' + S.part; let mm = RC_MATS.get(k); if (!mm) { mm = b.material.clone(); mm.map = own; own.encoding = THREE.LinearEncoding; RC_MATS.set(k, mm); } o.material = mm; }
+      else o.material = b.material;
+      o.visible = b.visible; b.visible = false; b.userData.rcPart = 1;
+    } else if (/^x_topknot/.test(nm) && base.hair) o.material = base.hair.material;
+    if (nm === 'hairc' && rc.hair === 'undercut') o.visible = false;   // orc: shaved sides + topknot, no long strands
+  }
+  if (rc.feet && !S.coat && base.feet && base.skin) {   // barefoot in the plain set
+    base.feet.visible = true; if (base.boots) base.boots.visible = false;
+    const sk = base.skin.material, k = 'feet|' + sk.uuid; let fm = RC_MATS.get(k);
+    if (!fm) { fm = base.feet.material.clone(); fm.color.copy(sk.color).multiplyScalar(0.92); RC_MATS.set(k, fm); } base.feet.material = fm;
   }
   proot.traverse((o) => { if (o.isBone) o.visible = false; });
   I.model.add(proot);
@@ -231,10 +246,10 @@ function rcApplyPart(m, I, PL) {
   I.L = Object.assign({}, I.L, { R: Rr, headY: Rr.head.wp.y, len: { a: Rr.farmL.p.length(), b: Rr.handL.p.length() } });
   // build: the race default plus the game's body type (wider / narrower than average); width then comes from the morphs
   const bs = m.body.scale, bx = bs.x / bs.y, mo = rc.morph || {};
-  const hv = Math.min(1, (mo.heavy || 0) + Math.max(0, (bx - 1) * 3)), sl = Math.min(1, (mo.slim || 0) + Math.max(0, (1 - bx) * 3));
-  I.model.traverse((o) => {
+  const W = Object.assign({}, mo, { heavy: Math.min(1, (mo.heavy || 0) + Math.max(0, (bx - 1) * 3)), slim: Math.min(1, (mo.slim || 0) + Math.max(0, (1 - bx) * 3)) });
+  I.model.traverse((o) => {   // every build blend the race names (heavy, slim, brawn, barrel), on every piece, body and part alike
     if (!o.isMesh || !o.morphTargetDictionary) return;
-    const d = o.morphTargetDictionary; if (d.heavy !== undefined) o.morphTargetInfluences[d.heavy] = hv; if (d.slim !== undefined) o.morphTargetInfluences[d.slim] = sl;
+    const d = o.morphTargetDictionary; o.morphTargetInfluences.fill(0); for (const k in W) if (d[k] !== undefined) o.morphTargetInfluences[d[k]] = W[k];
   });
   S.wx = 0;
 }

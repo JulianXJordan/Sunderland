@@ -4,7 +4,7 @@
 # transfer from MakeHuman's rest into the rest of a shipped realistic body (arms down), so shape fields line up with its meshes.
 import json, numpy as np
 MHD = '/home/claude/mh/repo/makehuman/data'; TGZ = '/home/claude/mh/x/makehuman/data/targets.npz'
-_V0 = None; _BODY = None; _T = None; _SK = None; _W = None
+FACES = []; _V0 = None; _BODY = None; _T = None; _SK = None; _W = None
 def base_obj():
     global _V0, _BODY
     if _V0 is None:
@@ -13,7 +13,8 @@ def base_obj():
             if l.startswith('v '): V.append([float(x) for x in l.split()[1:4]])
             elif l.startswith('g '): grp = l.split()[1]
             elif l.startswith('f ') and grp == 'body':
-                for t in l.split()[1:]: body.add(int(t.split('/')[0]) - 1)
+                f = [int(t.split('/')[0]) - 1 for t in l.split()[1:]]; FACES.append(f)
+                for t in f: body.add(t)
         _V0 = np.array(V, np.float32); _BODY = np.array(sorted(body))
     return _V0, _BODY
 def targets():

@@ -45,10 +45,11 @@
   const SC = { highelf: 1.05, woodelf: 1.02, darkelf: 1, dwarf: 0.86, orc: 1.12, halfling: 0.76, human: 1 };
   for (const rid in SKIN) for (const sx of ['m', 'f']) {
     const o = { rid, sex: sx, name: rid + ' ' + sx, skin: SKIN[rid], cloth: '#5a4a3a', hairCol: '#4a3222', weapon: 'sword', sc: SC[rid], body: 0, gear: { torso: { t: 1, c: '#5a3a24', q: 2, n: 'Studded Coat' } } };
+    // the plain set (linen tunic, trousers, belt) is the default look; the coat set gets one view
     const p = { ...o, gear: null, weapon: null, name: rid + ' townsfolk ' + sx }, k = 'P_' + rid + '_' + sx + '_';
-    for (let v = 0; v < 3; v++) S[k + v] = () => sheet(o, 0.42, v, true);
-    S[k + 'face_0'] = () => sheet({ ...o, weapon: null }, 0.42, 3, true); S[k + 'face_3'] = () => sheet({ ...o, weapon: null }, 0.42, 4, true);
-    S[k + 'night_1'] = () => sheet(o, 0.93, 1, true); S[k + 'plain_1'] = () => sheet(p, 0.42, 1, true); S[k + 'proc_0'] = () => sheet(o, 0.42, 0, false);
+    for (let v = 0; v < 3; v++) S[k + v] = () => sheet(p, 0.42, v, true);
+    S[k + 'face_0'] = () => sheet(p, 0.42, 3, true); S[k + 'face_3'] = () => sheet(p, 0.42, 4, true);
+    S[k + 'night_1'] = () => sheet(p, 0.93, 1, true); S[k + 'plain_1'] = () => sheet(o, 0.42, 1, true); S[k + 'proc_0'] = () => sheet(p, 0.42, 0, false);
   }
   async function crowd(on) {
     clear(); setRealChars(on); G.tod = 0.42; const t = town(); let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
