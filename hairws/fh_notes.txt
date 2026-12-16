@@ -15,3 +15,6 @@ Dragonborn FH089-092 good
 FH095 Beastkin marking m: stripe pattern barely visible - weak; FH096 f good
 FH097 Undine hair m: youthful/androgynous face - minor
 FH101/102 Revenant ok
+FH105/FH107 Fey m: face reads teen/youthful, soft - REDO with adult features
+FH112 Goliath marking f: bald, differs from FH110 topknot; reads masculine - REDO keep base hair
+FH103/104 Revenant ok; FH106/108 Fey f ok
