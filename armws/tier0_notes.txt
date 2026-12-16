@@ -1,0 +1,3 @@
+H023 Mage II Wizard m: front view head turned 3/4 left, not front-facing - flag at end
+H037 Cryomancer III m: ice crown missing in front view, present in side/back/portrait - flag
+H032 Pyromancer III f: staff short (~hip height), optional
