@@ -213,14 +213,14 @@ def skin_cap(skin, groups_like, face, ear_pts, crest=None, lift=0.0055):
     bnd = np.array([v.is_boundary for v in bm.verts]); used = list(range(len(U))); U = np.arange(len(U))
     # distance (in hops) from the rim: the lift grows from 0 at the rim to `lift` three rings in
     hop = np.where(bnd, 0, 99); fr = list(np.nonzero(bnd)[0]); k = 0
-    while fr and k < 3:
+    while fr and k < 6:
         k += 1; nx = []
         for i in fr:
             for e in bm.verts[i].link_edges:
                 j = e.other_vert(bm.verts[i]).index
                 if hop[j] > k: hop[j] = k; nx.append(j)
         fr = nx
-    t = np.clip(hop / 3.0, 0, 1)
+    t = np.clip(hop / 6.0, 0, 1) ** 1.5
     for j, v in enumerate(bm.verts):
         i = U[j]; p = W[i] + N[i] * (0.0012 + lift * t[j])
         if bnd[j] and crest is None: p[2] = max(p[2], zl[i]) * 0.5 + p[2] * 0.5   # rim pulled toward the curve

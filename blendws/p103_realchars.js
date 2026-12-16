@@ -142,6 +142,7 @@ function rcAddSets(m) {
   const lay = I.root.parent ? I.root.layers.mask : null; if (lay !== null) I.root.traverse((o) => { o.layers.mask = lay; });
 }
 // the race sheets' plain set (every base+part race unarmoured): undyed linen sleeveless tunic + linen trousers + rope belt
+const RC_GREY = [0.59, 0.59, 0.59]; // race parts' hair atlas is neutral grey (hairgen.py): tint relative to grey, no colour cast
 const RC_PLAIN = { tunic: ['#6e6a5c', '#726c5e', '#6a675a', '#74705f'], trousers: ['#5c584c', '#605a4e', '#57544a'], rope: '#5c4a32' }; // greige linen: reads as cloth beside every skin tone
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
@@ -188,8 +189,8 @@ function rcMake(m) {
     const nm = rcPiece(o);
     o.castShadow = true; o.frustumCulled = true;
     if (nm === 'skin') { const SKP = (S.part && RC_SKIN[S.part.replace(/_[mf]$/, '')]) || RC_SKIN[S.kind]; if (SKP) o.material = rcTintMat(o.material, SKP.base, SKP.pal[(S.h >>> 5) % SKP.pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
-    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); }
-    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
+    else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, S.part ? RC_GREY : RC_BASE.hair, rcHair(S), 'hair', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); }
+    else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, S.part ? RC_GREY : RC_BASE.hairc, rcHair(S), 'hairc', S.part ? [1, 1, 1, 0] : RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards
     else if (nm === 'shirt') { o.material = rcTintMat(o.material, RC_BASE.shirt, S.part ? RC_PLAIN.tunic[(S.h >>> 3) % RC_PLAIN.tunic.length] : S.shirt, 'shirt'); o.visible = !S.coat; } // undyed linen tunic // fully covered by jerkin + mail
     else if (nm === 'pants') o.material = rcTintMat(o.material, RC_BASE.pants, S.part && !S.coat ? RC_PLAIN.trousers[S.h % RC_PLAIN.trousers.length] : S.pants, 'pants');
     else if (nm === 'belt' && S.part && !S.coat) o.material = rcTintMat(o.material, RC_BASE.belt, RC_PLAIN.rope, 'belt');

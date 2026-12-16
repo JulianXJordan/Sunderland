@@ -18,10 +18,11 @@
   async function sheet(o, tod, view, on) {
     clear(); setRealChars(on !== false); G.tod = tod; const t = town(), x = t.x + 1.5, z = t.z + 1.5, y = heightAt(x, z);
     const m = buildHumanoid(Object.assign({}, o)); m.g.position.set(x, y, z); m.g.rotation.y = 0; m.idle = 'stoic'; G.scene.add(m.g); SPAWN.push({ m });
-    if (on !== false) for (let i = 0; i < 400 && !(m._rc && m._rc.on); i++) await new Promise((r) => requestAnimationFrame(r));
+    if (on !== false) { const t0 = performance.now(); while (!(m._rc && m._rc.on) && performance.now() - t0 < 90000) await new Promise((r) => requestAnimationFrame(r)); }
     const k = o.sc || 1, face = view >= 3, ang = [0, 0.75, Math.PI, 0, -0.6][view], d = face ? 1.05 * k : 2.9 * k;
     const cx = x + Math.sin(ang) * d, cz = z - Math.cos(ang) * d;
     // aim at the realistic head when there is one (races differ in height)
+    await frames(12); m.g.updateMatrixWorld(true);
     let hy = y + 1.98 * k; try { if (face && m._rc && m._rc.on) { const v = new THREE.Vector3(); m._rc.inst.by.head.getWorldPosition(v); hy = v.y + 0.08; } } catch (e) {}
     CAM = face ? [cx, hy + 0.16, cz, x, hy + 0.12, z] : [cx, y + 1.45 * k, cz, x, y + 1.15 * k, z];
     G.P.pos.x = cx; G.P.pos.z = cz; G.P.pos.y = heightAt(cx, cz); await frames(30);
