@@ -27,7 +27,7 @@ RACES = {
     'dwarf': dict(face=lambda s: {'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-volume-incr': 0.7, 'nose/nose-point-width-incr': 0.5, 'eyebrows/eyebrows-trans-forward': 0.8,
                                   'head/head-square': 0.6, 'head/head-scale-horiz-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.8},
                   prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.8, 'armslegs/r-upperleg-scale-vert-decr': 0.8,
-                                  'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.6}, build={'heavy': 0.75}),
+                                  'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.6}, build={'heavy': 1.0}),
     'orc': dict(face=lambda s: {'head/head-square': 0.8, 'chin/chin-width-incr': 0.9, 'chin/chin-prominent-incr': 0.4, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.6,
                                 'nose/nose-width1-incr': 0.7, 'nose/nose-flaring-incr': 0.7, 'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-point-width-incr': 0.6, 'nose/nose-trans-up': 0.3,
                                 'mouth/mouth-scale-horiz-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'ears/l-ear-shape-pointed': 0.8,
@@ -36,7 +36,7 @@ RACES = {
     'halfling': dict(face=lambda s: {'head/head-round': 0.6, 'head/head-scale-horiz-incr': 0.2, 'cheek/l-cheek-volume-incr': 0.5, 'cheek/r-cheek-volume-incr': 0.5, 'nose/nose-point-up': 0.4,
                                      'nose/nose-scale-vert-decr': 0.3, 'ears/l-ear-shape-pointed': 0.45, 'ears/r-ear-shape-pointed': 0.45, 'ears/l-ear-scale-incr': 0.4, 'ears/r-ear-scale-incr': 0.4},
                      prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-lowerleg-scale-vert-decr': 0.3,
-                                     'armslegs/r-lowerleg-scale-vert-decr': 0.3}, build={'heavy': 0.35}),
+                                     'armslegs/r-lowerleg-scale-vert-decr': 0.3}, build={'heavy': 0.6}),
 }
 KEEP = ('skin', 'eyes', 'hair', 'hairc')
 def slot_mat():
