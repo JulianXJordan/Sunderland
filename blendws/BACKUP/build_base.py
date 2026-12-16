@@ -15,6 +15,16 @@ def idw(tree, P, F, k=4):
     d, i = tree.query(P, k=k); w = 1.0 / (d + 1e-4); w /= w.sum(1, keepdims=True); return (F[i] * w[..., None]).sum(1)
 def build(s):
     K.reset(); arm, P = K.import_glb('%s/art/build/src/human_%s.glb' % (WS, s)); G = K.bone_heads(arm)
+    if 'hair' in P and 'eyes' in P:   # the shipped male h_hair has the beard merged in; bases serve other races: no beard (hair agent)
+        import bmesh
+        ez = K.world_verts(P['eyes'])[:, 2].mean(); hy = K.world_verts(P['hair'])[:, 1].mean()
+        o = P['hair']; M = np.array(o.matrix_world, np.float32); bmh = bmesh.new(); bmh.from_mesh(o.data); bmh.faces.ensure_lookup_table()
+        kill = []
+        for f in bmh.faces:
+            c = M[:3, :3] @ np.array(f.calc_center_median(), np.float32) + M[:3, 3]
+            if c[2] < ez - 0.03 and c[1] > hy - 0.01: kill.append(f)
+        print('[base] beard faces removed', len(kill))
+        bmesh.ops.delete(bmh, geom=kill, context='FACES'); bmh.to_mesh(o.data); bmh.free(); o.data.update()
     bm = K.FEMALE if s == 'f' else K.RUGGED; _, body = mh.base_obj()
     V0 = mh.morph(bm); Q0 = mh.pose_to(V0, G)[body]; tree = cKDTree(Q0)
     F = {}

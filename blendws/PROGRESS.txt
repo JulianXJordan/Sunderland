@@ -1,0 +1,15 @@
+BASIC MODELLING AGENT (bodies, shared bases, race parts) -- lean pipeline rebuilt after the 2026-12 workspace wipe.
+
+Layout
+  art/chars/mh.py          MakeHuman CC0 data (base.obj, default.mhskel/weights from github makehumancommunity/makehuman; targets.npz from PyPI
+                           makehuman==1.3.2), collapse to the game's 19 bones, pose transfer into a shipped body's rest (arms down).
+  art/chars/common.py      bpy helpers: import a shipped (unpacked) body as h_<piece> meshes, export, RUGGED/FEMALE base morphs.
+  art/chars/build_base.py  base_m / base_f = shipped human_m / human_f + 'heavy'/'slim' morph targets on every piece (+ male beard removed
+                           from the fallback hair). Saves art/build/base_<s>.blend.
+  art/chars/build_parts.py race_<rid>_<s>: the base's skin/eyes/hair/hairc reshaped by the race face field (head region only),
+                           extras (orc tusks), + art/build/race_<rid>_<s>.rc.json {scale, hips, height, morph} (race proportions).
+  art/tools/unpack.mjs     shipped .glb.json -> float GLB for bpy.   packchars.sh -> gltfpack + .glb.json {glb, rc}.
+  art/tools/wbuild.sh      gamecopy = /home/claude/game + my p103 + my assets (never touches /home/claude/game).
+  art/tools/rcscenes.js + runbatch.sh + partsheet.py   proof shots (rt/shot_http.py) and contact sheets.
+  BACKUP/                  copies of the scripts and p103.
+Batch 1 (base + parts): highelf, woodelf, darkelf, dwarf, orc, halfling x m/f.

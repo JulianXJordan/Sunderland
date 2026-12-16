@@ -1,0 +1,27 @@
+error: Failed to load resource: net::ERR_FAILED
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+warning: [.WebGL-0x6ac00345400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x6ac00345400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x6ac00345400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x6ac00345400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+log: GLB ready p_deadtree,k_set,ka_misc,w_set_a,w_set_b,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,h_set,c_dragon,c_eyehand,ka_head,ka_torso,ka_limb,c_stag,kr_set,f_set,c_spider,c_ooze,boar,c_wolf,c_serpent,c_kraken,c_skeleton,c_eyeball in 41536ms (main-thread 72ms) {"p_deadtree":[5,8440],"k_set":[8,9],"ka_misc":[1,2],"w_set_a":[2,8928],"w_set_b":[1,8683],"b_set":[1,4592],"m_heads":[2,4768],"c_avian":[4,5062],"x_set":[2,4984],"t_set":[1,4781],"c_bear":[1,4606],"s_set":[1,4541],"h_set":[1,3386],"c_dragon":[6,3605],"c_eyehand":[1,3083],"ka_head":[5,7],"ka_torso":[5,6],"ka_limb":[4,7],"c_stag":[2,3574],"kr_set":[2,3],"f_set":[1,3213],"c_spider":[1,2316],"c_ooze":[1,2208],"boar":[2,2208],"c_wolf":[2,2387],"c_serpent":[1,2449],"c_kraken":[2,2447],"c_skeleton":[6,2110],"c_eyeball":[3,2002]}
+log: GLB ready p_deadtree,k_set,ka_misc,w_set_a,w_set_b,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,h_set,c_dragon,c_eyehand,ka_head,ka_torso,ka_limb,c_stag,kr_set,f_set,c_spider,c_ooze,boar,c_wolf,c_serpent,c_kraken,c_skeleton,c_eyeball in 42307ms (main-thread 72ms) {"p_deadtree":[5,8440],"k_set":[8,9],"ka_misc":[1,2],"w_set_a":[2,8928],"w_set_b":[1,8683],"b_set":[1,4592],"m_heads":[2,4768],"c_avian":[4,5062],"x_set":[2,4984],"t_set":[1,4781],"c_bear":[1,4606],"s_set":[1,4541],"h_set":[1,3386],"c_dragon":[6,3605],"c_eyehand":[1,3083],"ka_head":[5,7],"ka_torso":[5,6],"ka_limb":[4,7],"c_stag":[2,3574],"kr_set":[2,3],"f_set":[1,3213],"c_spider":[1,2316],"c_ooze":[1,2208],"boar":[2,2208],"c_wolf":[2,2387],"c_serpent":[1,2449],"c_kraken":[2,2447],"c_skeleton":[6,2110],"c_eyeball":[3,2002]}
+log: RCX start {"st":"ready","town":"0,0"}
+log: RCX sheet {"rid":"orc","sex":"m","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"m","view":2,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"m","view":3,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"m","view":4,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"m","view":1,"tod":0.93,"on":true,"rc":true,"kind":"base_m","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":2,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":3,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":4,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":""}
+log: RCX sheet {"rid":"orc","sex":"f","view":1,"tod":0.93,"on":true,"rc":true,"kind":"base_f","err":""}
