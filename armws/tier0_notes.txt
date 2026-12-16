@@ -4,3 +4,4 @@ H032 Pyromancer III f: staff short (~hip height), optional
 H062 Cleric III f: staff short (~hip height), optional
 H061/H062 Cleric III m/f: crown shapes differ (m tall spikes, f sunburst halo-crown) - consistency note
 H079/H080 Shaman III m/f: feather headdress reads as a real-world Plains war bonnet - recommend redo with non-real-world headgear (antler/bone crown, spirit mask)
+H085 Bard III m: carries both a lute (front/side) and a lyre (back) - instrument inconsistent across views; f has lyre only
