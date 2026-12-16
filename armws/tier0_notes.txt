@@ -15,3 +15,4 @@ H157 Grand Inquisitor m: stovepipe top hat reads anachronistic/comic - redo with
 H158 Grand Inquisitor f: tricorn-style hat, differs from m - align headgear
 H153-H156: real-world Christian crosses on Inquisitor gear - suggest in-world sun/eye sigil (bible faiths)
 REDO pt1: H105 still shows shield overlapping spear base (reads fused) - recheck
+REDOS COMPLETE - Tier 0 approved 2026-12-16; H105 shield leans on spear shaft, accepted (separate objects)
