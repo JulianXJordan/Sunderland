@@ -2,15 +2,18 @@
 import sys, os, json, numpy as np, bpy
 sys.path.insert(0, '/home/claude/blendws/art/chars'); import common as K
 n = sys.argv[-1] if not sys.argv[-1].endswith('.png') else sys.argv[-2]; out = sys.argv[-1] if sys.argv[-1].endswith('.png') else '/home/claude/blendws/art/shots/prev/%s.png' % n
-rid, s = n.rsplit('_', 1); WS = '/home/claude/blendws'
-rc = json.load(open('%s/art/build/race_%s.rc.json' % (WS, n)))
+WS = '/home/claude/blendws'
+HAIRS = []
+if n.startswith('hair_'): HAIRS = n.split('+'); s = HAIRS[0].rsplit('_', 1)[1]; rid = 'woodelf'; rc = {}
+else:
+    rid, s = n.rsplit('_', 1); rc = json.load(open('%s/art/build/race_%s.rc.json' % (WS, n)))
 HAIR = {'highelf': (0.85, 0.85, 0.87), 'darkelf': (0.93, 0.93, 0.95), 'woodelf': (0.3, 0.18, 0.1), 'orc': (0.08, 0.07, 0.07), 'dwarf': (0.5, 0.17, 0.07), 'halfling': (0.33, 0.2, 0.1)}
 SKIN = {'highelf': (0.9, 0.75, 0.65), 'darkelf': (0.5, 0.48, 0.58), 'woodelf': (0.62, 0.42, 0.3), 'orc': (0.42, 0.5, 0.35), 'dwarf': (0.8, 0.55, 0.45), 'halfling': (0.85, 0.6, 0.48)}
 K.reset()
 def imp(p):
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); return [o for o in bpy.data.objects if o not in before]
 _s = '%s/game_assets/chars/base_%s.glb' % (WS, s); A = imp(_s if b'EXT_meshopt' not in open(_s, 'rb').read(4096) else '%s/art/build/src/base_%s.glb' % (WS, s))
-B = imp('%s/game_assets/chars/race_%s.glb' % (WS, n))
+B = sum([imp('%s/game_assets/chars/%s.glb' % (WS, h)) for h in HAIRS], []) if HAIRS else imp('%s/game_assets/chars/race_%s.glb' % (WS, n))
 def piece(o):
     p = o
     while p and not p.name[:2] in ('h_', 'r_'): p = p.parent
@@ -29,6 +32,8 @@ for o in A + B:
     if o.type != 'MESH': continue
     nm = piece(o); vis = nm in show or nm.startswith('r_')
     if nm == 'r_eyes': vis = False
+    if HAIRS and nm in ('h_skin', 'h_eyes'): vis = True
+    if nm.startswith('r_x_ring'): vis = True
     o.hide_render = not vis
     if o.data.shape_keys:
         for kb in o.data.shape_keys.key_blocks[1:]: kb.value = W.get(kb.name, 0)
@@ -38,7 +43,8 @@ for o in A + B:
         if m and m.node_tree:
             for nd in m.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image and 'race_hair' in nd.image.name: img = nd.image
-    c = SKIN[rid] if nm in ('r_skin', 'h_bare', 'h_feet') else HAIR[rid] if 'hair' in nm else (0.55, 0.6, 0.7) if nm in ('h_shirt', 'h_pants') else (0.3, 0.22, 0.15) if nm in ('h_belt', 'h_boots') else (0.8, 0.75, 0.6)
+    if nm.startswith('r_x_ring'): continue
+    c = SKIN[rid] if nm in ('r_skin', 'h_skin', 'h_bare', 'h_feet') else HAIR[rid] if 'hair' in nm else (0.55, 0.6, 0.7) if nm in ('h_shirt', 'h_pants') else (0.3, 0.22, 0.15) if nm in ('h_belt', 'h_boots') else (0.8, 0.75, 0.6)
     mt = flat(c, img if nm == 'r_hairc' else None); o.data.materials.clear(); o.data.materials.append(mt)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 12; sc.cycles.device = 'CPU'; sc.render.resolution_x = 360; sc.render.resolution_y = 640
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.75, 0.78, 1); sc.world.node_tree.nodes['Background'].inputs[1].default_value = 1.0
