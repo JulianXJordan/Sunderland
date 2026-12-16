@@ -95,8 +95,8 @@ Object.assign(RC_SKIN, {
   race_highelf: { base: RC_SB, pal: ['#d0aa92', '#d4ae98', '#caa48c'] },                 // pale ivory (texel-relative: stays shaded, not porcelain)
   race_woodelf: { base: RC_SB, pal: ['#a8724e', '#b07a54', '#9c6a48', '#b48058'] },      // bronze
 });
-const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_darkelf: ['#ececf0', '#e4e4ea', '#f2f2f4'], race_woodelf: ['#5a3a22', '#6a4428', '#4e321e'],
-  race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#8a3a1a', '#9a4420', '#7a3418'], race_halfling: ['#5a3a20', '#4a3020', '#6a4426'] };
+const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_darkelf: ['#ececf0', '#e4e4ea', '#f2f2f4'], race_woodelf: ['#3e2816', '#4a301c', '#362212'],
+  race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#5a2412', '#642a14', '#4e2010'], race_halfling: ['#3e2814', '#352212', '#4a3018'] };
 const RC_HAIRFIX = Object.assign({ aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] }, RC_HAIRRACE);
 // ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
 const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
