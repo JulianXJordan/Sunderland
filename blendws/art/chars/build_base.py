@@ -13,24 +13,72 @@ def swap(m, frm, to):
     return o
 def idw(tree, P, F, k=4):
     d, i = tree.query(P, k=k); w = 1.0 / (d + 1e-4); w /= w.sum(1, keepdims=True); return (F[i] * w[..., None]).sum(1)
-def feet_piece(V0, G, arm, s):
+def skin_patch(mt):
+    """a plain, low-variance patch of the skin atlas (texel mean ~ the atlas skin median): body pieces without their own skin UVs map
+    into it, so they share m_skin itself (same texture, tint, roughness, normal map) with the head and hands"""
+    img = next(n.image for n in mt.node_tree.nodes if n.type == 'TEX_IMAGE' and 'col' in n.image.name); Wd, Ht = img.size
+    a = np.array(img.pixels[:], np.float32).reshape(Ht, Wd, 4)[..., :3]; S = 40; best = None
+    for y in range(0, Ht - S, 8):
+        for x in range(0, Wd - S, 8):
+            w = a[y:y + S, x:x + S]
+            if (w.sum(2) < 1.2).any(): continue
+            m = w.reshape(-1, 3).mean(0)
+            if m[0] / max(m[2], 1e-3) < 1.5: continue
+            sc = float(w.std(0).sum())
+            if best is None or sc < best[0]: best = (sc, x, y)
+    mp = next(n for n in mt.node_tree.nodes if n.type == 'MAPPING')
+    sc = np.array(mp.inputs['Scale'].default_value[:2]); lo = np.array(mp.inputs['Location'].default_value[:2])
+    _, x, y = best; print('[base] skin patch', x, y)
+    return (np.array([x + 6, y + 6]) / [Wd, Ht], np.array([x + S - 6, y + S - 6]) / [Wd, Ht], sc, lo)   # (t0, t1) in blender image space
+def body_piece(name, V0, G, arm, s, keep_v, faces_target, shrink, mt, patch):
+    """a skin-bearing piece cut from the MakeHuman body (posed into this rest), pulled `shrink` m inside so clothes cover it, UV-mapped
+    into the plain skin patch and given m_skin itself (one material for every skin mesh)"""
     import bmesh
-    W = mh.weights(); Q = mh.pose_to(V0, G); fi = mh.NAMES.index('foot.L'), mh.NAMES.index('foot.R')
-    zA = min(G['foot.L'][2], G['foot.R'][2]) + 0.075
-    keep = [f for f in mh.FACES if all(Q[v][2] < zA for v in f) and all(W[v, fi[0]] + W[v, fi[1]] + W[v, mh.NAMES.index('shin.L')] + W[v, mh.NAMES.index('shin.R')] > 0.5 for v in f)]
+    W = mh.weights(); Q = mh.pose_to(V0, G)
+    keep = [f for f in mh.FACES if all(keep_v[v] for v in f)]
     used = sorted({v for f in keep for v in f}); ix = {v: i for i, v in enumerate(used)}
-    me = bpy.data.meshes.new('h_feet'); me.from_pydata([tuple(Q[v]) for v in used], [], [[ix[v] for v in f] for f in keep]); me.update()
-    o = bpy.data.objects.new('h_feet', me); bpy.context.scene.collection.objects.link(o); o.parent = arm
+    me = bpy.data.meshes.new(name); me.from_pydata([tuple(Q[v]) for v in used], [], [[ix[v] for v in f] for f in keep]); me.update()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); o.parent = arm
     for i, n in enumerate(mh.NAMES):
         g = o.vertex_groups.new(name=n); w = W[used, i]
         for k in np.nonzero(w > 1e-3)[0]: g.add([int(k)], float(w[k]), 'REPLACE')
     mm = o.modifiers.new('arm', 'ARMATURE'); mm.object = arm
     for p in me.polygons: p.use_smooth = True
-    dm = o.modifiers.new('dec', 'DECIMATE'); dm.ratio = 700 / (2 * len(keep)); bpy.context.view_layer.objects.active = o
-    bpy.ops.object.modifier_move_to_index(modifier='dec', index=0); bpy.ops.object.modifier_apply(modifier='dec')
-    mt = bpy.data.materials.new('m_feet'); mt.use_nodes = True; b = mt.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = (0.8, 0.596, 0.478, 1); b.inputs['Roughness'].default_value = 0.6; me.materials.append(mt)
-    print('[base] feet faces', len(keep)); return o
+    bpy.context.view_layer.objects.active = o
+    if faces_target < len(keep):
+        dm = o.modifiers.new('dec', 'DECIMATE'); dm.ratio = faces_target / (2 * len(keep))
+        bpy.ops.object.modifier_move_to_index(modifier='dec', index=0); bpy.ops.object.modifier_apply(modifier='dec')
+    me = o.data; me.update()
+    if shrink:
+        co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); nr = np.empty_like(co); me.vertices.foreach_get('normal', nr)
+        me.vertices.foreach_set('co', co - nr * shrink); me.update()
+    t0, t1, sc, lo = patch; Wv = K.world_verts(o); bb0, bb1 = Wv.min(0), Wv.max(0)
+    uv = me.uv_layers.new(name='UVMap'); a = np.empty(len(me.loops), np.int64); me.loops.foreach_get('vertex_index', a)
+    P2 = Wv[a]; tt = np.stack([(P2[:, 0] - bb0[0]) / max(1e-4, bb1[0] - bb0[0]), (P2[:, 2] - bb0[2]) / max(1e-4, bb1[2] - bb0[2])], 1)
+    T = t0 + tt * (t1 - t0); UV = (T - lo) / sc; uv.data.foreach_set('uv', UV.astype(np.float32).ravel())
+    me.materials.clear(); me.materials.append(mt)
+    print('[base]', name, 'faces', len(me.polygons)); return o
+def body_pieces(V0, G, arm, s, mt):
+    W = mh.weights(); Q = mh.pose_to(V0, G); N = {n: i for i, n in enumerate(mh.NAMES)}; patch = skin_patch(mt)
+    dom = np.argmax(W, 1); col = lambda *ns: np.isin(dom, [N[n] for n in ns])
+    hand = W[:, N['hand.L']] + W[:, N['hand.R']]
+    upper = col('spine', 'chest', 'clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'farm.L', 'farm.R', 'neck') | (col('hips') & (Q[:, 2] > G['hips'][2] - 0.02))
+    upper &= (hand < 0.6) & (Q[:, 2] < G['head'][2] - 0.03)
+    bare = body_piece('h_bare', V0, G, arm, s, upper, 2600, 0.004, mt, patch)   # torso + arms: bare under a sleeveless tunic
+    knee = min(G['shin.L'][2], G['shin.R'][2]) + 0.06
+    legs = col('foot.L', 'foot.R', 'shin.L', 'shin.R') & (Q[:, 2] < knee)
+    feet = body_piece('h_feet', V0, G, arm, s, legs, 1100, 0.003, mt, patch)   # bare feet + shins (hidden unless the race is barefoot)
+    return bare, feet
+def sleeveless(o):
+    """cut the sleeves off the shipped shirt (faces whose vertices hang on the arm bones): the sheets' sleeveless linen tunic"""
+    import bmesh
+    names = {g.index: g.name for g in o.vertex_groups}; arm_w = np.zeros(len(o.data.vertices), np.float32)
+    for v in o.data.vertices:
+        for g in v.groups:
+            if names[g.group].split('.')[0] in ('uarm', 'farm', 'hand'): arm_w[v.index] += g.weight
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.faces.ensure_lookup_table()
+    kill = [f for f in bm.faces if np.mean([arm_w[v.index] for v in f.verts]) > 0.45]
+    bmesh.ops.delete(bm, geom=kill, context='FACES'); bm.to_mesh(o.data); bm.free(); o.data.update(); print('[base] sleeve faces removed', len(kill))
 def build(s):
     K.reset(); arm, P = K.import_glb('%s/art/build/src/human_%s.glb' % (WS, s)); G = K.bone_heads(arm)
     if s == 'm' and 'hair' in P and 'eyes' in P:   # the shipped male h_hair has the beard merged in; bases serve other races: no beard (hair agent)
@@ -54,13 +102,20 @@ def build(s):
                                    'neck/neck-scale-horiz-incr': 1.0, 'neck/neck-scale-depth-incr': 1.0, 'neck/neck-back-scale-depth-incr': 1.0,
                                    **{f'armslegs/{sd}-{k}': v for sd in ('l', 'r') for k, v in (('upperarm-shoulder-muscle-incr', 1.0), ('upperarm-muscle-incr', 1.0), ('upperarm-scale-horiz-incr', 0.8),
                                       ('upperarm-scale-depth-incr', 0.8), ('lowerarm-muscle-incr', 1.0), ('lowerarm-scale-horiz-incr', 0.6), ('hand-scale-incr', 0.6))}}),
+                       ('hulk', {'torso/torso-vshape-incr': 1.0, 'torso/torso-muscle-pectoral-incr': 1.0, 'torso/torso-muscle-dorsi-incr': 1.0, 'torso/torso-scale-horiz-incr': 1.0,
+                                 'torso/torso-scale-depth-incr': 0.6, 'neck/neck-scale-horiz-incr': 1.5, 'neck/neck-scale-depth-incr': 1.5, 'neck/neck-back-scale-depth-incr': 1.0,
+                                 **{f'armslegs/{sd}-{k}': v for sd in ('l', 'r') for k, v in (('upperarm-shoulder-muscle-incr', 1.0), ('upperarm-muscle-incr', 1.0), ('upperarm-scale-horiz-incr', 1.5),
+                                    ('upperarm-scale-depth-incr', 1.5), ('lowerarm-muscle-incr', 1.0), ('lowerarm-scale-horiz-incr', 1.2), ('lowerarm-scale-depth-incr', 1.2), ('hand-scale-incr', 1.5),
+                                    ('upperleg-muscle-incr', 0.6), ('upperleg-scale-horiz-incr', 0.5))}}),
                        ('barrel', {'torso/torso-scale-depth-incr': 1.0, 'torso/torso-scale-horiz-incr': 0.8, 'torso/torso-muscle-pectoral-incr': 0.6,
                                    'neck/neck-scale-horiz-incr': 0.8, 'neck/neck-scale-depth-incr': 0.8, 'stomach/stomach-pregnant-incr': 0.3,
                                    **{f'armslegs/{sd}-{k}': v for sd in ('l', 'r') for k, v in (('upperarm-muscle-incr', 0.8), ('lowerarm-muscle-incr', 0.8), ('hand-scale-incr', 0.4))}})):
         T = mh.targets(); ex = {k: v for k, v in extra.items() if 'targets/%s.index' % k in T.files}
         Vk = mh.morph(dict(mus, **ex)); F[key] = mh.pose_to(Vk, G, Vref=V0)[body] - Q0
-    # bare feet (hidden by default; barefoot races show them): the MakeHuman feet, posed into this body, plain skin material
-    P['feet'] = feet_piece(V0, G, arm, s)
+    # bare skin under the plain set (torso + arms) and bare feet + shins (hidden by default; barefoot races show them): MakeHuman body
+    # regions posed into this body, sharing m_skin
+    P['bare'], P['feet'] = body_pieces(V0, G, arm, s, P['skin'].data.materials[0])
+    if 'shirt' in P: sleeveless(P['shirt'])
     for nm, o in P.items():
         M = np.array(o.matrix_world, np.float32); Mi = np.linalg.inv(M)
         W = K.world_verts(o); o.shape_key_add(name='Basis')
