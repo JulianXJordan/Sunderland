@@ -239,3 +239,71 @@ def skin_cap(skin, groups_like, face, ear_pts, crest=None, lift=0.0055):
     o.vertex_groups['head'].add(list(range(len(me2.vertices))), 1.0, 'REPLACE')
     for p in me2.polygons: p.use_smooth = True
     return o
+
+# ---------------- reusable hairstyle library (built on the shared base heads; build_hair.py) ----------------
+def _path2(H, root, L, v0, clear=0.008, step=0.012, drift=(0, 0, 0), wave=0.0, ph=0.0, scalp=0.06):
+    """like Hair.path, but starting along v0 (sideways from a parting) and hugging the scalp until it clears the head"""
+    p = np.array(root, np.float32); out = [p.copy()]; v = np.array(v0, np.float32); v /= np.linalg.norm(v); s = 0.0
+    hz = float(H.G['head'][2]); side = np.array([np.sign(root[0]) or 1.0, 0, 0], np.float32)
+    while s < L:
+        on_head = p[2] > hz + scalp
+        g = np.array([drift[0], drift[1] if not on_head else drift[1] * 0.3, -1.0], np.float32); g /= np.linalg.norm(g)
+        a = 0.25 if on_head else 0.5
+        v = v * (1 - a) + g * a; v /= np.linalg.norm(v)
+        e_ = H.F['eye']
+        if p[1] > e_[1] - 0.075 and p[2] < e_[2] + 0.075 and abs(p[0]) < 0.08:   # over the forehead/temples: sweep sideways and back
+            v = np.array([side[0] * 1.0, -0.7, -0.25], np.float32); v /= np.linalg.norm(v)
+        q = p + v * (step if p[2] > hz - 0.04 else step * 2.4)
+        if wave: q = q + side * wave * np.sin(s * 38 + ph) * 0.15
+        e = H.F['eye']; m_ = H.F['mouth']   # keep the face clear: anything in front of the face is pushed out past the cheeks
+        if q[1] > e[1] - 0.06 and m_[2] - 0.09 < q[2] < e[2] + 0.04:
+            fw = 0.074 + clear + max(0.0, (q[1] - (e[1] - 0.06))) * 0.3
+            if abs(q[0]) < fw: q[0] = side[0] * fw
+        d, i = H.bt.query(q); cl = clear if q[2] > hz - 0.06 else clear + 0.012
+        if d < cl: nrm = q - H.B[i]; nrm /= np.linalg.norm(nrm) + 1e-6; q = H.B[i] + nrm * cl
+        dl = np.linalg.norm(q - p); v = (q - p) / (dl + 1e-6); p = q; s += dl; out.append(p.copy())
+    return np.array(out)
+
+def parted(H, cap, L, n=160, width=0.032, layers=3, wave=0.0, kind='straight', front_fall=0.35, back_to=None):
+    """centre-parted hair: roots along the parting and over the scalp, strands flow sideways off the parting, over the temples and
+    down; front roots fall in front of the shoulders (front_fall share), the rest behind. back_to: gather everything to the nape (braids)"""
+    eye = H.F['eye']; hz = float(H.G['head'][2])
+    top = cap[:, 2] > eye[2] + 0.02
+    pl = cap[(np.abs(cap[:, 0]) < 0.012) & top]
+    for k in range(layers):
+        clear = 0.006 + 0.0065 * k
+        # parting roots (both sides) + scalp roots
+        roots = []
+        for p in pl[H.R.choice(len(pl), size=min(len(pl), n // 3), replace=False)] if len(pl) else []:
+            for sd in (-1, 1): roots.append((p + np.array([sd * 0.006, 0, 0], np.float32), sd))
+        sc = cap[top | (cap[:, 1] < eye[1] - 0.09)]
+        for p in sc[H.R.choice(len(sc), size=min(len(sc), n - len(roots)), replace=False)]: roots.append((p, np.sign(p[0]) or 1.0))
+        for r, sd in roots:
+            front = r[1] > eye[1] - 0.075
+            v0 = (sd * 1.0, -0.35 if not front else -0.15, 0.05)
+            fwd = front and H.R.random() < front_fall
+            dr = (sd * 0.05, 0.3, 0) if fwd else (0, -0.18, 0)
+            if back_to is not None: dr = (-sd * 0.15, -0.6, 0); v0 = (sd * 0.6, -0.8, 0)
+            l = L * H.R.uniform(0.85, 1.05) * (0.85 if fwd else 1.0)
+            o = r - H.hc; o /= np.linalg.norm(o) + 1e-6
+            P = _path2(H, r + o * (clear - 0.004), l, v0, clear=clear, drift=dr, wave=wave, ph=H.R.random() * 6)
+            H.strip(P, width * H.R.uniform(0.8, 1.2), kind, taper=0.55)
+
+def ring(center, axis, r_in, r_out, groups, mat, name):
+    """a metal hair/beard ring (torus) around `axis` at `center`, rigid to the head and chest like the strands it sits on"""
+    bm = bmesh.new(); seg, tub = 14, 6; R = (r_in + r_out) / 2; t = (r_out - r_in) / 2
+    a = np.array(axis, np.float32); a /= np.linalg.norm(a); u = np.cross(a, [0, 0, 1] if abs(a[2]) < 0.9 else [1, 0, 0]); u /= np.linalg.norm(u); w = np.cross(a, u)
+    vs = []
+    for i in range(seg):
+        th = 2 * np.pi * i / seg; d = u * np.cos(th) + w * np.sin(th)
+        for j in range(tub):
+            ph = 2 * np.pi * j / tub; vs.append(bm.verts.new(center + d * (R + t * np.cos(ph)) + a * t * np.sin(ph) * 2.2))
+    for i in range(seg):
+        for j in range(tub):
+            bm.faces.new([vs[i * tub + j], vs[((i + 1) % seg) * tub + j], vs[((i + 1) % seg) * tub + (j + 1) % tub], vs[i * tub + (j + 1) % tub]])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    me.materials.append(mat)
+    for n in groups: o.vertex_groups.new(name=n)
+    o.vertex_groups['chest'].add(list(range(len(me.vertices))), 1.0, 'REPLACE')
+    for p in me.polygons: p.use_smooth = True
+    return o
