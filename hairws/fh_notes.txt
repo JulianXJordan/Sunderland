@@ -20,3 +20,6 @@ FH112 Goliath marking f: bald, differs from FH110 topknot; reads masculine - RED
 FH103/104 Revenant ok; FH106/108 Fey f ok
 FH119 Half-Orc marking m: full-body; marking readable in 3/4 portrait only - ACCEPT (decal is face-only)
 Shardborn FH113-116 good; FH121 Half-Elf m young-adult ok
+FH132 Dhampir marking f: hair turned platinum (ref black) but veins+bite scar read - ACCEPT as decal ref
+FH127/128 Aasimar marking: hair turned silver; f added unrequested halo; gold lines faint - weak
+FH123/124 Half-Elf marking: temple ink line not visible - REDO candidate
