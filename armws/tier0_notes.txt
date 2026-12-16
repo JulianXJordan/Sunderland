@@ -8,3 +8,5 @@ H085 Bard III m: carries both a lute (front/side) and a lyre (back) - instrument
 H105/H106 Gladiator I: shield shown mounted on the spear butt (spear+shield fused) - weapon read issue, flag
 H107-H110 Gladiator II/III: same spear+shield fused in some views - flag
 H122 Sentinel III f: shield+hammer only in front view (missing from side/back) - minor
+H135 Dragoon I m: hair turns grey/white at the back in side+back views (doesn't match HB1) - flag
+H136 Dragoon I f: spear only in front view (missing side/back) - minor
