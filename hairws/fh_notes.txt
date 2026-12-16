@@ -23,3 +23,5 @@ Shardborn FH113-116 good; FH121 Half-Elf m young-adult ok
 FH132 Dhampir marking f: hair turned platinum (ref black) but veins+bite scar read - ACCEPT as decal ref
 FH127/128 Aasimar marking: hair turned silver; f added unrequested halo; gold lines faint - weak
 FH123/124 Half-Elf marking: temple ink line not visible - REDO candidate
+FH134 Duergar hair f: matches prompt (shaved + 2 grey braids), stern but consistent with approved Duergar_f base - ACCEPT
+FH139 Minotaur marking m: right horn tip clipped in 3/4 only; full horn in front/side/back - ACCEPT
