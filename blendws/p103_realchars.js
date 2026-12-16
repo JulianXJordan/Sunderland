@@ -96,7 +96,7 @@ Object.assign(RC_SKIN, {
   race_woodelf: { base: RC_SB, pal: ['#a8724e', '#b07a54', '#9c6a48', '#b48058'] },      // bronze
 });
 const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_darkelf: ['#ececf0', '#e4e4ea', '#f2f2f4'], race_woodelf: ['#5a3a22', '#6a4428', '#4e321e'],
-  race_orc: ['#1e1a18', '#262020', '#18161a'], race_dwarf: ['#8a3a1a', '#9a4420', '#7a3418'], race_halfling: ['#5a3a20', '#4a3020', '#6a4426'] };
+  race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#8a3a1a', '#9a4420', '#7a3418'], race_halfling: ['#5a3a20', '#4a3020', '#6a4426'] };
 const RC_HAIRFIX = Object.assign({ aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] }, RC_HAIRRACE);
 // ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
 const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
@@ -142,7 +142,7 @@ function rcAddSets(m) {
   const lay = I.root.parent ? I.root.layers.mask : null; if (lay !== null) I.root.traverse((o) => { o.layers.mask = lay; });
 }
 // the race sheets' plain set (every base+part race unarmoured): undyed linen sleeveless tunic + linen trousers + rope belt
-const RC_PLAIN = { tunic: ['#a49a86', '#9c927e', '#a89e8a', '#968c7a'], trousers: ['#8e8674', '#958c7a', '#88806e'], rope: '#5c4a32' };
+const RC_PLAIN = { tunic: ['#6e6a5c', '#726c5e', '#6a675a', '#74705f'], trousers: ['#5c584c', '#605a4e', '#57544a'], rope: '#5c4a32' }; // greige linen: reads as cloth beside every skin tone
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
 function rcTintMat(mt, base, hex, key, mul, lum) {

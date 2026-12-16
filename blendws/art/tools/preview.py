@@ -49,7 +49,7 @@ from mathutils import Vector
 tiles = []
 for name, ang, dist, tz, h in (('front', 0, 3.6, 0.9, 0.95), ('side', 90, 3.6, 0.9, 0.95), ('back', 180, 3.6, 0.9, 0.95), ('face', 25, 0.9, hz + 0.05, hz + 0.08)):
     a = np.radians(ang); co.location = Vector((np.sin(a) * dist, np.cos(a) * dist, h)); d = Vector((0, 0, tz)) - co.location; co.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-    p = '/tmp/prev_%s.png' % name; sc.render.filepath = p; bpy.ops.render.render(write_still=True); tiles.append(p)
+    p = '/tmp/prev_%s_%s.png' % (n, name); sc.render.filepath = p; bpy.ops.render.render(write_still=True); tiles.append(p)
 from PIL import Image
 ims = [Image.open(p) for p in tiles]; o = Image.new('RGB', (360 * 4, 640))
 for i, im in enumerate(ims): o.paste(im.convert('RGB'), (360 * i, 0))

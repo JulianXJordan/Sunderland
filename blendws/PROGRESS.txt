@@ -13,3 +13,12 @@ Layout
   art/tools/rcscenes.js + runbatch.sh + partsheet.py   proof shots (rt/shot_http.py) and contact sheets.
   BACKUP/                  copies of the scripts and p103.
 Batch 1 (base + parts): highelf, woodelf, darkelf, dwarf, orc, halfling x m/f.
+
+2026-12-16 (race agent, session 2) -- batch-1 fixes
+  base: h_bare (MakeHuman arms/shoulders/upper chest, shrunk under the clothes) + h_feet (feet+shins), both UV'd into a plain patch of the
+        skin atlas and given m_skin itself; shirt sleeves cut off (sleeveless tunic); new 'hulk' morph (local arm/shoulder/neck/hand bulk).
+  parts: hairgen.py = fallback hair: own greyscale strand atlas (runtime tint), smooth scalp cap from the MakeHuman head above a hairline
+        curve (no zigzag/brown rim), strand cards grown from the cap (combed back, gravity, kept off the clothed body), braids, beards
+        (dwarf_m, orc_m), bun (r_x_hairknot). Orc: brawn .9 + hulk 1.3, clav x1.12, barefoot. Dwarf: barrel/brawn/hulk/heavy. Elf ears smaller.
+  runtime p103: one skin material on skin/bare/feet (race overlay included); RC_PLAIN greige tunic/trousers + rope belt; bodice hidden for parts.
+  tools: art/tools/preview.py (Cycles CPU quick preview, flat colours, no bone proportions).

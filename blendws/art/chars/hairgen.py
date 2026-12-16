@@ -194,7 +194,7 @@ def skin_cap(skin, groups_like, face, ear_pts, crest=None, lift=0.0055):
     """skin = (Q, faces, head_w, ear_idx): the posed MakeHuman body (dense scalp, race face) instead of the shipped head skin (decimated scalp)"""
     eye = face['eye']; Q, FACES, hw, ear_idx = skin; W = Q
     cy = eye[1] - 0.085; th = np.abs(np.arctan2(W[:, 0], W[:, 1] - cy))
-    zl = eye[2] + np.interp(th, [0, 0.6, 1.25, 1.9, 2.4, np.pi], [0.058, 0.052, 0.032, 0.03, -0.02, -0.065])
+    zl = eye[2] + np.interp(th, [0, 0.5, 1.1, 1.5, 1.9, 2.4, np.pi], [0.056, 0.05, 0.02, 0.012, 0.02, -0.02, -0.065])
     ear = np.zeros(len(W), bool); ear[ear_idx] = True
     ok = (W[:, 2] > zl) & (hw > 0.5) & ~ear
     if crest is not None: ok &= np.abs(W[:, 0]) < crest

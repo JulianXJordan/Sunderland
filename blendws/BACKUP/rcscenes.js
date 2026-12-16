@@ -25,7 +25,8 @@
     let hy = y + 1.98 * k; try { if (face && m._rc && m._rc.on) { const v = new THREE.Vector3(); m._rc.inst.by.head.getWorldPosition(v); hy = v.y + 0.08; } } catch (e) {}
     CAM = face ? [cx, hy + 0.16, cz, x, hy + 0.12, z] : [cx, y + 1.45 * k, cz, x, y + 1.15 * k, z];
     G.P.pos.x = cx; G.P.pos.z = cz; G.P.pos.y = heightAt(cx, cz); await frames(30);
-    log('sheet', { rid: o.rid, sex: o.sex, view, tod, on: RC.on, rc: !!(m._rc && m._rc.on), kind: m._rc && m._rc.kind, err: RC.err });
+    const mats = []; try { if (view === 3) m._rc.inst.model.traverse((q) => { if (q.isMesh && q.visible) mats.push(rcPiece(q) + ':' + q.material.color.getHexString() + ':' + (q.material.map && q.material.map.image ? (q.material.map.image.width || 0) : '-') + ':' + (q.morphTargetInfluences ? q.morphTargetInfluences.map((x) => x.toFixed(2)).join('/') : '')); }); } catch (e) { mats.push('E' + e); }
+    log('sheet', { rid: o.rid, sex: o.sex, view, tod, on: RC.on, rc: !!(m._rc && m._rc.on), kind: m._rc && m._rc.kind, err: RC.err, mats, hair: m._rc && m._rc.hair });
   }
   const S = window.SCENES = {
     async start() {
@@ -45,10 +46,11 @@
   const SC = { highelf: 1.05, woodelf: 1.02, darkelf: 1, dwarf: 0.86, orc: 1.12, halfling: 0.76, human: 1 };
   for (const rid in SKIN) for (const sx of ['m', 'f']) {
     const o = { rid, sex: sx, name: rid + ' ' + sx, skin: SKIN[rid], cloth: '#5a4a3a', hairCol: '#4a3222', weapon: 'sword', sc: SC[rid], body: 0, gear: { torso: { t: 1, c: '#5a3a24', q: 2, n: 'Studded Coat' } } };
+    // the plain set (linen tunic, trousers, belt) is the default look; the coat set gets one view
     const p = { ...o, gear: null, weapon: null, name: rid + ' townsfolk ' + sx }, k = 'P_' + rid + '_' + sx + '_';
-    for (let v = 0; v < 3; v++) S[k + v] = () => sheet(o, 0.42, v, true);
-    S[k + 'face_0'] = () => sheet({ ...o, weapon: null }, 0.42, 3, true); S[k + 'face_3'] = () => sheet({ ...o, weapon: null }, 0.42, 4, true);
-    S[k + 'night_1'] = () => sheet(o, 0.93, 1, true); S[k + 'plain_1'] = () => sheet(p, 0.42, 1, true); S[k + 'proc_0'] = () => sheet(o, 0.42, 0, false);
+    for (let v = 0; v < 3; v++) S[k + v] = () => sheet(p, 0.42, v, true);
+    S[k + 'face_0'] = () => sheet(p, 0.42, 3, true); S[k + 'face_3'] = () => sheet(p, 0.42, 4, true);
+    S[k + 'night_1'] = () => sheet(p, 0.93, 1, true); S[k + 'plain_1'] = () => sheet(o, 0.42, 1, true); S[k + 'proc_0'] = () => sheet(p, 0.42, 0, false);
   }
   async function crowd(on) {
     clear(); setRealChars(on); G.tod = 0.42; const t = town(); let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);

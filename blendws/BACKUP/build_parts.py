@@ -8,7 +8,7 @@
 # usage: python3 build_parts.py highelf_m dwarf_f ...
 import sys, os, json, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bpy, bmesh, common as K, mh
+import bpy, bmesh, common as K, mh, hairgen as HG
 from scipy.spatial import cKDTree
 from mathutils import Vector
 WS = '/home/claude/blendws'
@@ -17,28 +17,33 @@ EARS = {'ears/l-ear-rot-backward': 0.6, 'ears/r-ear-rot-backward': 0.6, 'ears/l-
         'ears/l-ear-scale-incr': 0.6, 'ears/r-ear-scale-incr': 0.6, 'ears/l-ear-wing-incr': 1.0, 'ears/r-ear-wing-incr': 1.0}
 # face: head/face/ear targets (shape field) ; prop: height/limb targets (bone proportions only) ; build: default morph weights
 RACES = {
-    'highelf': dict(ear_amp=3.6, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.7, 'cheek/r-cheek-bones-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.3, 'chin/chin-prominent-incr': 0.2,
+    'highelf': dict(ear_amp=1.9, front=0.45, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.7, 'cheek/r-cheek-bones-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.3, 'chin/chin-prominent-incr': 0.2,
                                                  'eyebrows/eyebrows-angle-up': 0.4, 'head/head-oval': 0.6}),
-                    prop=lambda s: {'neck/neck-scale-vert-incr': 0.5, f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.6}, build={'slim': 0.55}),
-    'woodelf': dict(ear_amp=3.6, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5, 'nose/nose-point-up': 0.3, 'eyebrows/eyebrows-angle-up': 0.3,
-                                                 'chin/chin-triangle': 0.4}), prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25}, build={'slim': 0.45}),
-    'darkelf': dict(ear_amp=3.6, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5,
-                                                 'eyebrows/eyebrows-angle-up': 0.6, 'nose/nose-scale-horiz-decr': 0.2, 'chin/chin-prominent-incr': 0.3}), prop=lambda s: {}, build={'slim': 0.5}),
+                    prop=lambda s: {'neck/neck-scale-vert-incr': 0.5, f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.6}, build={'slim': 0.55}, style={'m': [('long', 0.42)], 'f': [('long', 0.56)]}),
+    'woodelf': dict(ear_amp=1.9, front=0.35, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.5, 'cheek/r-cheek-bones-incr': 0.5, 'nose/nose-point-up': 0.3, 'eyebrows/eyebrows-angle-up': 0.3,
+                                                 'chin/chin-triangle': 0.4}), prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25}, build={'slim': 0.45}, overlay='freckles', style={'m': [('long', 0.36), ('braids', 0.36)], 'f': [('long', 0.48), ('braids', 0.46)]}),
+    'darkelf': dict(ear_amp=2.1, front=0.3, face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5,
+                                                 'eyebrows/eyebrows-angle-up': 0.6, 'nose/nose-scale-horiz-decr': 0.2, 'chin/chin-prominent-incr': 0.3}), prop=lambda s: {}, build={'slim': 0.5}, style={'m': [('long', 0.38)], 'f': [('long', 0.52)]}),
     'dwarf': dict(face=lambda s: {'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-volume-incr': 0.7, 'nose/nose-point-width-incr': 0.5, 'eyebrows/eyebrows-trans-forward': 0.8,
                                   'head/head-square': 0.6, 'head/head-scale-horiz-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.8},
                   prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.8, 'armslegs/r-upperleg-scale-vert-decr': 0.8,
-                                  'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.6}, build={'heavy': 1.0}),
+                                  'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.8},
+                  build={'barrel': 1.0, 'brawn': 0.45, 'hulk': 0.4, 'heavy': 0.8}, build_f={'barrel': 0.9, 'brawn': 0.35, 'hulk': 0.25, 'heavy': 0.7},
+                  style={'m': [('mane', 0.15), ('beard', 0.30)], 'f': [('long', 0.22), ('braids2', 0.46)]}),
     'orc': dict(face=lambda s: {'head/head-square': 0.8, 'chin/chin-width-incr': 0.9, 'chin/chin-prominent-incr': 0.4, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.6,
                                 'nose/nose-width1-incr': 0.7, 'nose/nose-flaring-incr': 0.7, 'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-point-width-incr': 0.6, 'nose/nose-trans-up': 0.3,
                                 'mouth/mouth-scale-horiz-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'ears/l-ear-shape-pointed': 0.8,
                                 'ears/r-ear-shape-pointed': 0.8, 'forehead/forehead-nubian-incr': 0.5},
-                prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.4}, extras=['tusks'], build={'heavy': 0.6}),
+                prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.4, 'neck/neck-scale-vert-decr': 1.0}, extras=['tusks'],
+                build={'brawn': 0.9, 'hulk': 1.3, 'heavy': 0.3}, build_f={'brawn': 0.6, 'hulk': 0.8, 'heavy': 0.25}, overlay='scars', feet=1, wide=1.12,
+                style={'m': [('undercut', 0), ('knot', 0), ('backbraid', 0.32), ('beard', 0.14)], 'f': [('undercut', 0), ('knot', 0), ('braids2', 0.34)]}),
     'halfling': dict(face=lambda s: {'head/head-round': 0.6, 'head/head-scale-horiz-incr': 0.2, 'cheek/l-cheek-volume-incr': 0.5, 'cheek/r-cheek-volume-incr': 0.5, 'nose/nose-point-up': 0.4,
                                      'nose/nose-scale-vert-decr': 0.3, 'ears/l-ear-shape-pointed': 0.45, 'ears/r-ear-shape-pointed': 0.45, 'ears/l-ear-scale-incr': 0.4, 'ears/r-ear-scale-incr': 0.4},
                      prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-lowerleg-scale-vert-decr': 0.3,
-                                     'armslegs/r-lowerleg-scale-vert-decr': 0.3}, build={'heavy': 0.6}),
+                                     'armslegs/r-lowerleg-scale-vert-decr': 0.3}, build={'heavy': 0.5}, feet=1,
+                     style={'m': [('curly', 0.07)], 'f': [('curly', 0.07), ('curlylong', 0.2)]}),
 }
-KEEP = ('skin', 'eyes', 'hair', 'hairc')
+KEEP = ('skin', 'eyes', 'hair', 'hairc')   # (feet are a base piece: barefoot races just show h_feet)
 def slot_mat():
     mt = bpy.data.materials.get('rc_slot')
     if mt: return mt
@@ -60,11 +65,102 @@ def tusks(mc, names_obj):
     o.vertex_groups['head'].add(list(range(len(me.vertices))), 1.0, 'REPLACE')
     for p in me.polygons: p.use_smooth = True
     return o
+def bmesh_boundary_hops(o, n):
+    """hops from the open boundary (0 at the edge) for every vertex, capped at n"""
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); hop = np.full(len(bm.verts), n, np.int32)
+    fr = [v.index for v in bm.verts if v.is_boundary]
+    for i in fr: hop[i] = 0
+    k = 0
+    while fr and k < n:
+        k += 1; nx = []
+        for i in fr:
+            for e in bm.verts[i].link_edges:
+                j = e.other_vert(bm.verts[i]).index
+                if hop[j] > k: hop[j] = k; nx.append(j)
+        fr = nx
+    bm.free(); return hop
+def set_shape(o, fn):
+    """apply fn(world-space verts) -> new world verts to every shape key (the same displacement on each)"""
+    M = np.array(o.matrix_world, np.float32); Mi = np.linalg.inv(M); W0 = K.world_verts(o); Dl = (fn(W0) - W0) @ Mi[:3, :3].T
+    for kb in o.data.shape_keys.key_blocks:
+        a = np.empty(len(kb.data) * 3, np.float32); kb.data.foreach_get('co', a); kb.data.foreach_set('co', (a.reshape(-1, 3) + Dl).ravel())
+    o.data.update()
+def fit_hair(P, Qf, body, bt, hz, R, G):
+    """fallback hair per race (until the hair agent's parts land): the cap's open edge lies flat on the skin (no visible rim across the
+    forehead); cards are lengthened / shortened below the ears, kept off the body, and moved behind long elf ears"""
+    if 'hair' in P:
+        hop = bmesh_boundary_hops(P['hair'], 2); t = np.clip(hop / 2.0, 0, 1)[:, None]
+        Wc = K.world_verts(P['hair']); front = (Wc[:, 1] > Wc[:, 1].mean())[:, None]   # only the forehead rim lies flat; the crown keeps its volume
+        def flat(W):
+            d, i = bt.query(W); S = Qf[body][i]; f = np.where(front, 0.3 + 0.7 * t, 1.0); return S + (W - S) * f
+        set_shape(P['hair'], flat)
+
+def topknot(cap, like):
+    """orc topknot: a bound knot of hair on the crown (rigid to the head); uses the cap material"""
+    V = K.world_verts(cap); top = V[np.argmax(V[:, 2])]; bm = bmesh.new()
+    for k, (dz, r) in enumerate(((0.03, 0.035), (0.075, 0.03), (0.11, 0.022))):
+        g_ = bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=7, radius=r); bmesh.ops.translate(bm, verts=g_['verts'], vec=Vector((top[0], top[1] - 0.02 - 0.01 * k, top[2] + dz - 0.01)))
+    me = bpy.data.meshes.new('r_x_topknot'); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new('r_x_topknot', me); bpy.context.scene.collection.objects.link(o)
+    me.materials.append(slot_mat())
+    for n in [g_.name for g_ in like.vertex_groups]: o.vertex_groups.new(name=n)
+    o.vertex_groups['head'].add(list(range(len(me.vertices))), 1.0, 'REPLACE')
+    for p in me.polygons: p.use_smooth = True
+    return o
+def overlay_skin(o, kind, Qf, G):
+    """race skin marks painted into a copy of the base skin atlas over the face: wood-elf freckles, orc scars. The copy keeps the base
+    material's UV mapping (the packed files carry a texture transform), and becomes r_skin's own material (runtime swaps in its map)"""
+    mt0 = bpy.data.materials['m_skin']; img0 = next(n.image for n in mt0.node_tree.nodes if n.type == 'TEX_IMAGE' and 'col' in n.image.name)
+    mp = next(n for n in mt0.node_tree.nodes if n.type == 'MAPPING'); sc = np.array(mp.inputs['Scale'].default_value[:2]); lo = np.array(mp.inputs['Location'].default_value[:2])
+    Wd, Ht = img0.size; px = np.array(img0.pixels[:], np.float32).reshape(Ht, Wd, 4)
+    me = o.data; uvl = me.uv_layers.active.data; Wv = K.world_verts(o)
+    J = mh.skel()['joints']; Vb = Qf
+    eye = [Vb[J['eye.%s____head' % sd]].mean(0) for sd in ('L', 'R') if 'eye.%s____head' % sd in J]
+    ec = np.mean(eye, 0) if eye else np.array([0, 0.1, G['head'][2] + 0.07], np.float32)
+    rng = np.random.default_rng(11 if kind == 'freckles' else 12)
+    if kind == 'freckles':
+        spots = [ec + np.array([rng.uniform(-0.06, 0.06), 0.02, rng.uniform(-0.05, 0.0)], np.float32) for _ in range(90)]
+    else:   # three scars: across the brow, down a cheek, over the nose bridge
+        lines = [(ec + [-0.05, 0.03, 0.03], ec + [0.01, 0.04, -0.01]), (ec + [0.045, 0.03, -0.0], ec + [0.06, 0.02, -0.07]), (ec + [-0.02, 0.05, 0.0], ec + [0.025, 0.05, -0.035])]
+    for poly in me.polygons:
+        lis = list(poly.loop_indices)
+        for a_, b_, c_ in ((lis[0], lis[i], lis[i + 1]) for i in range(1, len(lis) - 1)):
+            ids = [me.loops[l].vertex_index for l in (a_, b_, c_)]; P3 = Wv[ids]
+            if P3[:, 2].min() < ec[2] - 0.12 or P3[:, 1].max() < ec[1] - 0.06: continue   # the face only
+            UV = np.array([uvl[l].uv[:] for l in (a_, b_, c_)]) * sc + lo; X = UV * [Wd, Ht]
+            x0, y0 = np.floor(X.min(0)).astype(int); x1, y1 = np.ceil(X.max(0)).astype(int)
+            if x1 - x0 > 60 or y1 - y0 > 60: continue
+            ys, xs = np.mgrid[max(0, y0):min(Ht, y1 + 1), max(0, x0):min(Wd, x1 + 1)]; pts = np.stack([xs + 0.5, ys + 0.5], -1).reshape(-1, 2)
+            T = np.array([[X[1, 0] - X[0, 0], X[2, 0] - X[0, 0]], [X[1, 1] - X[0, 1], X[2, 1] - X[0, 1]]])
+            if abs(np.linalg.det(T)) < 1e-9: continue
+            bc = (np.linalg.inv(T) @ (pts - X[0]).T).T; w = np.c_[1 - bc.sum(1), bc]; inside = (w >= -0.02).all(1)
+            if not inside.any(): continue
+            Pp = w[inside] @ P3; yy = ys.reshape(-1)[inside]; xx = xs.reshape(-1)[inside]
+            if kind == 'freckles':
+                d = np.min(np.stack([np.linalg.norm(Pp - s_, axis=1) for s_ in spots]), 0); a = np.clip(1 - d / 0.0022, 0, 1) * 0.45
+                px[yy, xx, :3] = px[yy, xx, :3] * (1 - a[:, None]) + np.array([0.42, 0.24, 0.14]) * a[:, None]
+            else:
+                a = np.zeros(len(Pp))
+                for p0, p1 in lines:
+                    p0 = np.asarray(p0, np.float32); p1 = np.asarray(p1, np.float32); dv = p1 - p0; t = np.clip(((Pp - p0) @ dv) / (dv @ dv), 0, 1)
+                    d = np.linalg.norm(Pp - (p0 + t[:, None] * dv), axis=1); a = np.maximum(a, np.clip(1 - d / 0.0028, 0, 1))
+                px[yy, xx, :3] = px[yy, xx, :3] * (1 - 0.6 * a[:, None]) + np.array([0.35, 0.16, 0.14]) * 0.6 * a[:, None]
+    img = bpy.data.images.new('race_skin_' + kind, Wd, Ht); img.pixels = px.ravel().tolist(); img.pack()
+    mt = mt0.copy(); mt.name = 'm_skin_race'
+    for n in mt.node_tree.nodes:
+        if n.type == 'TEX_IMAGE' and 'col' in n.image.name: n.image = img
+    me.materials.clear(); me.materials.append(mt)
 def build(rid, s):
     R = RACES[rid]; name = 'race_%s_%s' % (rid, s)
     bpy.ops.wm.open_mainfile(filepath='%s/art/build/base_%s.blend' % (WS, s))
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); G = K.bone_heads(arm)
     P = {o.name[2:]: o for o in bpy.data.objects if o.type == 'MESH'}
+    bw = R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {})
+    def morphed(o):   # world verts with the race's default build blended in (hair rests on the clothed, built body)
+        kb = o.data.shape_keys.key_blocks; b0 = np.empty(len(kb[0].data) * 3, np.float32); kb[0].data.foreach_get('co', b0); acc = b0.copy()
+        for k_, w_ in bw.items():
+            if k_ in kb: a_ = np.empty_like(b0); kb[k_].data.foreach_get('co', a_); acc += w_ * (a_ - b0)
+        M = np.array(o.matrix_world, np.float32); return acc.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+    proxy = np.concatenate([morphed(P[k]) for k in ('shirt', 'bare') if k in P])
     for k, o in list(P.items()):
         if k not in KEEP: bpy.data.objects.remove(o, do_unlink=True); del P[k]
     bm = K.FEMALE if s == 'f' else K.RUGGED; _, body = mh.base_obj(); W = mh.weights()
@@ -81,9 +177,15 @@ def build(rid, s):
         for kb in o.data.shape_keys.key_blocks:
             a = np.empty(len(kb.data) * 3, np.float32); kb.data.foreach_get('co', a); kb.data.foreach_set('co', (a.reshape(-1, 3) + Dl).ravel())
         o.data.update(); o.name = 'r_' + k; o.data.name = 'r_' + k
-        o.data.materials.clear(); o.data.materials.append(slot_mat())   # the runtime swaps in the base instance's material (a textured
+        if k == 'skin' and R.get('overlay'): pass   # keeps m_skin until overlay_skin swaps in the race copy
+        else: o.data.materials.clear(); o.data.materials.append(slot_mat())   # the runtime swaps in the base instance's material (a textured
                                                                         # stand-in keeps the exporter writing the UVs)
     objs = list(P.values())
+    Qf = mh.pose_to(Vf, G, Vref=V0); hz = float(G['head'][2]); bt = cKDTree(Qf[body])
+    ec = [Qf[mh.skel()['joints']['eye.%s____head' % sd]].mean(0) if 'eye.%s____head' % sd in mh.skel()['joints'] else None for sd in ('L', 'R')]
+    fit_hair(P, Qf, body, bt, hz, R, G)
+    if R.get('overlay'): overlay_skin(P['skin'], R['overlay'], Qf, G)
+    objs = [o for o in objs if o is not P['hairc'] and o is not P['hair']]; objs += hair_style(R, s, P, Qf, body, G, proxy, arm)
     if 'tusks' in R.get('extras', ()):
         mc = mh.to_bl(np.stack([mh.joint(Vf, j) for j in ('oris01', 'oris05', 'oris03.L', 'oris03.R')]).mean(0)[None])[0]
         mc = mh.pose_to(Vf, G, Vref=V0)[body][np.argmin(np.linalg.norm(mh.to_bl(Vf[body]) - mc, axis=1))]   # the race mouth, posed
@@ -98,10 +200,43 @@ def build(rid, s):
     # proportions only: the runtime already sizes the whole figure to the game's race height, so divide out the overall height change
     H = float((Jp['head'][2] - (Jp['foot.L'][2] + Jp['foot.R'][2]) / 2) / (J0['head'][2] - (J0['foot.L'][2] + J0['foot.R'][2]) / 2))
     lat = ('clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'thigh.L', 'thigh.R')   # sideways offsets: the meshes do not widen with them, keep small
-    sc = {k: round(min(1.12, max(0.92, v / H)) if k in lat else min(1.2, max(0.8, v / H)), 4) for k, v in sc.items()}; hip = min(1.2, max(0.8, hip / H))
-    json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build', {})}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
+    wide = R.get('wide', 1.0)
+    sc = {k: round(min(1.12, max(0.92, v / H * (wide if k.startswith('clav') else 1))) if k in lat else min(1.2, max(0.8, v / H)), 4) for k, v in sc.items()}; hip = min(1.2, max(0.8, hip / H))
+    json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {}), 'feet': R.get('feet', 0)}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
     p = K.export('%s/game_assets/chars/%s.glb' % (WS, name), objs, arm)
     print('[part] exported', p, os.path.getsize(p), 'hips', round(hip, 3), 'legs', sc['shin.L'], sc['foot.L'])
+def hair_style(R, s, P, Qf, body, G, proxy, arm):
+    """fallback hair per race sheet (see hairgen.py): new r_hairc (cards, braids, beard), re-UV'd cap, optional bun"""
+    J = mh.skel()['joints']; eye = np.mean([Qf[J['eye.%s____head' % sd]].mean(0) for sd in ('L', 'R')], 0)
+    mouth = np.mean([Qf[J[j + '____head']].mean(0) for j in ('oris01', 'oris05', 'oris03.L', 'oris03.R')], 0)
+    T = mh.targets(); ei = np.concatenate([T['targets/ears/%s-ear-shape-pointed.index' % sd] for sd in ('l', 'r')]).astype(np.int64); ear_y = float(Qf[ei][:, 1].mean())
+    W_ = mh.weights(); headpts = Qf[body][(W_[body, mh.NAMES.index('head')] + W_[body, mh.NAMES.index('neck')]) > 0.3]
+    H = HG.Hair(np.concatenate([proxy, headpts]), P['hair'], G, {'eye': eye, 'mouth': mouth})
+    im = HG.atlas(); mc, mcap = HG.mats(im); groups = [g_.name for g_ in P['skin'].vertex_groups]; extra = []
+    st = R['style'][s]; kinds = [k for k, _ in st]
+    eidx = np.unique(np.concatenate([T['targets/ears/%s-ear-%s.index' % (sd, k)] for sd in ('l', 'r') for k in ('shape-pointed', 'scale-incr', 'wing-incr')])).astype(np.int64)
+    cap = HG.skin_cap((Qf, mh.FACES, W_[:, mh.NAMES.index('head')], eidx), groups, H.F, None, crest=0.04 if 'undercut' in kinds else None, lift=0.013 if 'curly' in kinds else 0.009)
+    bpy.data.objects.remove(P['hair'], do_unlink=True); cap.name = 'r_hair'; cap.data.name = 'r_hair'; P['hair'] = cap; cap.parent = arm; mm = cap.modifiers.new('arm', 'ARMATURE'); mm.object = arm; extra.append(cap)
+    if 'curly' in kinds: cap.shape_key_add(name='Basis'); HG.cap_puff(cap, 0.01)
+    HG.cap_uv(cap, 'curly' if 'curly' in kinds else 'straight'); cap.data.materials.clear(); cap.data.materials.append(mcap)
+    capW = K.world_verts(cap)
+    for k, L in st:
+        if k == 'long': H.long(capW, L, n=110 if s == 'f' else 90, width=0.05, ear_y=ear_y - 0.005, front=R.get('front', 0.0))
+        elif k == 'mane': H.long(capW, L, n=70, width=0.045, ear_y=None)
+        elif k == 'braids': H.side_braids(capW, L, xs=(-0.055, 0.055), width=0.02); H.side_braids(capW, L * 0.8, xs=(-0.035, 0.035), y=eye[1] - 0.1, width=0.018)
+        elif k == 'braids2': H.side_braids(capW, L, xs=(-0.06, 0.06), y=ear_y - 0.03, width=0.03)
+        elif k == 'backbraid': H.back_braid(capW, L)
+        elif k == 'beard': H.beard(L, n=80 if L > 0.2 else 55, width=0.035, braids=2 if L > 0.2 else 0)
+        elif k == 'curly': H.short(capW, L, n=90, width=0.04)
+        elif k == 'curlylong': H.long(capW, L, n=80, width=0.05, kind='curly', ear_y=None)
+        elif k == 'knot':
+            top = capW[np.argmax(capW[:, 2] - 0.3 * capW[:, 1])]
+            b = HG.bun(top + np.array([0, -0.01, 0.0], np.float32), [(0.025, 0.034), (0.055, 0.028)] if s == 'm' else [(0.03, 0.042)], groups, mcap)
+            b.parent = arm; mm = b.modifiers.new('arm', 'ARMATURE'); mm.object = arm; extra.append(b)
+    old = P['hairc']; bpy.data.objects.remove(old, do_unlink=True)
+    o = H.build('r_hairc', groups, mc)
+    if o: o.parent = arm; mm = o.modifiers.new('arm', 'ARMATURE'); mm.object = arm; extra.append(o); P['hairc'] = o; print('[part] hair cards', len(o.data.polygons))
+    return extra
 if __name__ == '__main__':
     for a in sys.argv[1:]:
         rid, s = a.rsplit('_', 1); build(rid, s)

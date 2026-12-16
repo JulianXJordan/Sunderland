@@ -1,0 +1,56 @@
+# quick Blender preview of base + race part (Cycles CPU, flat colours): front / side / back / face. usage: preview.py rid_s [out.png]
+import sys, os, json, numpy as np, bpy
+sys.path.insert(0, '/home/claude/blendws/art/chars'); import common as K
+n = sys.argv[-1] if not sys.argv[-1].endswith('.png') else sys.argv[-2]; out = sys.argv[-1] if sys.argv[-1].endswith('.png') else '/home/claude/blendws/art/shots/prev/%s.png' % n
+rid, s = n.rsplit('_', 1); WS = '/home/claude/blendws'
+rc = json.load(open('%s/art/build/race_%s.rc.json' % (WS, n)))
+HAIR = {'highelf': (0.85, 0.85, 0.87), 'darkelf': (0.93, 0.93, 0.95), 'woodelf': (0.3, 0.18, 0.1), 'orc': (0.08, 0.07, 0.07), 'dwarf': (0.5, 0.17, 0.07), 'halfling': (0.33, 0.2, 0.1)}
+SKIN = {'highelf': (0.9, 0.75, 0.65), 'darkelf': (0.5, 0.48, 0.58), 'woodelf': (0.62, 0.42, 0.3), 'orc': (0.42, 0.5, 0.35), 'dwarf': (0.8, 0.55, 0.45), 'halfling': (0.85, 0.6, 0.48)}
+K.reset()
+def imp(p):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); return [o for o in bpy.data.objects if o not in before]
+_s = '%s/game_assets/chars/base_%s.glb' % (WS, s); A = imp(_s if b'EXT_meshopt' not in open(_s, 'rb').read(4096) else '%s/art/build/src/base_%s.glb' % (WS, s))
+B = imp('%s/game_assets/chars/race_%s.glb' % (WS, n))
+def piece(o):
+    p = o
+    while p and not p.name[:2] in ('h_', 'r_'): p = p.parent
+    return p.name if p else o.name
+def flat(c, alpha_from=None):
+    m = bpy.data.materials.new('f'); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value = (*c, 1); b.inputs['Roughness'].default_value = 0.7
+    if alpha_from is not None:
+        t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = alpha_from; m.node_tree.links.new(t.outputs['Alpha'], b.inputs['Alpha'])
+        mx = m.node_tree.nodes.new('ShaderNodeMixRGB'); mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1; mx.inputs[1].default_value = (*c, 1)
+        m.node_tree.links.new(t.outputs['Color'], mx.inputs[2]); m.node_tree.links.new(mx.outputs[0], b.inputs['Base Color'])
+    return m
+show = {'h_bare', 'h_shirt', 'h_pants', 'h_belt', 'h_boots', 'h_eyes'}
+if rc.get('feet'): show = (show - {'h_boots'}) | {'h_feet'}
+W = dict(rc.get('morph', {}))
+for o in A + B:
+    if o.type != 'MESH': continue
+    nm = piece(o); vis = nm in show or nm.startswith('r_')
+    if nm == 'r_eyes': vis = False
+    o.hide_render = not vis
+    if o.data.shape_keys:
+        for kb in o.data.shape_keys.key_blocks[1:]: kb.value = W.get(kb.name, 0)
+    if not vis: continue
+    img = None
+    for m in o.data.materials:
+        if m and m.node_tree:
+            for nd in m.node_tree.nodes:
+                if nd.type == 'TEX_IMAGE' and nd.image and 'race_hair' in nd.image.name: img = nd.image
+    c = SKIN[rid] if nm in ('r_skin', 'h_bare', 'h_feet') else HAIR[rid] if 'hair' in nm else (0.55, 0.6, 0.7) if nm in ('h_shirt', 'h_pants') else (0.3, 0.22, 0.15) if nm in ('h_belt', 'h_boots') else (0.8, 0.75, 0.6)
+    mt = flat(c, img if nm == 'r_hairc' else None); o.data.materials.clear(); o.data.materials.append(mt)
+sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 12; sc.cycles.device = 'CPU'; sc.render.resolution_x = 360; sc.render.resolution_y = 640
+sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.75, 0.78, 1); sc.world.node_tree.nodes['Background'].inputs[1].default_value = 1.0
+L = bpy.data.lights.new('sun', 'SUN'); L.energy = 3; lo = bpy.data.objects.new('sun', L); sc.collection.objects.link(lo); lo.rotation_euler = (0.8, 0.2, 0.6)
+cam = bpy.data.cameras.new('c'); cam.lens = 50; co = bpy.data.objects.new('c', cam); sc.collection.objects.link(co); sc.camera = co
+arm = next(o for o in A if o.type == 'ARMATURE'); hz = max(K.bone_heads(arm)['head'][2], 0.5)
+from mathutils import Vector
+tiles = []
+for name, ang, dist, tz, h in (('front', 0, 3.6, 0.9, 0.95), ('side', 90, 3.6, 0.9, 0.95), ('back', 180, 3.6, 0.9, 0.95), ('face', 25, 0.9, hz + 0.05, hz + 0.08)):
+    a = np.radians(ang); co.location = Vector((np.sin(a) * dist, np.cos(a) * dist, h)); d = Vector((0, 0, tz)) - co.location; co.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+    p = '/tmp/prev_%s_%s.png' % (n, name); sc.render.filepath = p; bpy.ops.render.render(write_still=True); tiles.append(p)
+from PIL import Image
+ims = [Image.open(p) for p in tiles]; o = Image.new('RGB', (360 * 4, 640))
+for i, im in enumerate(ims): o.paste(im.convert('RGB'), (360 * i, 0))
+o.save(out); print('saved', out)

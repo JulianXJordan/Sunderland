@@ -25,7 +25,8 @@
     let hy = y + 1.98 * k; try { if (face && m._rc && m._rc.on) { const v = new THREE.Vector3(); m._rc.inst.by.head.getWorldPosition(v); hy = v.y + 0.08; } } catch (e) {}
     CAM = face ? [cx, hy + 0.16, cz, x, hy + 0.12, z] : [cx, y + 1.45 * k, cz, x, y + 1.15 * k, z];
     G.P.pos.x = cx; G.P.pos.z = cz; G.P.pos.y = heightAt(cx, cz); await frames(30);
-    log('sheet', { rid: o.rid, sex: o.sex, view, tod, on: RC.on, rc: !!(m._rc && m._rc.on), kind: m._rc && m._rc.kind, err: RC.err });
+    const mats = []; try { if (view === 3) m._rc.inst.model.traverse((q) => { if (q.isMesh && q.visible) mats.push(rcPiece(q) + ':' + q.material.color.getHexString() + ':' + (q.material.map && q.material.map.image ? (q.material.map.image.width || 0) : '-') + ':' + (q.morphTargetInfluences ? q.morphTargetInfluences.map((x) => x.toFixed(2)).join('/') : '')); }); } catch (e) { mats.push('E' + e); }
+    log('sheet', { rid: o.rid, sex: o.sex, view, tod, on: RC.on, rc: !!(m._rc && m._rc.on), kind: m._rc && m._rc.kind, err: RC.err, mats, hair: m._rc && m._rc.hair });
   }
   const S = window.SCENES = {
     async start() {

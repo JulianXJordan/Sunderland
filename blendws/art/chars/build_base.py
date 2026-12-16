@@ -30,7 +30,7 @@ def skin_patch(mt):
     sc = np.array(mp.inputs['Scale'].default_value[:2]); lo = np.array(mp.inputs['Location'].default_value[:2])
     _, x, y = best; print('[base] skin patch', x, y)
     return (np.array([x + 6, y + 6]) / [Wd, Ht], np.array([x + S - 6, y + S - 6]) / [Wd, Ht], sc, lo)   # (t0, t1) in blender image space
-def body_piece(name, V0, G, arm, s, keep_v, faces_target, shrink, mt, patch):
+def body_piece(name, V0, G, arm, s, keep_v, faces_target, shrink, mt, patch, torso_extra=None):
     """a skin-bearing piece cut from the MakeHuman body (posed into this rest), pulled `shrink` m inside so clothes cover it, UV-mapped
     into the plain skin patch and given m_skin itself (one material for every skin mesh)"""
     import bmesh
@@ -51,7 +51,10 @@ def body_piece(name, V0, G, arm, s, keep_v, faces_target, shrink, mt, patch):
     me = o.data; me.update()
     if shrink:
         co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); nr = np.empty_like(co); me.vertices.foreach_get('normal', nr)
-        me.vertices.foreach_set('co', co - nr * shrink); me.update()
+        sh = np.full(len(me.vertices), shrink, np.float32)
+        if torso_extra:   # torso verts (between the shoulders) sit deeper, so a close shirt or bodice never shows skin through
+            Gx, ex = torso_extra; X = co.reshape(-1, 3); sh += ex * np.clip(1 - (np.abs(X[:, 0]) - 0.12) / 0.05, 0, 1)   # local == world here (rig at origin)
+        me.vertices.foreach_set('co', (co.reshape(-1, 3) - nr.reshape(-1, 3) * sh[:, None]).ravel()); me.update()
     t0, t1, sc, lo = patch; Wv = K.world_verts(o); bb0, bb1 = Wv.min(0), Wv.max(0)
     uv = me.uv_layers.new(name='UVMap'); a = np.empty(len(me.loops), np.int64); me.loops.foreach_get('vertex_index', a)
     P2 = Wv[a]; tt = np.stack([(P2[:, 0] - bb0[0]) / max(1e-4, bb1[0] - bb0[0]), (P2[:, 2] - bb0[2]) / max(1e-4, bb1[2] - bb0[2])], 1)
@@ -62,9 +65,10 @@ def body_pieces(V0, G, arm, s, mt):
     W = mh.weights(); Q = mh.pose_to(V0, G); N = {n: i for i, n in enumerate(mh.NAMES)}; patch = skin_patch(mt)
     dom = np.argmax(W, 1); col = lambda *ns: np.isin(dom, [N[n] for n in ns])
     hand = W[:, N['hand.L']] + W[:, N['hand.R']]
-    upper = col('spine', 'chest', 'clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'farm.L', 'farm.R', 'neck') | (col('hips') & (Q[:, 2] > G['hips'][2] - 0.02))
+    # arms, shoulders and the upper chest / back round the collar and armholes (the rest of the torso stays hidden under every outfit)
+    upper = col('clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'farm.L', 'farm.R', 'neck') | (col('chest', 'spine') & (Q[:, 2] > G['uarm.L'][2] - 0.13))
     upper &= (hand < 0.6) & (Q[:, 2] < G['head'][2] - 0.03)
-    bare = body_piece('h_bare', V0, G, arm, s, upper, 2600, 0.004, mt, patch)   # torso + arms: bare under a sleeveless tunic
+    bare = body_piece('h_bare', V0, G, arm, s, upper, 2200, 0.004, mt, patch, torso_extra=(G, 0.004))   # torso + arms: bare under a sleeveless tunic
     knee = min(G['shin.L'][2], G['shin.R'][2]) + 0.06
     legs = col('foot.L', 'foot.R', 'shin.L', 'shin.R') & (Q[:, 2] < knee)
     feet = body_piece('h_feet', V0, G, arm, s, legs, 1100, 0.003, mt, patch)   # bare feet + shins (hidden unless the race is barefoot)
@@ -103,7 +107,7 @@ def build(s):
                                    **{f'armslegs/{sd}-{k}': v for sd in ('l', 'r') for k, v in (('upperarm-shoulder-muscle-incr', 1.0), ('upperarm-muscle-incr', 1.0), ('upperarm-scale-horiz-incr', 0.8),
                                       ('upperarm-scale-depth-incr', 0.8), ('lowerarm-muscle-incr', 1.0), ('lowerarm-scale-horiz-incr', 0.6), ('hand-scale-incr', 0.6))}}),
                        ('hulk', {'torso/torso-vshape-incr': 1.0, 'torso/torso-muscle-pectoral-incr': 1.0, 'torso/torso-muscle-dorsi-incr': 1.0, 'torso/torso-scale-horiz-incr': 1.0,
-                                 'torso/torso-scale-depth-incr': 0.6, 'neck/neck-scale-horiz-incr': 1.5, 'neck/neck-scale-depth-incr': 1.5, 'neck/neck-back-scale-depth-incr': 1.0,
+                                 'torso/torso-scale-depth-incr': 0.6, 'neck/neck-scale-horiz-incr': 1.0, 'neck/neck-scale-depth-incr': 0.8, 'neck/neck-back-scale-depth-incr': 0.3,
                                  **{f'armslegs/{sd}-{k}': v for sd in ('l', 'r') for k, v in (('upperarm-shoulder-muscle-incr', 1.0), ('upperarm-muscle-incr', 1.0), ('upperarm-scale-horiz-incr', 1.5),
                                     ('upperarm-scale-depth-incr', 1.5), ('lowerarm-muscle-incr', 1.0), ('lowerarm-scale-horiz-incr', 1.2), ('lowerarm-scale-depth-incr', 1.2), ('hand-scale-incr', 1.5),
                                     ('upperleg-muscle-incr', 0.6), ('upperleg-scale-horiz-incr', 0.5))}}),
@@ -111,7 +115,7 @@ def build(s):
                                    'neck/neck-scale-horiz-incr': 0.8, 'neck/neck-scale-depth-incr': 0.8, 'stomach/stomach-pregnant-incr': 0.3,
                                    **{f'armslegs/{sd}-{k}': v for sd in ('l', 'r') for k, v in (('upperarm-muscle-incr', 0.8), ('lowerarm-muscle-incr', 0.8), ('hand-scale-incr', 0.4))}})):
         T = mh.targets(); ex = {k: v for k, v in extra.items() if 'targets/%s.index' % k in T.files}
-        Vk = mh.morph(dict(mus, **ex)); F[key] = mh.pose_to(Vk, G, Vref=V0)[body] - Q0
+        Vk = mh.morph(dict(bm if key == 'hulk' else mus, **ex)); F[key] = mh.pose_to(Vk, G, Vref=V0)[body] - Q0   # hulk: local bulk only (no second macro-muscle step)
     # bare skin under the plain set (torso + arms) and bare feet + shins (hidden by default; barefoot races show them): MakeHuman body
     # regions posed into this body, sharing m_skin
     P['bare'], P['feet'] = body_pieces(V0, G, arm, s, P['skin'].data.materials[0])

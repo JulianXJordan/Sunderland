@@ -35,7 +35,7 @@ for race in RACES:
         rows.append(row('%s (%s): turnaround reference beside the in-game render' % (DESC.get(race, race), sn),
                         [ref(race, sx, 0), shot(P + '0'), ref(race, sx, 2), shot(P + '2'), ref(race, sx, 3), shot(P + 'face_0', FACE), shot(P + 'face_3', FACE)],
                         ['ref front', 'game front', 'ref back', 'game back', 'ref portrait', 'game face', 'game face 3/4']))
-        rows.append(row('%s (%s): more in-game views' % (race, sn), [shot(P + '1'), shot(P + 'plain_1'), shot(P + 'night_1')], ['3/4', 'plain set (linen)', 'night 3/4']))
+        rows.append(row('%s (%s): more in-game views' % (race, sn), [shot(P + '1'), shot(P + 'plain_1'), shot(P + 'night_1')], ['3/4', 'coat set (armed)', 'night 3/4']))
     W = max(r.width for r in rows); o = Image.new('RGB', (W, sum(r.height for r in rows)), (24, 22, 20)); y = 0
     for r in rows: o.paste(r, (0, y)); y += r.height
     p = os.path.join(OUT, 'rc_part_' + race + '.png'); o.save(p); print(p, o.size)

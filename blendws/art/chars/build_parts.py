@@ -28,14 +28,14 @@ RACES = {
                                   'head/head-square': 0.6, 'head/head-scale-horiz-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.8},
                   prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.8, 'armslegs/r-upperleg-scale-vert-decr': 0.8,
                                   'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.8},
-                  build={'barrel': 1.3, 'brawn': 0.5, 'hulk': 0.35, 'heavy': 1.0}, build_f={'barrel': 1.1, 'brawn': 0.4, 'hulk': 0.2, 'heavy': 0.8},
+                  build={'barrel': 1.0, 'brawn': 0.45, 'hulk': 0.4, 'heavy': 0.8}, build_f={'barrel': 0.9, 'brawn': 0.35, 'hulk': 0.25, 'heavy': 0.7},
                   style={'m': [('mane', 0.15), ('beard', 0.30)], 'f': [('long', 0.22), ('braids2', 0.46)]}),
     'orc': dict(face=lambda s: {'head/head-square': 0.8, 'chin/chin-width-incr': 0.9, 'chin/chin-prominent-incr': 0.4, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.6,
                                 'nose/nose-width1-incr': 0.7, 'nose/nose-flaring-incr': 0.7, 'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-point-width-incr': 0.6, 'nose/nose-trans-up': 0.3,
                                 'mouth/mouth-scale-horiz-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'ears/l-ear-shape-pointed': 0.8,
                                 'ears/r-ear-shape-pointed': 0.8, 'forehead/forehead-nubian-incr': 0.5},
                 prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.4, 'neck/neck-scale-vert-decr': 1.0}, extras=['tusks'],
-                build={'brawn': 0.7, 'hulk': 1.0, 'heavy': 0.4}, build_f={'brawn': 0.5, 'hulk': 0.6, 'heavy': 0.3}, overlay='scars', feet=1, wide=1.12,
+                build={'brawn': 0.9, 'hulk': 1.3, 'heavy': 0.3}, build_f={'brawn': 0.6, 'hulk': 0.8, 'heavy': 0.25}, overlay='scars', feet=1, wide=1.12,
                 style={'m': [('undercut', 0), ('knot', 0), ('backbraid', 0.32), ('beard', 0.14)], 'f': [('undercut', 0), ('knot', 0), ('braids2', 0.34)]}),
     'halfling': dict(face=lambda s: {'head/head-round': 0.6, 'head/head-scale-horiz-incr': 0.2, 'cheek/l-cheek-volume-incr': 0.5, 'cheek/r-cheek-volume-incr': 0.5, 'nose/nose-point-up': 0.4,
                                      'nose/nose-scale-vert-decr': 0.3, 'ears/l-ear-shape-pointed': 0.45, 'ears/r-ear-shape-pointed': 0.45, 'ears/l-ear-scale-incr': 0.4, 'ears/r-ear-scale-incr': 0.4},
@@ -215,13 +215,13 @@ def hair_style(R, s, P, Qf, body, G, proxy, arm):
     im = HG.atlas(); mc, mcap = HG.mats(im); groups = [g_.name for g_ in P['skin'].vertex_groups]; extra = []
     st = R['style'][s]; kinds = [k for k, _ in st]
     eidx = np.unique(np.concatenate([T['targets/ears/%s-ear-%s.index' % (sd, k)] for sd in ('l', 'r') for k in ('shape-pointed', 'scale-incr', 'wing-incr')])).astype(np.int64)
-    cap = HG.skin_cap((Qf, mh.FACES, W_[:, mh.NAMES.index('head')], eidx), groups, H.F, None, crest=0.04 if 'undercut' in kinds else None, lift=0.012 if 'curly' in kinds else 0.0055)
+    cap = HG.skin_cap((Qf, mh.FACES, W_[:, mh.NAMES.index('head')], eidx), groups, H.F, None, crest=0.04 if 'undercut' in kinds else None, lift=0.013 if 'curly' in kinds else 0.009)
     bpy.data.objects.remove(P['hair'], do_unlink=True); cap.name = 'r_hair'; cap.data.name = 'r_hair'; P['hair'] = cap; cap.parent = arm; mm = cap.modifiers.new('arm', 'ARMATURE'); mm.object = arm; extra.append(cap)
     if 'curly' in kinds: cap.shape_key_add(name='Basis'); HG.cap_puff(cap, 0.01)
     HG.cap_uv(cap, 'curly' if 'curly' in kinds else 'straight'); cap.data.materials.clear(); cap.data.materials.append(mcap)
     capW = K.world_verts(cap)
     for k, L in st:
-        if k == 'long': H.long(capW, L, n=85 if s == 'f' else 70, ear_y=ear_y - 0.005, front=R.get('front', 0.0))
+        if k == 'long': H.long(capW, L, n=110 if s == 'f' else 90, width=0.05, ear_y=ear_y - 0.005, front=R.get('front', 0.0))
         elif k == 'mane': H.long(capW, L, n=70, width=0.045, ear_y=None)
         elif k == 'braids': H.side_braids(capW, L, xs=(-0.055, 0.055), width=0.02); H.side_braids(capW, L * 0.8, xs=(-0.035, 0.035), y=eye[1] - 0.1, width=0.018)
         elif k == 'braids2': H.side_braids(capW, L, xs=(-0.06, 0.06), y=ear_y - 0.03, width=0.03)
