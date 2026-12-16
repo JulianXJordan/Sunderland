@@ -5,3 +5,28 @@ FH031/032 B07/B08: face drift (narrower, younger) like B01 - flag
 FH035/036 U02: dots on both cheeks ok
 FH048 U08 f brand: reads as faint scratch, weak
 TIER A APPROVED 2026-12-16 (52). Face drift on B01/B07/B08 irrelevant: beards are meshes on base head. U08 brand: use masculine decal for both.
+TierB: FH053 HighElf marking faint; FH063/064 DarkElf rune lines faint (male barely visible); FH071 Orc marking m: scars on cheek/tusk weak in front view; FH066/068 Dwarf f good braids
+FH077 Halfling hair M: full-body sheet not head-and-shoulders AND reads childlike (chubby child proportions) - REDO
+FH079 Halfling marking M: face reads childlike - REDO with adult features
+FH073-076 Goblin ok; FH081/082 Gnome ok
+FH083/084 Gnome marking: geometric eye-corner dot tattoos not visible - REDO candidate
+FH087 Tiefling marking m: brow sigil faint, ok-ish
+Dragonborn FH089-092 good
+FH095 Beastkin marking m: stripe pattern barely visible - weak; FH096 f good
+FH097 Undine hair m: youthful/androgynous face - minor
+FH101/102 Revenant ok
+FH105/FH107 Fey m: face reads teen/youthful, soft - REDO with adult features
+FH112 Goliath marking f: bald, differs from FH110 topknot; reads masculine - REDO keep base hair
+FH103/104 Revenant ok; FH106/108 Fey f ok
+FH119 Half-Orc marking m: full-body; marking readable in 3/4 portrait only - ACCEPT (decal is face-only)
+Shardborn FH113-116 good; FH121 Half-Elf m young-adult ok
+FH132 Dhampir marking f: hair turned platinum (ref black) but veins+bite scar read - ACCEPT as decal ref
+FH127/128 Aasimar marking: hair turned silver; f added unrequested halo; gold lines faint - weak
+FH123/124 Half-Elf marking: temple ink line not visible - REDO candidate
+FH134 Duergar hair f: matches prompt (shaved + 2 grey braids), stern but consistent with approved Duergar_f base - ACCEPT
+FH139 Minotaur marking m: right horn tip clipped in 3/4 only; full horn in front/side/back - ACCEPT
+FH143/144 Firbolg marking: moss-green dot tattoos not visible - REDO candidate
+FH147/148 Felinari marking: tabby stripe pattern faint (reads as spots) - minor
+Saurian FH149-152 good
+FH158 Emberkin hair f: dark wavy hair, little ember glow - optional
+TIER B RECEIVED 108/108 2026-12-16. Required redos: FH077 FH079 FH083 FH084 FH105 FH107 FH112 FH123 FH124 FH143 FH144

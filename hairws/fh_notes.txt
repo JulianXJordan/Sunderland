@@ -28,3 +28,5 @@ FH139 Minotaur marking m: right horn tip clipped in 3/4 only; full horn in front
 FH143/144 Firbolg marking: moss-green dot tattoos not visible - REDO candidate
 FH147/148 Felinari marking: tabby stripe pattern faint (reads as spots) - minor
 Saurian FH149-152 good
+FH158 Emberkin hair f: dark wavy hair, little ember glow - optional
+TIER B RECEIVED 108/108 2026-12-16. Required redos: FH077 FH079 FH083 FH084 FH105 FH107 FH112 FH123 FH124 FH143 FH144
