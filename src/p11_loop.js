@@ -360,7 +360,7 @@ function victory() {
   addXp(xp);
   G.lootT = pack.boss ? 45 : 28; G.leaving = false;
   rollLoot(pack, dg && !mid);
-  for (const a of G.allies) if (a.kind === 'ally' && a.down) { a.down = false; a.hp = a.maxHp * 0.4; a.m.g.rotation.z = 0; a.bar.visible = true; }
+  for (const a of G.allies) if (a.kind === 'ally' && a.down && !a.perma && !a.dead) { a.down = false; a.hp = a.maxHp * 0.4; a.m.g.rotation.z = 0; a.bar.visible = true; }
   banner(mid ? 'Chamber cleared' : dg ? 'The dungeon falls' : pack.boss ? 'The Herald falls' : 'Victory', '+' + xp + ' experience — gather what fell', 3600);
   if (pack.boss) toast(G.chapterInfo.cal.end);
   G.defeated.add(pack.id);
