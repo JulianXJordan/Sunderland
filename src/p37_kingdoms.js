@@ -101,14 +101,23 @@ function warCut(pack, won) {
   victory = function () {
     const p = G.encPack, war = p && p.enc === 'war' && G.state === 'combat';
     vc();
-    if (war && !G.cutsOff && G.state === 'victory') { if (standing(warSides(p)[0]) === 'sworn') helpFaction(warSides(p)[0], 3); playCut(warCut(p, true), () => {}); }
+    if (war && G.state === 'victory') {
+      // D-1: the war's outcome is written first, whether or not the film plays
+      const s = warSides(p), e = fx2(); e.fbattles = e.fbattles || {};
+      e.fpow[s[0]] = clamp((e.fpow[s[0]] || 50) + 5, 0, 100); e.fpow[s[1]] = clamp((e.fpow[s[1]] || 50) - 5, 0, 100);
+      e.fbattles[s[0]] = (e.fbattles[s[0]] || 0) + 1;
+      if (standing(s[0]) === 'sworn') helpFaction(s[0], 3);
+      if (!G.cutsOff) playCut(warCut(p, true), () => {});
+    }
   };
   const df = defeat;
   defeat = function () {
     const p = G.encPack;
-    if (p && p.enc === 'war' && !G.cutsOff && !G._warLost) {
-      G._warLost = true; const s = warSides(p);
-      ext().fpow && (ext().fpow[s[1]] = clamp((ext().fpow[s[1]] || 50) + 5, 0, 100));
+    if (p && p.enc === 'war' && !G._warLost) {
+      const s = warSides(p), e = fx2(); e.fbattles = e.fbattles || {};
+      e.fpow[s[1]] = clamp((e.fpow[s[1]] || 50) + 5, 0, 100); e.fbattles[s[1]] = (e.fbattles[s[1]] || 0) + 1; // D-1: state first
+      if (G.cutsOff) return df();
+      G._warLost = true;
       playCut(warCut(p, false), () => { G._warLost = false; df(); });
       return;
     }
@@ -275,11 +284,12 @@ function courtClick(a) {
   const fid = G.dialog.court, K = KINGDOM[fid], F = FAC[fid], P = G.P, e = ext(), st = standing(fid);
   if (a === 'krest') { P.hp = P.maxHp; P.mana = P.maxMana; P.stam = P.maxStam; for (const c of G.allies) if (c.kind === 'ally') c.hp = c.maxHp; saveGame(); return courtMenu(fid, 'You sleep behind the thickest walls in the land. For one night, nothing hunts you.'); }
   if (a === 'kshop') {
-    const r = new RNG(hashStr(fid + '|qm|' + G.chapter + '|' + Math.floor(G.time / 300))), disc = st === 'sworn' ? 0.6 : 0.8;
-    G.dialog.stock = [0, 1, 2].map((i) => { const it = genItem(r, P.ch.level + 1, i === 0 ? 'weapon' : randSlot(r), 3, P.ch.cls); return { it, cost: Math.round(itemValue(it) * 2 * disc) }; });
-    return dlgText('“' + (st === 'sworn' ? 'For one of our own, the sworn price.' : 'Friends of the ' + F.short + ' pay less than strangers.') + '”', G.dialog.stock.map((s, i) => [s.it.name + ' — ' + s.cost + 'g', 'kbuy:' + i]).concat([['Potions, five for 70g', 'kpot'], ['Back', 'kback']]));
+    const day = gameDay(), key = fid + '|qm|' + G.chapter + '|' + day, r = new RNG(hashStr(key)), disc = st === 'sworn' ? 0.6 : 0.8;
+    e.qm = e.qm || {}; const Q = e.qm[fid] && e.qm[fid].key === key ? e.qm[fid] : (e.qm[fid] = { key, sold: [] }); // A9: stock is seeded per day, not per menu visit
+    G.dialog.stock = [0, 1, 2].map((i) => { const it = genItem(r, P.ch.level + 1, i === 0 ? 'weapon' : randSlot(r), 3, P.ch.cls); return { it, cost: Math.round(itemValue(it) * 2 * disc), sold: Q.sold.includes(i), i }; });
+    return dlgText('“' + (st === 'sworn' ? 'For one of our own, the sworn price.' : 'Friends of the ' + F.short + ' pay less than strangers.') + '”', G.dialog.stock.filter((s) => !s.sold).map((s) => [s.it.name + ' — ' + s.cost + 'g', 'kbuy:' + s.i]).concat([['Potions, five for 70g', 'kpot'], ['Back', 'kback']]));
   }
-  if (a.indexOf('kbuy:') === 0) { const s = G.dialog.stock[+a.slice(5)]; if (!s || s.sold) return courtClick('kshop'); if (G.gold < s.cost) return dlgText('“Come back with more coin.”', [['Back', 'kshop']]); G.gold -= s.cost; s.sold = true; giveItem(s.it, true); sfx('pick'); return dlgText('Bought ' + s.it.name + '.', [['More', 'kshop'], ['Back', 'kback']]); }
+  if (a.indexOf('kbuy:') === 0) { const s = G.dialog.stock[+a.slice(5)]; if (!s || s.sold) return courtClick('kshop'); if (G.gold < s.cost) return dlgText('“Come back with more coin.”', [['Back', 'kshop']]); G.gold -= s.cost; s.sold = true; { const Q = e.qm && e.qm[fid]; if (Q && !Q.sold.includes(s.i)) Q.sold.push(s.i); } giveItem(s.it, true); sfx('pick'); return dlgText('Bought ' + s.it.name + '.', [['More', 'kshop'], ['Back', 'kback']]); }
   if (a === 'kpot') { if (G.gold < 70) return dlgText('“Seventy, friend.”', [['Back', 'kshop']]); G.gold -= 70; G.potions += 5; sfx('pick'); return dlgText('Five potions. You now carry ' + G.potions + '.', [['Back', 'kback']]); }
   if (a === 'kaud') {
     const k = 'aud' + fid + G.chapter; e.kaud = e.kaud || {};

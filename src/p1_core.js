@@ -1,4 +1,6 @@
 'use strict';
+// Developer sandbox tools (level-up, Godrealm skip, event trigger). OFF in every shipped build; tests flip it.
+let DEV_MODE = false;
 // ---------- core utilities ----------
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);

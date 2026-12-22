@@ -228,7 +228,7 @@ function bossMut(e) { if (!e || !e.boss) return null; if (e._mut !== undefined) 
       const marks = [0.75, 0.5, 0.25]; e._pen = e._pen || 0;
       if (e._pen < 3 && e.hp < e.maxHp * marks[e._pen] && !stHas(e, 'petrify')) {
         e._pen++; const S = stOf(e); S.petrify = { t: 15, n: 1, src: G.P, pen: true }; e.buffs.stun = Math.max(e.buffs.stun || 0, 15); e._penStone = true;
-        try { fxText(e, 'SHE REMEMBERS HER SINS', '#c8c0a8', true); toast('The Stone Penitent turns to stone. Calcify her and crumble her with earth, sonic, gravity or bone!'); BM.adds(3, 'The penitent calls her mourners')(e, { tgt: () => G.P, fr: [G.P].concat(G.allies), dmg: e.atk }); } catch (er) {}
+        try { fxText(e, 'SHE REMEMBERS HER SINS', '#c8c0a8', true); toast('The Stone Penitent turns to stone. Calcify her and crumble her with earth, sonic, gravity or bone!'); BM.adds(3, 'The penitent calls her mourners')(e, { tgt: () => G.P, fr: [G.P].concat(G.allies), dmg: e.atk, lv: Math.max(1, e.level - 3) }); } catch (er) {}
       }
       if (e._penStone && !stHas(e, 'petrify')) { e._penStone = false; e.buffs.stun = Math.min(e.buffs.stun || 0, 2); }
     }

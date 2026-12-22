@@ -231,7 +231,7 @@ const XD_CAST = {
         if (!l.tgt || !alive(l.tgt)) { l.tgt = null; l.cling = 0; let bd = 12; for (const t of foesOf(c)) if (alive(t)) { const d = Math.hypot(t.pos.x - c.pos.x, t.pos.z - c.pos.z); const taken = L.filter((q) => q.tgt === t && !q.done).length; if (d < bd + taken * 3) { bd = d; l.tgt = t; } } if (!l.tgt) { l.x += (c.pos.x - l.x) * dt * 3; l.z += (c.pos.z - l.z) * dt * 3; } }
         if (l.tgt) {
           const tc = center(l.tgt);
-          if (l.cling > 0) { l.cling -= dt; l.x = tc.x; l.y = tc.y + 0.3; l.z = tc.z; const d = (c.atk || 10) * 0.15 * dt * xdT(sk) * 6.7 * sk.power; hurt(l.tgt, d, c, { reaction: true }); heal(c, d); if (l.cling <= 0) { l.done = true; xsDrop(l.m); } }
+          if (l.cling > 0) { l.cling -= dt; l.x = tc.x; l.y = tc.y + 0.3; l.z = tc.z; const d = (c.atk || 10) * 0.15 * dt * xdT(sk) * 6.7 * sk.power; hurt(l.tgt, d, c, { reaction: true }); heal(c, d, 'leech'); if (l.cling <= 0) { l.done = true; xsDrop(l.m); } }
           else { const dx = tc.x - l.x, dy = tc.y - l.y, dz = tc.z - l.z, dd = Math.hypot(dx, dy, dz) || 1, st = Math.min(dd, 14 * dt); l.x += dx / dd * st; l.y += dy / dd * st; l.z += dz / dd * st; if (dd < 0.5 + l.tgt.r * 0.5) { l.cling = 4; stAdd(l.tgt, 'bloodmark', 4, c); try { fxText(l.tgt, 'LEECHED', '#c02040'); } catch (e) {} } }
         }
         if (l.m && !l.done) l.m.position.set(l.x, l.y, l.z);

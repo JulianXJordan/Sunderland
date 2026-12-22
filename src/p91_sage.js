@@ -106,6 +106,7 @@ function portalTick(dt) {
   menuClick = function (e) {
     const t = e && e.target && e.target.closest && e.target.closest('[data-act]');
     if (t && t.dataset.act === 'godrealm') {
+      if (!DEV_MODE) return;
       const X = ext(); X.realm = X.realm || {}; const P = G.P;
       if (G.realm) { const R = G.realm; if (R.phase === 'haven') { X.realm.cp = { g: (R.g + 1) % GODS.length, f: 0 }; R.g = X.realm.cp.g; R.f = 0; rlmBuildWorld(); rlmSetGod(0); rlmToHaven(); toast('Sandbox: ' + GODS[R.g].name + ' now waits beyond the gate.'); } else toast('Finish or flee this fight first.'); return renderMenu('sys'); }
       X.realm.open = true; X.realm.px = P.pos.x - Math.sin(P.yaw) * 10; X.realm.pz = P.pos.z - Math.cos(P.yaw) * 10; portalEnsure(true); toast('Sandbox: the portal to the Godrealm opens ahead of you.'); closeMenu && closeMenu();

@@ -233,7 +233,7 @@ function evFail(why) {
     if (S.t <= 0) { S.t = 240 + Math.random() * 240; if (Math.random() < 0.7) startEvent(); }
   };
   const rm = renderMenu;
-  renderMenu = function (tab) { rm(tab); if (tab !== 'sys') return; try { $('mbody').insertAdjacentHTML('beforeend', '<h3 style="margin-top:12px">Random events</h3><p class="hint">Every few minutes on the road, something may happen: undead invasions, rifts, raids, rare-beast hunts, stolen children, blood rituals and ambushed caravans. Completed: ' + evState().done + '.</p><p><button class="btn alt" data-act="evnow">Sandbox: trigger a random event now</button></p>'); } catch (e) {} };
+  renderMenu = function (tab) { rm(tab); if (tab !== 'sys') return; try { $('mbody').insertAdjacentHTML('beforeend', '<h3 style="margin-top:12px">Random events</h3><p class="hint">Every few minutes on the road, something may happen: undead invasions, rifts, raids, rare-beast hunts, stolen children, blood rituals and ambushed caravans. Completed: ' + evState().done + '.</p>' + (DEV_MODE ? '<p><button class="btn alt" data-act="evnow">Sandbox: trigger a random event now</button></p>' : '')); } catch (e) {} };
   const mc = menuClick;
-  menuClick = function (e) { const t = e.target.closest && e.target.closest('[data-act]'); if (t && t.dataset.act === 'evnow') { closeMenu(); if (G.state === 'explore') setTimeout(() => startEvent(), 300); return; } return mc(e); };
+  menuClick = function (e) { const t = e.target.closest && e.target.closest('[data-act]'); if (t && t.dataset.act === 'evnow' && DEV_MODE) { closeMenu(); if (G.state === 'explore') setTimeout(() => startEvent(), 300); return; } return mc(e); };
 }
