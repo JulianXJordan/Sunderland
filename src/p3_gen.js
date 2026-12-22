@@ -54,7 +54,7 @@ function genSkill(rng, race, cls, used, slot) {
   }
   used.shapes.add(shape);
   const roll = rng.next();
-  const el = roll < 0.45 ? race.el[0] : roll < 0.72 ? race.el[1] : cls.el;
+  const el = seedElPick(roll, race, cls);
   const S = SHAPES[shape];
   const dmg = DMG_SHAPES.has(shape);
   const pool = dmg ? Object.keys(MODS).filter((m) => !(MODS[m].only && !MODS[m].only.includes(shape))) : ['swift', 'wide'];

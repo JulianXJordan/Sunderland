@@ -178,14 +178,14 @@ const REACT = [
 function xpReact(src, t, el, d) {
   if (!el || !t || !t.buffs || G._react) return;
   const now = G.time || 0; if ((t._reactT || 0) > now) return;
-  for (const R of REACT) {
+  for (const R of worldReact()) {
     const need = Array.isArray(R[0]) ? R[0] : [R[0]];
     if (!R[1].includes(el) || !need.every((k) => stHas(t, k))) continue;
     G._react = true;
     try {
-      const bonus = R[4](src, t, d || (src.atk || 10));
+      const bonus = R[4](src, t, d || (src.atk || 10)) * reactMul(el, src);
       if (bonus > 0 && alive(t)) hurt(t, bonus, src, { reaction: true });
-      t._reactT = now + 0.9;
+      t._reactT = now + reactCd();
       try { fxText(t, R[2], R[3], true); fxBurst(center(t), hexInt(R[3]), 14, 7); } catch (e) {}
       G.reactions = (G.reactions || 0) + 1;
       if (src === G.P && !(G.ext && G.ext.reactSeen && G.ext.reactSeen[R[2]])) { G.ext = G.ext || {}; G.ext.reactSeen = G.ext.reactSeen || {}; G.ext.reactSeen[R[2]] = 1; try { toast('New reaction discovered: ' + cap(R[2].toLowerCase()) + '!'); } catch (e) {} }
