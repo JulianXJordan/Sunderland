@@ -1,0 +1,5 @@
+const fs=require("fs"),dir=process.argv[2];
+const man={};for(const l of fs.readFileSync("/mnt/user-data/uploads/e552f316-manifest.md","utf8").split("\n")){const m=l.match(/^\| (races|weapons|tier1) \| (.+?\.glb) \| \d+ KB \| (\d+) KB \| [\d,]+ \| ([\d,]+) \|/);if(m)man[m[1]+"/"+m[2]]={kb:+m[3],tris:+m[4].replace(/,/g,"")}}
+let n=0,bad=[];for(const f of fs.readdirSync(dir).filter(f=>f.endsWith(".glb")).sort()){n++;const b=fs.readFileSync(dir+"/"+f);const ok=b.readUInt32LE(0)===0x46546c67;const j=JSON.parse(b.slice(20,20+b.readUInt32LE(12)));let t=0;for(const m of j.meshes)for(const p of m.primitives)t+=j.accessors[p.indices].count/3;
+const k=(process.argv[3])+"/"+f,e=man[k];const kb=Math.round(b.length/1000);const st=!e?"NOT IN MANIFEST":(!ok?"BAD HEADER":(Math.abs(kb-e.kb)>1||t!==e.tris)?`MISMATCH ${kb}KB/${t} vs ${e.kb}KB/${e.tris}`:"ok");if(st!=="ok")bad.push(f+": "+st);console.log(f.padEnd(34),kb+"KB",t,j.skins?"skin":"noskin",st)}
+console.log("count",n,"problems",bad.length);bad.forEach(x=>console.log(" ",x));
