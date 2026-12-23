@@ -118,3 +118,8 @@ STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sh
   emissive mask = fissures only, and a darker base); shardborn reads chalk-white rather than crystal-blue; fey wings very faint at game
   distance; undine hair too saturated green; dhampir_m can roll white hair (tint list mixes black and white; sheet is black for m).
   Batch 5 rendering -> art/shots/b6.
+2026-12-23 BATCH 5 PROOFS DONE: art/shots/b6/sheets/rc_part_{beastkin,felinari,kobold,minotaur,saurian}.png (70 shots, 0 errors).
+  look defects: from the front the beast faces still read human (the snout field pushes the face forward but keeps human features:
+  brows, lips, human eyes); beast ears read small in the face shots; felinari spots too blotchy/pale; kobold skin too saturated
+  orange; minotaur muzzle weak (horns carry it). Silhouettes (b6/sheets/silhouettes_b5.png) read clearly.
+ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh finished (ALLDONE).

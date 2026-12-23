@@ -1,0 +1,26 @@
+error: Failed to load resource: net::ERR_FAILED
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+warning: [.WebGL-0x1e7400359400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x1e7400359400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x1e7400359400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x1e7400359400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
+log: GLB ready p_deadtree,w_set_a,k_set,ka_misc,w_set_b,h_set,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,c_dragon,c_eyehand,ka_head,ka_torso,c_stag,ka_limb,kr_set,f_set,c_spider,c_ooze,boar,c_wolf,c_serpent,c_kraken,c_skeleton,c_eyeball in 37629ms (main-thread 68ms) {"p_deadtree":[5,4184],"w_set_a":[1,8294],"k_set":[6,6],"ka_misc":[2,4],"w_set_b":[1,8109],"h_set":[1,6583],"b_set":[2,4083],"m_heads":[1,4291],"c_avian":[7,3919],"x_set":[1,3924],"t_set":[1,3791],"c_bear":[1,3256],"s_set":[1,3541],"c_dragon":[3,3700],"c_eyehand":[1,2702],"ka_head":[4,6],"ka_torso":[6,8],"c_stag":[1,2358],"ka_limb":[5,10],"kr_set":[3,20],"f_set":[2,3587],"c_spider":[1,2905],"c_ooze":[2,2987],"boar":[1,2088],"c_wolf":[1,2259],"c_serpent":[1,2308],"c_kraken":[3,2429],"c_skeleton":[3,2491],"c_eyeball":[2,2452]}
+log: RCX start {"st":"ready","town":"0,0"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":2,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":3,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":["belt:33514d:1024:0.10/0.00/0.50/0.40/0.00","feet:7ab585:512:0.10/0.00/0.50/0.40/0.00","pants:a3a398:1024:0.10/0.00/0.50/0.40/0.00","shirt:a2a9ab:1024:0.10/0.00/0.50/0.40/0.00","bare:7ab585:256:0.10/0.00/0.50/0.40/0.00","eyes:ffffff:1024:0.10/0.00/0.50/0.40/0.00","skin:7ab585:512:0.10/0.00/0.50/0.40/0.00","x_crest0:332819:-:","x_crest1:332819:-:","x_crest2:332819:-:","x_crest3:332819:-:","x_crest4:332819:-:","x_crest5:332819:-:","x_ridge3:332819:-:","x_ridge6:332819:-:","x_ridge9:332819:-:","x_ridge12:332819:-:","x_ridge15:332819:-:","x_sk_tail:7ab585:4:"],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":4,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"m","view":1,"tod":0.93,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":2,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":3,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":"","mats":["belt:33514d:1024:0.00/0.00/0.30/0.20/0.00","feet:84c28e:512:0.00/0.00/0.30/0.20/0.00","pants:b4afa0:1024:0.00/0.00/0.30/0.20/0.00","shirt:949ca2:1024:0.00/0.00/0.30/0.20/0.00","bare:84c28e:256:0.00/0.00/0.30/0.20/0.00","eyes:ffffff:1024:0.00/0.00/0.30/0.20/0.00","skin:84c28e:512:0.00/0.00/0.30/0.20/0.00","x_crest0:332819:-:","x_crest1:332819:-:","x_crest2:332819:-:","x_crest3:332819:-:","x_crest4:332819:-:","x_crest5:332819:-:","x_ridge3:332819:-:","x_ridge6:332819:-:","x_ridge9:332819:-:","x_ridge12:332819:-:","x_ridge15:332819:-:","x_sk_tail:84c28e:4:"],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":4,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_f","err":"","mats":[],"hair":"#4a3222"}
+log: RCX sheet {"rid":"saurian","sex":"f","view":1,"tod":0.93,"on":true,"rc":true,"kind":"base_f","err":"","mats":[],"hair":"#4a3222"}
