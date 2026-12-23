@@ -22,7 +22,7 @@ groups = []
 for it in items:
     rid, s = it.rsplit('_', 1); rc = {} if rid == 'human' else json.load(open('%s/art/build/race_%s.rc.json' % (WS, it)))
     A = imp(src('base_' + s)); arm = next(o for o in A if o.type == 'ARMATURE')
-    B = [] if rid == 'human' else imp(src('race_' + it))
+    B = [] if rid == 'human' else imp(os.environ['PARTDIR'] + '/race_%s.glb' % it if os.environ.get('PARTDIR') else src('race_' + it))
     H = []
     for h in rc.get('hairs', []): H += imp(src('hair_' + h))
     print('HAIR', it, [(o.name, o.type, o.parent and o.parent.name, [m.type for m in o.modifiers]) for o in H])
@@ -58,11 +58,18 @@ for it in items:
     for a, b_, c in (('thigh.L', 'shin.L', 'foot.L'), ('thigh.R', 'shin.R', 'foot.R'), ('uarm.L', 'farm.L', 'hand.L'), ('uarm.R', 'farm.R', 'hand.R')):
         sb, sc_ = ts.get(b_, 1), ts.get(c, 1)
         if a in pb: pb[a].scale = (1, sb, 1); pb[b_].scale = (1, sc_ / sb, 1); pb[c].scale = (1, 1 / sc_, 1)
+    if os.environ.get('POSE'):   # arms out (A-pose) and elbows bent: shows arm mass and joint deformation away from the body
+        from mathutils import Quaternion
+        ang = [float(x) for x in os.environ['POSE'].split(',')]   # shoulder abduction deg, elbow bend deg
+        for L, sg in (('L', 1), ('R', -1)):
+            for bn, a_, ax in (('uarm.' + L, ang[0], Vector((0, sg, 0))), ('farm.' + L, ang[1], Vector((1, 0, 0)))):
+                b = arm.data.bones[bn]; Mw = b.matrix_local.to_3x3(); axl = Mw.inverted() @ ax
+                pb[bn].rotation_mode = 'QUATERNION'; pb[bn].rotation_quaternion = Quaternion(axl, math.radians(a_))
     k = SC.get(rid, 1); arm.scale = (k, k, k); groups.append((it, arm, [o for o in A + B + H if o.type == 'MESH' and not o.hide_render]))
 bpy.context.view_layer.update()
-scn.render.engine = 'BLENDER_WORKBENCH'; scn.display.shading.light = 'FLAT'; scn.display.shading.color_type = 'SINGLE'; scn.display.shading.single_color = (0, 0, 0)
+scn.render.engine = 'BLENDER_WORKBENCH'; scn.display.shading.light = 'STUDIO' if os.environ.get('SHADE') else 'FLAT'; scn.display.shading.color_type = 'SINGLE'; scn.display.shading.single_color = (0.6, 0.6, 0.6) if os.environ.get('SHADE') else (0, 0, 0)
 scn.view_settings.view_transform = 'Standard'; scn.world = bpy.data.worlds.new('w'); scn.display.shading.background_type = 'WORLD'; scn.world.color = (1, 1, 1)
-n = len(groups); gap = 0.95
+n = len(groups); gap = float(os.environ.get('GAP', 0.95))
 for row, rot in ((0, 0.0), (1, math.pi / 2)):
     for i, (it, arm, ms) in enumerate(groups):
         arm.location = (-i * gap, 0, 0); arm.rotation_mode = 'XYZ'; arm.rotation_euler = (0, 0, rot)
@@ -70,7 +77,7 @@ for row, rot in ((0, 0.0), (1, math.pi / 2)):
     cam = bpy.data.objects.get('cam') or bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
     if cam.name not in scn.collection.objects: scn.collection.objects.link(cam)
     scn.camera = cam; cam.data.type = 'ORTHO'; cam.data.ortho_scale = n * gap; cam.location = (-(n - 1) * gap / 2, 20, 1.22); cam.rotation_euler = (math.pi / 2, 0, math.pi)
-    scn.render.resolution_x = int(180 * n); scn.render.resolution_y = 480
+    rm_ = float(os.environ.get('RES', 1)); scn.render.resolution_x = int(180 * n * rm_ * gap / 0.95); scn.render.resolution_y = int(480 * rm_)
     scn.render.filepath = '/tmp/sil_row%d.png' % row; bpy.ops.render.render(write_still=True)
 from PIL import Image, ImageDraw, ImageFont
 F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 15)

@@ -137,3 +137,21 @@ ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh 
 2026-12-23 polish: b6 re-proofed (beastkin felinari kobold minotaur saurian) -> art/shots/b6/sheets.
 2026-12-23 polish: b3 dragonborn re-proofed.
 2026-12-23 polish: b5 re-proofed (emberkin shardborn fey undine dhampir). b4 rendering.
+2026-12-23 POLISH PASS: b6, b3 dragonborn, b5 re-proofed; b4 aasimar/duergar/firbolg done, halfelf interrupted by a server restart
+  (re-queued below).
+2026-12-23 ORC ARM FIX (Julian's batch-1 review: arms thin, smooth, stiff; doll-like bends) -- also applied to goliath, minotaur,
+  half-orc, duergar. NOT dwarf (batch 1 under review; dwarf uses hulk .4 only -- same mechanism, say the word to apply).
+  Diagnosis: the arm mass came only from the shared base morphs hulk/brawn, which swell the UPPER arm only (MakeHuman upperarm-scale
+  1.5x) -> balloon upper arm, thin human forearm and hands, a hard step at the elbow; arms UV'd to one plain skin patch -> no muscle
+  shading; the IK pole from the game's elbow made the elbows point straight back.
+  Fix (race part only, shared base untouched): r_bare (the base's bare arms) ships in the part with
+   - extras.arm_bulk: continuous radial profile along the arm (shoulder .. upper arm .. elbow .. forearm .. wrist), scaled about each
+     cross-section's own centre, muscle groups (deltoid cap, biceps, triceps, forearm extensor ridge), trapezius lift, hands 1.3x
+     (r_skin hands too); displacement smoothed + welded over UV seams; same delta on every shape key
+   - hulk lowered (orc m 1.3 -> .6, brawn .9 -> 1.0) so the elbow step mostly goes; the profile carries the forearm
+   - extras.smooth_arm_weights: wider shoulder/elbow weight blends on r_bare and r_skin (less pinching)
+   - extras.shade_uv: groove/bulge muscle shading (1-D gradient texture in the skin median, runtime tint applies)
+   - rc.armsOut (p103 IK pole blended toward lateral): elbows swing out to the side
+  tools: silsheet.py POSE=abduct,elbow SHADE=1 PARTDIR= GAP= RES= ; silcompare.py (ref vs build silhouettes at equal height).
+  Before shots kept in art/shots/b2_orc_before/. Renders: /tmp/armfix.sh (log /tmp/armfix.log): b2 orc, b4 halforc duergar halfelf,
+  b3 goliath, b6 minotaur.

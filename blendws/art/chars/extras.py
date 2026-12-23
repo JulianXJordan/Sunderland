@@ -310,3 +310,149 @@ def smooth_region(o, w, iters=14, keep_eyes=None):
     for k in kb:
         c = np.empty(n * 3, np.float32); k.data.foreach_get('co', c); k.data.foreach_set('co', (c.reshape(-1, 3) + D).ravel())
     me.update()
+# ---------------------------------------------------------------- heavy arms (Julian's batch-1 orc review: arms thin, smooth, stiff)
+def _vg(o, names):
+    """(n,) summed weights of the named vertex groups"""
+    idx = {g.index: g.name for g in o.vertex_groups}; w = np.zeros(len(o.data.vertices), np.float32)
+    for v in o.data.vertices:
+        for g in v.groups:
+            if idx[g.group] in names: w[v.index] += g.weight
+    return w
+def arm_bulk(o, G, prof, hand_scale=1.0, trap=0.0, muscle=0.0):
+    """race arm mass on a skinned piece (r_bare arms/shoulders, r_skin hands): every vertex hung on an arm is pushed out from the arm's
+    bone axis by prof(t) (t: 0 shoulder joint .. 1 elbow .. 2 wrist), hands scale about the wrist; the same displacement goes onto
+    every shape key, so the build morphs still add on top. trap: lift of the trapezius ridge between neck and shoulder (m)."""
+    Wv = K.world_verts(o); D = np.zeros_like(Wv); SH = np.zeros(len(Wv), np.float32)
+    for L in ('L', 'R'):
+        u, f, h = (np.array(G[b + '.' + L], float) for b in ('uarm', 'farm', 'hand'))
+        aw = _vg(o, {'uarm.' + L, 'farm.' + L, 'hand.' + L}) + 0.6 * _vg(o, {'clav.' + L})
+        side = (Wv[:, 0] * np.sign(u[0]) > 0.02)
+        m = (aw > 0.02) & side
+        if not m.any(): continue
+        P = Wv[m]; best = None
+        for k, (a, b) in enumerate(((u, f), (f, h))):
+            d = b - a; t = np.clip(((P - a) @ d) / (d @ d), 0, 1); C = a + t[:, None] * d; dist = np.linalg.norm(P - C, axis=1)
+            cand = (dist, C, t + k)
+            best = cand if best is None else tuple(np.where((cand[0] < best[0])[:, None] if x.ndim == 2 else cand[0] < best[0], x, y) for x, y in zip(cand, best))
+        _, C, t = best
+        core = aw[m] > 0.5   # scale about each cross-section's own centre (the mesh is not centred on the game's bone line)
+        bins = np.clip((t * 20).astype(int), 0, 40); Cc = C.copy()
+        for bi in np.unique(bins):
+            sel = bins == bi; ref = sel & core
+            if ref.sum() >= 6:
+                ctr = P[ref].mean(0); ax = (f - u) if bi < 20 else (h - f); ax = ax / np.linalg.norm(ax)
+                off = ctr - C[sel].mean(0); off -= ax * (off @ ax); Cc[sel] = C[sel] + off
+        C = Cc
+        # shoulder side of the upper-arm head: blend t below 0 by distance above the joint
+        s = prof(t)
+        if muscle:   # muscle groups round the arm: deltoid cap (outside), biceps (front), triceps (back), forearm extensor ridge
+            Rv = P - C; lat = np.array([np.sign(u[0]), 0, 0]); fr = np.array([0, 1.0, 0])
+            phi = np.arctan2(Rv @ fr, Rv @ lat)
+            g = lambda c, w: np.exp(-((t - c) / w) ** 2); ang = lambda c, w: np.exp(-(np.angle(np.exp(1j * (phi - c))) / w) ** 2)
+            bump = (0.14 * g(0.18, 0.16) * ang(0.0, 1.0) + 0.16 * g(0.6, 0.18) * ang(np.pi / 2, 0.8) + 0.12 * g(0.5, 0.22) * ang(-np.pi / 2, 0.9)
+                    + 0.13 * g(1.25, 0.18) * ang(np.pi / 4, 0.9) - 0.05 * g(0.95, 0.06))
+            s = s * (1 + muscle * bump)
+            # shading: muscle bellies light, the seams between them dark (deltoid edge, biceps|triceps line, elbow crease, forearm ridge)
+            seam = (np.exp(-((t - 0.42) / 0.05) ** 2) * ang(0.0, 1.2) + 0.8 * np.exp(-((t - 0.95) / 0.05) ** 2)
+                    + 0.7 * g(0.6, 0.3) * (ang(0.0, 0.25) + ang(np.pi, 0.25)) + 0.6 * g(1.3, 0.25) * ang(-np.pi / 4, 0.3))
+            SH[np.nonzero(m)[0]] = np.clip(bump / 0.12, 0, 1.2) - 1.1 * seam
+        Dn = (P - C) * (s[:, None] - 1)
+        hw = _vg(o, {'hand.' + L})[m]
+        if hand_scale != 1.0: Dn = Dn * (1 - hw[:, None]) + ((P - h) * (hand_scale - 1)) * hw[:, None]
+        D[m] = Dn * np.clip(aw[m], 0, 1)[:, None]; SH[np.nonzero(m)[0]] *= np.clip(aw[m], 0, 1)
+    if trap:
+        cw = _vg(o, {'clav.L', 'clav.R', 'neck'}); top = np.clip((Wv[:, 2] - (G['uarm.L'][2] - 0.02)) / 0.06, 0, 1)
+        ax = np.abs(Wv[:, 0]); mid = np.clip(1 - np.abs(ax - 0.1) / 0.07, 0, 1)
+        D[:, 2] += trap * cw * top * mid
+    me = o.data; E = np.array([e.vertices[:] for e in me.edges]); n = len(Wv); deg = np.maximum(np.bincount(E.ravel(), minlength=n), 1).astype(np.float32)[:, None]
+    for _ in range(5):   # no tears where the nearest segment or the section centre switches (elbow, armpit)
+        acc = np.zeros_like(D); np.add.at(acc, E[:, 0], D[E[:, 1]]); np.add.at(acc, E[:, 1], D[E[:, 0]]); D = 0.4 * D + 0.6 * acc / deg
+        a1 = np.zeros(n, np.float32); np.add.at(a1, E[:, 0], SH[E[:, 1]]); np.add.at(a1, E[:, 1], SH[E[:, 0]]); SH = 0.5 * SH + 0.5 * a1 / deg[:, 0]
+    _, inv = np.unique(np.round(Wv * 2e3).astype(np.int64), axis=0, return_inverse=True); inv = inv.ravel()   # weld split vertices (UV seams)
+    cnt = np.bincount(inv).astype(np.float32)[:, None]; Dg = np.zeros((cnt.shape[0], 3)); np.add.at(Dg, inv, D); D = Dg[inv] / cnt[inv]
+    o['shade'] = SH.tolist()
+    M = np.array(o.matrix_world, np.float32); Dl = D @ np.linalg.inv(M)[:3, :3].T
+    for kb in o.data.shape_keys.key_blocks:
+        a = np.empty(len(kb.data) * 3, np.float32); kb.data.foreach_get('co', a); kb.data.foreach_set('co', (a.reshape(-1, 3) + Dl).ravel())
+    o.data.update()
+def smooth_arm_weights(o, iters=6, zone=0.09, G=None):
+    """wider, smoother skin-weight blends round the shoulder and elbow joints (less pinching / candy-wrapping when the arm bends):
+    neighbour-averaging of the arm-chain weights for vertices within `zone` m of a joint, then renormalised"""
+    me = o.data; n = len(me.vertices); E = np.array([e.vertices[:] for e in me.edges]); names = [g.name for g in o.vertex_groups]
+    Wm = np.zeros((n, len(names)), np.float32)
+    for v in me.vertices:
+        for g in v.groups: Wm[v.index, g.group] = g.weight
+    Wv = K.world_verts(o); joints = [np.array(G[b + '.' + L]) for b in ('uarm', 'farm') for L in ('L', 'R')]
+    near = np.zeros(n, np.float32)
+    for j in joints: near = np.maximum(near, np.clip(1 - np.linalg.norm(Wv - j, axis=1) / zone, 0, 1))
+    chain = [i for i, nm in enumerate(names) if nm.split('.')[0] in ('clav', 'uarm', 'farm', 'hand', 'chest')]
+    deg = np.bincount(E.ravel(), minlength=n).astype(np.float32)
+    for _ in range(iters):
+        acc = np.zeros_like(Wm); np.add.at(acc, E[:, 0], Wm[E[:, 1]]); np.add.at(acc, E[:, 1], Wm[E[:, 0]]); avg = acc / np.maximum(deg, 1)[:, None]
+        Wm[:, chain] = Wm[:, chain] + near[:, None] * 0.7 * (avg[:, chain] - Wm[:, chain])
+    Wm = np.maximum(Wm, 0); Wm /= np.maximum(Wm.sum(1, keepdims=True), 1e-6)
+    for i, g in enumerate(o.vertex_groups):
+        nz = np.nonzero(Wm[:, i] > 1e-3)[0]; g.remove(list(range(n)))
+        for k in nz: g.add([int(k)], float(Wm[k, i]), 'REPLACE')
+def shade_uv(o, base_rgb, strength=1.0, size=64):
+    """muscle definition on a piece whose UVs point at one plain skin patch: each vertex gets a shade from its local concavity
+    (Laplacian along the normal: grooves between muscles darker, bulges lighter); u indexes a 1-D gradient texture in the skin median
+    colour, so the runtime tint still applies. Basis-key geometry (after arm_bulk)."""
+    me = o.data; n = len(me.vertices); kb = me.shape_keys.key_blocks
+    B = np.empty(n * 3, np.float32); kb[0].data.foreach_get('co', B); B = B.reshape(-1, 3)
+    E = np.array([e.vertices[:] for e in me.edges]); deg = np.bincount(E.ravel(), minlength=n).astype(np.float32)
+    acc = np.zeros_like(B); np.add.at(acc, E[:, 0], B[E[:, 1]]); np.add.at(acc, E[:, 1], B[E[:, 0]]); lap = acc / np.maximum(deg, 1)[:, None] - B
+    F = np.array([p.vertices[:3] for p in me.polygons]); fn = np.cross(B[F[:, 1]] - B[F[:, 0]], B[F[:, 2]] - B[F[:, 0]])
+    N = np.zeros_like(B)
+    for k in range(3): np.add.at(N, F[:, k], fn)
+    N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
+    cav = (lap * N).sum(1)   # > 0: the neighbours sit outside = a groove
+    for _ in range(2):   # soften
+        a2 = np.zeros(n); np.add.at(a2, E[:, 0], cav[E[:, 1]]); np.add.at(a2, E[:, 1], cav[E[:, 0]]); cav = 0.5 * cav + 0.5 * a2 / np.maximum(deg, 1)
+    sc = np.percentile(np.abs(cav), 95) + 1e-9; sh = np.clip(-cav / sc, -1, 1) * 0.35
+    if 'shade' in o.keys(): sh = sh + np.array(o['shade'], np.float32)
+    sh = np.clip(sh * strength, -1, 1)   # -1 groove .. +1 bulge
+    u = 0.5 + 0.45 * sh
+    uvl = me.uv_layers.active.data; li = np.empty(len(me.loops), np.int64); me.loops.foreach_get('vertex_index', li)
+    uv = np.stack([u[li], np.full(len(li), 0.5)], 1).astype(np.float32); uvl.foreach_set('uv', uv.ravel())
+    g = np.linspace(0, 1, size); f = np.where(g < 0.5, 0.5 + 0.5 * g / 0.5, 1.0 + 0.18 * (g - 0.5) / 0.5)   # groove 0.62x .. bulge 1.12x
+    img = np.array(base_rgb)[None, :] * f[:, None]; px = np.concatenate([np.tile(img[None], (4, 1, 1)), np.ones((4, size, 1))], -1)
+    im = bpy.data.images.new('bare_shade', size, 4); im.pixels = px.astype(np.float32).ravel().tolist(); im.pack()
+    mt = bpy.data.materials.new('m_bare_shade'); mt.use_nodes = True; t = mt.node_tree.nodes.new('ShaderNodeTexImage'); t.image = im
+    t.extension = 'EXTEND'; mt.node_tree.links.new(t.outputs['Color'], mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
+    me.materials.clear(); me.materials.append(mt)
+def smooth_key_deltas(o, G, zone=0.1, iters=12):
+    """the base's build morphs (hulk/brawn inflate the upper arm only) leave a hard step at the elbow: smooth every shape key's delta
+    over the elbow zone (welded across UV seams) so the upper arm tapers into the forearm"""
+    me = o.data; kb = me.shape_keys.key_blocks; n = len(me.vertices)
+    B = np.empty(n * 3, np.float32); kb[0].data.foreach_get('co', B); B = B.reshape(-1, 3)
+    M = np.array(o.matrix_world, np.float32); Wv = B @ M[:3, :3].T + M[:3, 3]
+    _, inv = np.unique(np.round(Wv * 2e3).astype(np.int64), axis=0, return_inverse=True); inv = inv.ravel(); ng = inv.max() + 1
+    E = np.array([e.vertices[:] for e in me.edges]); Eg = np.unique(np.sort(inv[E], 1), axis=0); Eg = Eg[Eg[:, 0] != Eg[:, 1]]
+    deg = np.maximum(np.bincount(Eg.ravel(), minlength=ng), 1).astype(np.float32)[:, None]
+    Pg = np.zeros((ng, 3)); np.add.at(Pg, inv, Wv); Pg /= np.bincount(inv)[:, None]
+    near = np.zeros(ng)
+    for L in ('L', 'R'): near = np.maximum(near, np.clip(1 - np.linalg.norm(Pg - np.array(G['farm.' + L]), axis=1) / zone, 0, 1))
+    for k in kb[1:]:
+        C = np.empty(n * 3, np.float32); k.data.foreach_get('co', C); D = C.reshape(-1, 3) - B
+        Dg = np.zeros((ng, 3)); np.add.at(Dg, inv, D); Dg /= np.bincount(inv)[:, None]
+        for _ in range(iters):
+            acc = np.zeros_like(Dg); np.add.at(acc, Eg[:, 0], Dg[Eg[:, 1]]); np.add.at(acc, Eg[:, 1], Dg[Eg[:, 0]]); Dg = Dg + near[:, None] * 0.8 * (acc / deg - Dg)
+        k.data.foreach_set('co', (B + Dg[inv]).astype(np.float32).ravel())
+    me.update()
+def arm_key_profile(o, G):
+    """the base's hulk/brawn/barrel inflate the upper arm only and leave a hard step at the elbow: on heavy-arm parts the build morphs
+    keep their shoulder/torso part but are faded out along the arm (t > .25); the arm's mass comes from arm_bulk's continuous profile"""
+    me = o.data; kb = me.shape_keys.key_blocks; n = len(me.vertices)
+    B = np.empty(n * 3, np.float32); kb[0].data.foreach_get('co', B); B = B.reshape(-1, 3); M = np.array(o.matrix_world, np.float32); Wv = B @ M[:3, :3].T + M[:3, 3]
+    fade = np.zeros(n, np.float32)
+    for L in ('L', 'R'):
+        u, f = np.array(G['uarm.' + L], float), np.array(G['farm.' + L], float); d = f - u
+        t = ((Wv - u) @ d) / (d @ d); aw = _vg(o, {'uarm.' + L, 'farm.' + L, 'hand.' + L})
+        fade = np.maximum(fade, np.clip(aw, 0, 1) * np.clip((t - 0.55) / 0.5, 0, 1) * (Wv[:, 0] * np.sign(u[0]) > 0.02))
+    _, inv = np.unique(np.round(Wv * 2e3).astype(np.int64), axis=0, return_inverse=True); inv = inv.ravel()
+    fg = np.zeros(inv.max() + 1); np.add.at(fg, inv, fade); fade = (fg / np.bincount(inv))[inv]
+    for k in kb[1:]:
+        C = np.empty(n * 3, np.float32); k.data.foreach_get('co', C); D = C.reshape(-1, 3) - B
+        k.data.foreach_set('co', (B + D * (1 - fade)[:, None]).astype(np.float32).ravel())
+    me.update()

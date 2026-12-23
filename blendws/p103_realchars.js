@@ -253,7 +253,8 @@ function rcApplyPart(m, I, PL) {
     o.bind(sk, o.bindMatrix); o.castShadow = nm !== 'hairc'; o.frustumCulled = true;
     if (b) {
       const own = o.material && o.material.map && o.material.name !== 'rc_slot' ? o.material.map : null;   // the race's own skin marks (scars, freckles)
-      if (own) { const k = 'race|' + b.material.uuid + '|' + S.part + '|' + nm; let mm = RC_MATS.get(k); if (!mm) { mm = b.material.clone(); mm.map = own; own.encoding = THREE.LinearEncoding; const pe = RC_PEMIS[S.part.replace(/_[mf]$/, '')]; if (pe) { mm.emissive = new THREE.Color(1, 1, 1); mm.emissiveMap = own; mm.emissiveIntensity = pe; } RC_MATS.set(k, mm); } o.material = mm; }
+      if (own) { const k = 'race|' + b.material.uuid + '|' + S.part + '|' + nm; let mm = RC_MATS.get(k); if (!mm) { mm = b.material.clone(); mm.map = own; own.encoding = THREE.LinearEncoding; if (nm === 'bare') mm.normalMap = null;   // own UVs: the atlas normal map would sample at random
+        const pe = RC_PEMIS[S.part.replace(/_[mf]$/, '')]; if (pe) { mm.emissive = new THREE.Color(1, 1, 1); mm.emissiveMap = own; mm.emissiveIntensity = pe; } RC_MATS.set(k, mm); } o.material = mm; }
       else o.material = b.material;
       o.visible = b.visible; b.visible = false; b.userData.rcPart = 1;
     } else if (/^x_hair/.test(nm) && base.hair) {   // bun / topknot: the race hair texture on the instance's tinted hair material
@@ -302,7 +303,7 @@ function rcApplyPart(m, I, PL) {
     if (!o.isMesh || !o.morphTargetDictionary) return;
     const d = o.morphTargetDictionary; o.morphTargetInfluences.fill(0); for (const k in W) if (d[k] !== undefined) o.morphTargetInfluences[d[k]] = W[k];
   });
-  S.wx = 0;
+  S.wx = 0; S.armsOut = rc.armsOut || 0;
 }
 // ----- hairstyle library (hair_<style>_<sex>: built on the shared base head, reused by every race) -----
 // r_hair / r_hairc replace the base fallback hair; r_x_ring* keep their own metal material. The race fits the style to its head with a
@@ -405,6 +406,10 @@ function rcDrive(m) {
     const pole = gm.Eg.clone().sub(gm.Sg); pole.addScaledVector(u, -pole.dot(u));
     if (pole.lengthSq() < 1e-8) { pole.set(s === 'L' ? -1 : 1, -0.5, 0.3); pole.addScaledVector(u, -pole.dot(u)); }
     pole.normalize();
+    if (S.armsOut) {   // heavy races: elbows swing out to the side (akimbo, broad), not straight back
+      const lat = new THREE.Vector3(Math.sign(Sr.x) || 1, 0, 0.15); lat.addScaledVector(u, -lat.dot(u));
+      if (lat.lengthSq() > 1e-6) { pole.multiplyScalar(1 - S.armsOut).addScaledVector(lat.normalize(), S.armsOut); pole.addScaledVector(u, -pole.dot(u)).normalize(); }
+    }
     const ca = Math.min(1, Math.max(-1, (a * a + dl * dl - b * b) / (2 * a * dl))), sa = Math.sqrt(1 - ca * ca);
     const v = u.clone().multiplyScalar(ca).addScaledVector(pole, sa), E = Sr.clone().addScaledVector(v, a), Hh = Sr.clone().addScaledVector(u, dl);
     const qA = rcPivQ(gm.sh, new THREE.Quaternion()).multiply(R['uarm' + s].wq), dA = RCV.v.copy(RCV.Y).applyQuaternion(qA);
