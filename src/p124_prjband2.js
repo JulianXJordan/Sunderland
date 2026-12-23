@@ -124,7 +124,7 @@ function prjChainArc(p, first) {
   let from = first, m = p.mult; const seen = new Set([first.id]);
   for (let k = 0; k < 3; k++) {
     let best = null, bd = 10;
-    for (const t of foesOf(p.src)) { if (!alive(t) || seen.has(t.id)) continue; const d = Math.hypot(t.pos.x - from.pos.x, t.pos.z - from.pos.z); if (d < bd) { bd = d; best = t; } }
+    for (const t of foesOf(p.src)) { if (!alive(t) || seen.has(t.id)) continue; if (typeof leapClear === 'function' && !leapClear(from, t)) continue; const d = Math.hypot(t.pos.x - from.pos.x, t.pos.z - from.pos.z); if (d < bd) { bd = d; best = t; } }
     if (!best) break;
     if (!prjBudget(p)) break;
     m *= 0.8; seen.add(best.id);

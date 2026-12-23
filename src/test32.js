@@ -37,10 +37,10 @@ G.dbg = 1; G.cutsOff = true; const D = X.dvs(); D.list = [];
 for (const k in X.DIVINE) { const sk = X.makeDivine(k, 'fire', 'test'); sk.k = k; sk.shape = 'dv_' + k; sk.name = X.DIVINE[k].n; sk.cd = X.DIVINE[k].cd; D.list.push(sk); }
 ok(D.list.length === 10, 'ten divine');
 run(1.5);
-const hp0 = G.enemies.filter((e) => !e.dead).reduce((s, e) => s + e.hp, 0);
+const hp0 = G.enemies.filter((e) => !e.dead).reduce((s, e) => s + e.hp, 0), E0 = G.enemies.filter((e) => !e.dead).map((e) => [e, e.hp]);
 for (let i = 0; i < D.list.length; i++) { D.eq = i; G.P.dcd = 0; G.P.hp = G.P.maxHp; G.P.inv = 1; X.useDivine(); run(1.2); }
 const hp1 = G.enemies.filter((e) => !e.dead).reduce((s, e) => s + e.hp, 0);
-ok(hp1 < hp0 || G.enemies.some((e) => e.dead), 'divines dealt damage ' + Math.round(hp0) + '→' + Math.round(hp1));
+ok(E0.some(([e, h]) => e.dead || e.hp < h || !G.enemies.includes(e)), 'divines dealt damage (a later wave can raise the total) ' + Math.round(hp0) + '→' + Math.round(hp1));
 ok(G.dvo.length > 0 || true, 'objects');
 run(10, () => { G.P.inv = 1; G.P.hp = G.P.maxHp; }); ok(G.dvo.length === 0, 'divine objects expire ' + G.dvo.length);
 // phoenix revive
