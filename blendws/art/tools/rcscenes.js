@@ -43,8 +43,8 @@
       log('start', { st: RC.st, town: t.key });
     },
   };
-  const SKIN = { human: '#c8987a', highelf: '#ecd6bd', woodelf: '#c8a27a', darkelf: '#6d6a8f', dwarf: '#c98f6a', orc: '#6f9a5a', halfling: '#e2b58c', tiefling: '#b3475a', dragonborn: '#3f8f7a', goliath: '#a9b0b8', gnome: '#e0a98a', goblin: '#8bb04a', aasimar: '#f0d8c0', halfelf: '#dcb08a', halforc: '#9aa478', duergar: '#8e8e96', firbolg: '#8a9ab0' };
-  const SC = { highelf: 1.05, woodelf: 1.02, darkelf: 1, dwarf: 0.86, orc: 1.12, halfling: 0.76, human: 1, tiefling: 1.02, dragonborn: 1.12, goliath: 1.25, gnome: 0.74, goblin: 0.78, aasimar: 1.03, halfelf: 1.02, halforc: 1.05, duergar: 0.86, firbolg: 1.16 };
+  const SKIN = { human: '#c8987a', highelf: '#ecd6bd', woodelf: '#c8a27a', darkelf: '#6d6a8f', dwarf: '#c98f6a', orc: '#6f9a5a', halfling: '#e2b58c', tiefling: '#b3475a', dragonborn: '#3f8f7a', goliath: '#a9b0b8', gnome: '#e0a98a', goblin: '#8bb04a', aasimar: '#f0d8c0', halfelf: '#dcb08a', halforc: '#9aa478', duergar: '#8e8e96', firbolg: '#8a9ab0', fey: '#d9a8e0', dhampir: '#ddd4dc', revenant: '#9aa4a8', emberkin: '#a8502e', undine: '#5fb4c8', shardborn: '#a8e0f0', beastkin: '#a07a50', felinari: '#c89a5a', kobold: '#b8603a', minotaur: '#6a4a32', saurian: '#6a8a42' };
+  const SC = { highelf: 1.05, woodelf: 1.02, darkelf: 1, dwarf: 0.86, orc: 1.12, halfling: 0.76, human: 1, tiefling: 1.02, dragonborn: 1.12, goliath: 1.25, gnome: 0.74, goblin: 0.78, aasimar: 1.03, halfelf: 1.02, halforc: 1.05, duergar: 0.86, firbolg: 1.16, fey: 0.84, dhampir: 1.01, revenant: 1, emberkin: 1, undine: 1, shardborn: 1.05, beastkin: 1.02, felinari: 1, kobold: 0.78, minotaur: 1.2, saurian: 1.04 };
   for (const rid in SKIN) for (const sx of ['m', 'f']) {
     const o = { rid, sex: sx, name: rid + ' ' + sx, skin: SKIN[rid], cloth: '#5a4a3a', hairCol: '#4a3222', weapon: 'sword', sc: SC[rid], body: 0, gear: { torso: { t: 1, c: '#5a3a24', q: 2, n: 'Studded Coat' } } };
     // the plain set (linen tunic, trousers, belt) is the default look; the coat set gets one view

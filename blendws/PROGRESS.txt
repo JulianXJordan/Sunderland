@@ -63,3 +63,28 @@ Batch 1 (base + parts): highelf, woodelf, darkelf, dwarf, orc, halfling x m/f.
         assets when RC_PART lists them (proof build only -- Julian decides part vs legacy), RC_PGLOW eye glow (duergar orange, aasimar
         gold), palettes + hair tints. Sizes (glb): aasimar 167440/66156, halfelf 164740/63368, halforc 173772/161504, duergar 166732/63344,
         firbolg 66456/66472 (m/f).
+2026-12-22 batch-3 tweaks: firbolg ears broad + spread, firbolg build less hulking (hulk .15). silsheet: hairstyle files always shown.
+  RUNTIME BUG FIXED (p103 rcApplyPart): the race-texture material cache key was per part only, so r_skin and r_bare (both own maps)
+  shared one material -> goliath/dragonborn arms/face got the wrong texture. Key now includes the piece name. Batch-2 dragonborn/goliath
+  shots taken before the fix were discarded and re-rendered.
+2026-12-22 BATCH 4 (fey, dhampir, revenant, emberkin, undine, shardborn) -- parts built + packed, in-game proofs pending
+  extras: fey_wings (4 translucent panels on the chest bone, alpha 0.38), fangs (dhampir), flames (emberkin, 16 self-lit tongues),
+  fins (undine ear fins, skin material), crystals (shardborn crown + shoulder/forearm/shin shards rigid to those bones).
+  overlays: 'cracks' (charcoal + orange fissures, self-lit via RC_PEMIS), 'facets', 'stitch', 'sunken', 'scales'+'noplate' (undine);
+  bare_marks 'cracks'/'facets'. p103: palettes, hair tints, RC_PGLOW (dhampir red, revenant ice, emberkin, shardborn violet),
+  x_flame / x_cr_ / x_wing / x_halo material rules. Legacy dhampir/emberkin whole-body assets bypassed when RC_PART lists the race.
+  sizes glb (m/f): fey 170264/68916, dhampir 167336/162396, revenant 166204/160944, emberkin 250652/254072, undine 203620/197388,
+  shardborn 236140/234460. Silhouettes: art/shots/b5/sheets/silhouettes_b4.png.
+  known: dhampir, revenant (and halfelf in b3) read as human in silhouette (the sheets are human-shaped; only hair/face differ).
+2026-12-22 BATCH 5 (beastkin, felinari, kobold, minotaur, saurian) -- parts built + packed, in-game proofs pending
+  snout_field(L, narrow, lift) per race (wolf .095, cat .045, kobold .09, bull .075 wide, saurian .135); extras wolf/cat ears,
+  bull_horns + nose_ring + tufted tail, wolf (bushy) / cat / dragon tails, lizard_crest, kobold_head (= small dragon_head).
+  overlays 'fur', 'spots' (+ bare). p103: palettes, eye glow (kobold, saurian, felinari); minotaur legacy model bypassed when RC_PART.
+  sizes glb (m/f): beastkin 191248/187480, felinari 206012/202288, kobold 223780/219192, minotaur 194088/191008, saurian 219824/214132.
+  Silhouettes: art/shots/b6/sheets/silhouettes_b5.png.
+  known: beast heads are the human head pushed into a muzzle (no jaw split / teeth); hands and feet stay human; no fur cards (pelt is
+  texture only, so silhouettes are smooth).
+RESUME (in-game proofs): gamecopy must be rebuilt (bash art/tools/wbuild.sh) only when no render is running. Then
+  OUT=art/shots/b3 bash art/tools/runbatch.sh <batch-2 races left> ; OUT=art/shots/b4 ... aasimar halfelf halforc duergar firbolg ;
+  OUT=art/shots/b5 ... fey dhampir revenant emberkin undine shardborn ; OUT=art/shots/b6 ... beastkin felinari kobold minotaur saurian ;
+  then python3 art/tools/partsheet.py art/shots/bN art/shots/bN/sheets <races>. ~9-10 min per race (14 shots).

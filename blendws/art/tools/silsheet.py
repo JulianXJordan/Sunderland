@@ -5,7 +5,8 @@ import sys, os, json, math, numpy as np, bpy
 from mathutils import Vector, Matrix
 WS = '/home/claude/blendws'; out = sys.argv[1]; items = sys.argv[2:]
 SC = {'highelf': 1.05, 'woodelf': 1.02, 'darkelf': 1, 'dwarf': 0.86, 'orc': 1.12, 'halfling': 0.76, 'human': 1, 'tiefling': 1.02, 'dragonborn': 1.12,
-      'goliath': 1.25, 'gnome': 0.74, 'goblin': 0.78, 'aasimar': 1.03, 'halfelf': 1.02, 'halforc': 1.05, 'duergar': 0.86, 'firbolg': 1.16}
+      'goliath': 1.25, 'gnome': 0.74, 'goblin': 0.78, 'aasimar': 1.03, 'halfelf': 1.02, 'halforc': 1.05, 'duergar': 0.86, 'firbolg': 1.16, 'fey': 0.84, 'dhampir': 1.01, 'revenant': 1.0, 'emberkin': 1.0, 'undine': 1.0, 'shardborn': 1.05,
+      'beastkin': 1.02, 'felinari': 1.0, 'kobold': 0.78, 'minotaur': 1.2, 'saurian': 1.04}
 def src(n):
     p = '%s/game_assets/chars/%s.glb' % (WS, n)
     return p if b'EXT_meshopt' not in open(p, 'rb').read(4096) else '%s/art/build/src/%s.glb' % (WS, n)
@@ -35,7 +36,7 @@ for it in items:
         if o.type != 'MESH': continue
         nm = piece(o); own = nm[2:].split('.')[0]
         if o in A: vis = own in show and own not in hide_base
-        else: vis = (own in show) or own.startswith('x_')
+        else: vis = (own in show) or own.startswith('x_') or o in H
         o.hide_render = not vis
         if o.data.shape_keys:
             for kb in o.data.shape_keys.key_blocks[1:]: kb.value = W.get(kb.name, 0)

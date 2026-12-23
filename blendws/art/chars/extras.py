@@ -115,8 +115,8 @@ def goggles(H, groups, k=1.0):
         o.append(sweep('r_x_lens' + ('L' if sx < 0 else 'R'), [b + np.array([0, 0.022, 0.006]), b + np.array([0, 0.025, 0.007])], [0.017, 0.014], seg=10, mat=gl, groups=groups))
     return o
 # ---------------------------------------------------------------- shape fields on the race skin (world verts -> new verts)
-def snout_field(H, L=0.085):
-    e = H['eye']; ex = abs(H['ear'][0]) * 0 + 0.032
+def snout_field(H, L=0.085, narrow=0.32, lift=0.014):
+    e = H['eye']; ex = 0.032
     def f(W):
         x, y, z = W[:, 0], W[:, 1], W[:, 2]; dz = z - e[2]
         fy = np.clip((y - (e[1] - 0.045)) / 0.07, 0, 1)
@@ -124,7 +124,7 @@ def snout_field(H, L=0.085):
         band = np.clip((top - dz) / 0.03, 0, 1) * np.clip((dz + 0.125) / 0.04, 0, 1)
         de = np.minimum(np.hypot(x - ex, dz), np.hypot(x + ex, dz)); band *= np.clip((de - 0.02) / 0.02, 0, 1)   # eyes and lids untouched
         g = fy * band; Wn = W.copy()
-        Wn[:, 1] += L * g; Wn[:, 0] *= 1 - 0.32 * g * fy; Wn[:, 2] += 0.014 * g * np.clip((dz + 0.04) / 0.04, -1, 1)   # muzzle out, tapering, flat top
+        Wn[:, 1] += L * g; Wn[:, 0] *= 1 - narrow * g * fy; Wn[:, 2] += lift * g * np.clip((dz + 0.04) / 0.04, -1, 1)   # muzzle out, tapering, flat top
         return Wn
     return f
 def ears_flat(H):
@@ -155,6 +155,17 @@ def bare_marks(o, kind, sk_rgb, size=256):
         for v0 in (0.42, 0.455): a = np.maximum(a, np.clip(1 - np.abs(yy - v0) / 0.007, 0, 1))
         tri = (yy > 0.76) & (yy < 0.86) & (np.abs(((xx * 4) % 1) - 0.5) < (0.86 - yy) * 2.5); a = np.maximum(a, tri * 0.9)
         img = img * (1 - 0.62 * a[..., None])
+    elif kind in ('cracks', 'facets'):   # voronoi cells in UV space: emberkin glowing fissures / shardborn bright facet edges
+        rng = np.random.default_rng(3); pts = rng.uniform(0, 1, (220, 2)); from scipy.spatial import cKDTree as KD
+        Q = np.stack([xx.ravel(), yy.ravel()], 1); allp = np.concatenate([pts + [dx, 0] for dx in (-1, 0, 1)]); d, i = KD(allp).query(Q, k=2)
+        e = np.clip(1 - (d[:, 1] - d[:, 0]) / 0.008, 0, 1).reshape(size, size); var = rng.uniform(0.85, 1.12, len(allp))[i[:, 0]].reshape(size, size)
+        if kind == 'cracks': img = np.array([0.16, 0.12, 0.11]) * var[..., None] * (1 - e[..., None]) + np.array([1.0, 0.42, 0.08]) * e[..., None]
+        else: img = np.clip(img * (var[..., None] ** 3) * (1 + 0.5 * e[..., None]), 0, 1)
+    elif kind in ('fur', 'spots'):
+        rng = np.random.default_rng(4); n = rng.normal(0, 1, (size, size)); from scipy.ndimage import gaussian_filter
+        st = gaussian_filter(n, (6, 0.7), mode='wrap'); st = st / (st.std() + 1e-6); img = img * (1 + 0.12 * st[..., None])
+        if kind == 'spots':
+            sp = gaussian_filter(rng.normal(0, 1, (size, size)), 5, mode='wrap'); sp = sp / sp.std(); img = img * (1 - 0.55 * np.clip((sp - 1.0) * 2, 0, 1)[..., None])
     elif kind == 'scales':
         sc = 30; q = np.stack([xx * sc * 1.5, yy * sc * 1.6], -1); r = q.copy(); r[..., 0] += (np.floor(r[..., 1]) % 2) * 0.5
         f = np.abs(r - np.floor(r) - 0.5); edge = np.clip(1 - np.minimum(0.5 - f[..., 0], 0.5 - f[..., 1]) / 0.12, 0, 1)
@@ -174,7 +185,106 @@ def firbolg_ears(H, groups, k=1.0):
     o = []; e = H['ear']
     for sx in (-1, 1):
         b = np.array([sx * abs(e[0]) * 0.95, e[1] - 0.005, e[2] + 0.02])
-        P = bez([b, b + np.array([sx * 0.04, 0.005, -0.012]) * k, b + np.array([sx * 0.07, 0.01, -0.06]) * k, b + np.array([sx * 0.08, 0.015, -0.12]) * k], 12)
+        P = bez([b, b + np.array([sx * 0.05, 0.01, 0.0]) * k, b + np.array([sx * 0.1, 0.02, -0.025]) * k, b + np.array([sx * 0.135, 0.025, -0.07]) * k], 12)
         t = np.linspace(0, 1, 12); wa = (0.034 * np.sin(np.clip(t * 1.0 + 0.2, 0, 1) * math.pi) ** 0.7 + 0.006) * k
         o.append(sweep('r_x_sk_ear' + ('L' if sx < 0 else 'R'), P, wa, np.full(12, 0.007 * k) * (1 - 0.5 * t), seg=8, roll=math.pi / 2, groups=groups))
     return o
+# ---------------------------------------------------------------- batch 4
+def _alpha(name, rgb, a, rough=0.3):
+    m = plain(name, rgb, rough); b = m.node_tree.nodes['Principled BSDF']; b.inputs['Alpha'].default_value = a
+    try: m.surface_render_method = 'BLENDED'
+    except Exception: m.blend_method = 'BLEND'
+    return m
+def fey_wings(G, groups, k=1.0):
+    """four dragonfly wings from the shoulder blades (rigid to the chest), thin translucent panels"""
+    mt = _alpha('m_wing', (0.78, 0.82, 0.95), 0.38); c = np.array(G['chest']); o = []
+    for sx in (-1, 1):
+        for j, (ang, ln, wd) in enumerate(((0.55, 0.62, 0.13), (-0.35, 0.48, 0.1))):
+            b = c + np.array([sx * 0.05, -0.13, 0.2 - 0.08 * j]); d = np.array([sx * math.cos(ang) * 0.75, -0.35, math.sin(ang)]); d /= np.linalg.norm(d)
+            t = np.linspace(0, 1, 10); P = [b + d * ln * k * u for u in t]; wa = (wd * np.sin(np.clip(t * 1.05 + 0.04, 0, 1) * math.pi) ** 0.8 + 0.004) * k
+            o.append(sweep('r_x_wing%s%d' % ('L' if sx < 0 else 'R', j), P, wa, np.full(10, 0.002), seg=6, roll=math.pi / 2 if j == 0 else math.pi / 2, mat=mt, groups=groups, bone='chest'))
+    return o
+def fins(H, groups, k=1.0):
+    """undine: ribbed fan fins in place of ears (skin material)"""
+    o = []; e = H['ear']
+    for sx in (-1, 1):
+        b = np.array([sx * abs(e[0]) * 0.95, e[1] - 0.01, e[2]])
+        for j, (dy, dz, ln) in enumerate(((0.0, 0.035, 0.12), (-0.02, 0.015, 0.135), (-0.035, -0.01, 0.11))):
+            d = np.array([sx * 0.7, -0.45 + dy * 4, 0.45 + dz * 6]); d /= np.linalg.norm(d)
+            o.append(sweep('r_x_sk_fin%s%d' % ('L' if sx < 0 else 'R', j), [b, b + d * ln * 0.5 * k, b + d * ln * k], [0.026 * k, 0.018 * k, 0.001], [0.003, 0.002, 0.001], seg=5, roll=math.pi / 2, groups=groups))
+    return o
+def flames(H, groups, k=1.0):
+    """emberkin: tongues of flame rising off the scalp (self-lit at runtime: x_flame)"""
+    rng = np.random.default_rng(5); mt = plain('m_flame', (1.0, 0.45, 0.08), 0.6); e = H['eye']; o = []
+    for i in range(16):
+        a = rng.uniform(0, 2 * math.pi); r = rng.uniform(0.2, 1.0)
+        b = np.array([math.cos(a) * H['rx'] * 0.75 * r, H['hc'][1] + math.sin(a) * H['ry'] * 0.8 * r - 0.01, e[2] + 0.085 - 0.03 * r ** 2])
+        h = rng.uniform(0.09, 0.17) * k * (1.15 - 0.4 * r); lean = np.array([b[0] * 0.8, -0.05 + (b[1] - H['hc'][1]) * 0.5, 0])
+        P = bez([b, b + np.array([0, 0, h * 0.4]) + lean * 0.3, b + np.array([rng.uniform(-0.01, 0.01), 0, h * 0.75]) + lean * 0.8, b + np.array([rng.uniform(-0.02, 0.02), -0.01, h]) + lean], 8)
+        o.append(sweep('r_x_flame%d' % i, P, (0.016 * (1 - np.linspace(0, 1, 8)) ** 0.8 + 0.0008) * k, seg=5, mat=mt, groups=groups))
+    return o
+def crystals(G, H, groups, k=1.0):
+    """shardborn: faceted crystal clusters -- a crown on the head, spurs on the shoulders, forearms and shins (rigid to those bones)"""
+    mt = plain('m_crystal', (0.62, 0.7, 0.98), 0.12); rng = np.random.default_rng(9); o = []; e = H['eye']
+    def shard(nm, base, d, ln, w, bone):
+        d = d / np.linalg.norm(d); P = [base, base + d * ln * 0.55, base + d * ln]
+        o.append(sweep(nm, P, [w, w * 0.8, 0.0008], seg=4, roll=rng.uniform(0, 1), mat=mt, groups=groups, bone=bone))
+    for i in range(9):   # crown: swept back and up from the crown of the head
+        a = (i - 4) / 4.0; b = np.array([a * H['rx'] * 0.7, H['hc'][1] - 0.02 - abs(a) * 0.02, e[2] + 0.085 - abs(a) * 0.025])
+        shard('r_x_cr_head%d' % i, b, np.array([a * 0.6, -0.5 - abs(a) * 0.2, 1.0]), (0.11 - abs(a) * 0.04) * k, 0.016 * k, 'head')
+    for sx, L in ((-1, 'L'), (1, 'R')):
+        u = np.array(G['uarm.' + L]); f = np.array(G['farm.' + L]); hd = np.array(G['hand.' + L]); sh = np.array(G['shin.' + L]); ft = np.array(G['foot.' + L])
+        for i in range(4): shard('r_x_cr_sh%s%d' % (L, i), u + np.array([sx * 0.02, -0.02 + 0.015 * i, 0.04 - 0.02 * i]), np.array([sx * 0.8, -0.3 + 0.2 * i, 0.8]), (0.15 - 0.02 * i) * k, 0.02 * k, 'uarm.' + L)
+        for i in range(3):
+            p = f + (hd - f) * (0.25 + 0.22 * i) + np.array([sx * 0.03, -0.015, 0]); shard('r_x_cr_fa%s%d' % (L, i), p, np.array([sx * 1.0, -0.4, 0.3]), 0.06 * k, 0.011 * k, 'farm.' + L)
+        for i in range(3):
+            p = sh + (ft - sh) * (0.45 + 0.15 * i) + np.array([sx * 0.035, -0.02, 0]); shard('r_x_cr_sn%s%d' % (L, i), p, np.array([sx * 0.9, -0.5, 0.5]), 0.055 * k, 0.011 * k, 'shin.' + L)
+    return o
+def fangs(H, groups, k=1.0):
+    """dhampir: two slim upper canines just past the lip line"""
+    m = H['mouth']; mt = plain('m_tooth', (0.92, 0.9, 0.84), 0.3); o = []
+    for sx in (-1, 1):
+        b = np.array([m[0] + sx * 0.012, m[1] + 0.002, m[2] + 0.004]); o.append(sweep('r_x_fang' + ('L' if sx < 0 else 'R'), [b, b + np.array([0, 0.002, -0.009]), b + np.array([0, 0.003, -0.016])], [0.0028, 0.002, 0.0003], seg=6, mat=mt, groups=groups))
+    return o
+# ---------------------------------------------------------------- batch 5 (beast heads)
+def _ears_up(H, groups, k, ln, wd, tilt, name='r_x_sk_ear'):
+    o = []; e = H['eye']
+    for sx in (-1, 1):
+        b = np.array([sx * H['rx'] * 0.62, H['hc'][1] - 0.01, e[2] + 0.075]); d = np.array([sx * tilt, -0.15, 1.0]); d /= np.linalg.norm(d)
+        t = np.linspace(0, 1, 8); P = [b + d * ln * k * u for u in t]
+        o.append(sweep(name + ('L' if sx < 0 else 'R'), P, (wd * (1 - t) ** 0.9 + 0.002) * k, np.full(8, 0.008 * k) * (1 - 0.6 * t), seg=6, roll=0.0, groups=groups))
+    return o
+def wolf_ears(H, groups, k=1.0): return _ears_up(H, groups, k, 0.115, 0.048, 0.3)
+def cat_ears(H, groups, k=1.0): return _ears_up(H, groups, k, 0.085, 0.042, 0.42)
+def bull_horns(H, groups, k=1.0):
+    mt = plain('m_bhorn', (0.8, 0.74, 0.62), 0.45); o = []; e = H['eye']
+    for sx in (-1, 1):
+        b = np.array([sx * H['rx'] * 0.8, H['hc'][1] + 0.01, e[2] + 0.07])
+        P = bez([b, b + np.array([sx * 0.09, 0.0, 0.01]) * k, b + np.array([sx * 0.17, 0.02, 0.06]) * k, b + np.array([sx * 0.2, 0.05, 0.15]) * k], 16)
+        r = 0.03 * k * (1 - 0.92 * np.linspace(0, 1, 16)); o.append(sweep('r_x_horn' + ('L' if sx < 0 else 'R'), P, r, seg=8, mat=mt, groups=groups))
+    return o
+def nose_ring(H, groups, k=1.0):
+    m = H['mouth']; c = np.array([0, m[1] + 0.1, m[2] + 0.0]); n = 16; R = 0.016
+    P = [c + np.array([R * math.sin(a), 0.004 * math.cos(a), -R * math.cos(a) + R * 0.3]) for a in np.linspace(0, 2 * math.pi, n)]
+    return [sweep('r_x_ring', P, np.full(n, 0.0025), seg=5, mat=plain('m_brass', (0.55, 0.38, 0.16), 0.35), groups=groups)]
+def _tail(G, groups, name, pts, r0, rend=0.1, ry=None, seg=8):
+    hp = G['hips']; P = bez([[hp[0] + p[0], hp[1] + p[1], hp[2] + p[2]] for p in pts], 20); t = np.linspace(0, 1, 20)
+    r = r0 * (1 - (1 - rend) * t) if ry is None else r0 * ry(t)
+    return sweep(name, P, r, seg=seg, groups=groups, bone='hips')
+def wolf_tail(G, groups, k=1.0): return [_tail(G, groups, 'r_x_sk_tail', [[0, -0.1, -0.03], [0, -0.2, -0.15], [0, -0.26, -0.35], [0, -0.27, -0.55]], 0.06 * k, ry=lambda t: 0.45 + 0.9 * np.sin(np.clip(t, 0, 1) * math.pi) ** 0.8 * (1 - 0.5 * t) + 0.02)]
+def cat_tail(G, groups, k=1.0): return [_tail(G, groups, 'r_x_sk_tail', [[0, -0.1, -0.03], [0.02, -0.2, -0.3], [0.08, -0.22, -0.6], [0.16, -0.14, -0.8], [0.22, -0.12, -0.72]], 0.02 * k, rend=0.6, seg=7)]
+def bull_tail(G, groups, k=1.0):
+    t = _tail(G, groups, 'r_x_sk_tail', [[0, -0.12, -0.02], [0, -0.17, -0.25], [0, -0.17, -0.5]], 0.014 * k, rend=0.7, seg=6)
+    hp = G['hips']; b = np.array([hp[0], hp[1] - 0.17, hp[2] - 0.48])
+    tuft = sweep('r_x_tuft', [b, b + np.array([0, -0.01, -0.06]), b + np.array([0, -0.01, -0.12])], [0.012, 0.025, 0.002], seg=7, mat=plain('m_tuft', (0.1, 0.07, 0.05), 0.9), groups=groups, bone='hips')
+    return [t, tuft]
+def croc_tail(G, groups, k=1.0):
+    o = dragon_tail(G, groups, k * 0.95); return o
+def lizard_crest(H, groups, k=1.0):
+    """saurian / kobold: a row of spines down the back of the skull"""
+    mt = plain('m_spike', (0.2, 0.16, 0.1), 0.5); o = []; e = H['eye']
+    for i in range(6):
+        b = np.array([0, H['hc'][1] - 0.02 - 0.03 * i, e[2] + 0.08 - 0.022 * i * i * 0.3]); h = (0.045 - 0.004 * i) * k
+        o.append(sweep('r_x_crest%d' % i, [b, b + np.array([0, -h * 0.4, h * 0.6]), b + np.array([0, -h * 0.9, h])], [0.012 * k, 0.006 * k, 0.001], [0.003, 0.002, 0.001], seg=5, mat=mt, groups=groups))
+    return o
+def kobold_head(H, groups, k=1.0): return dragon_head(H, groups, k * 0.75)
