@@ -113,3 +113,8 @@ STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sh
   look defects seen on the sheets (runtime palette tweaks, no rebuild needed): aasimar skin reads pale not sun-golden; duergar and
   firbolg skin read lilac (too blue/purple under the game light); firbolg_m beard reads orange; half-elf ears hidden by F02 hair.
   Batch 4 rendering -> art/shots/b5.
+2026-12-23 BATCH 4 PROOFS DONE: art/shots/b5/sheets/rc_part_{fey,dhampir,revenant,emberkin,undine,shardborn}.png (84 shots, 0 errors).
+  look defects: emberkin skin reads orange/giraffe-patterned -- the whole race texture is self-lit, so the charcoal glows too (needs an
+  emissive mask = fissures only, and a darker base); shardborn reads chalk-white rather than crystal-blue; fey wings very faint at game
+  distance; undine hair too saturated green; dhampir_m can roll white hair (tint list mixes black and white; sheet is black for m).
+  Batch 5 rendering -> art/shots/b6.
