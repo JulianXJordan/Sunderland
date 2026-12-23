@@ -345,7 +345,7 @@ function updateCombat(dt) {
   }
   if (P.down && G.state === 'combat') { defeat(); return; }
   if (G.state !== 'combat') return;
-  if (left === 0) {
+  if (left === 0 && !(G.pulses && G.pulses.length)) {
     if (G.waveI < G.waves.length) {
       G.waveT -= dt;
       if (G.waveT <= 0) { spawnWave(); G.waveI++; G.waveT = 1.6; }
