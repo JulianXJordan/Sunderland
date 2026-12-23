@@ -108,3 +108,4 @@ STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sh
   Rebuilt + packed every part with x_sk extras (tiefling, dragonborn, goblin, firbolg, undine, beastkin, felinari, kobold, minotaur,
   saurian; +~1.1 KB each). Verified in a test shot (goblin_f ears green). Chained renders restarted: b3 tiefling/dragonborn/goblin,
   then b4, b5, b6 (script /tmp/allrender.sh; log /tmp/allrender.log). goliath + gnome b3 proofs are final.
+2026-12-23 BATCH 2 proofs final: art/shots/b3/sheets/rc_part_{tiefling,dragonborn,goliath,gnome,goblin}.png. Batch 3 rendering -> b4.
