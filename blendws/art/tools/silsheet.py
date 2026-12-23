@@ -20,7 +20,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene
 JN = {'hips', 'spine', 'chest', 'neck', 'head', 'clav.L', 'uarm.L', 'farm.L', 'hand.L', 'clav.R', 'uarm.R', 'farm.R', 'hand.R', 'thigh.L', 'shin.L', 'foot.L', 'thigh.R', 'shin.R', 'foot.R'}
 groups = []
 for it in items:
-    rid, s = it.rsplit('_', 1); rc = {} if rid == 'human' else json.load(open('%s/art/build/race_%s.rc.json' % (WS, it)))
+    rid, s = it.rsplit('_', 1); rc = {} if rid == 'human' else json.load(open((os.environ.get('RCDIR') or WS + '/art/build') + '/race_%s.rc.json' % it))
     A = imp(src('base_' + s)); arm = next(o for o in A if o.type == 'ARMATURE')
     B = [] if rid == 'human' else imp(os.environ['PARTDIR'] + '/race_%s.glb' % it if os.environ.get('PARTDIR') else src('race_' + it))
     H = []
