@@ -176,3 +176,4 @@ ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh 
   sizes (glb/json): orc_m 323916/432k, orc_f 318356/425k, goliath 322812/316620, minotaur 284684/288312, halforc 324072/318448,
     duergar 316996/220296 -- all under the 500 KB gate (clothing + fist key added ~90 KB).
   shots: pass-1 orc shots moved to art/shots/b2_orc_pass1/, original batch-1 shots in art/shots/b2_orc_before/. Renders /tmp/armfix2.sh.
+2026-12-23 second-pass proofs: b2 orc done (+ sheets/orc_arms_before_after.png), b3 goliath done; b4 halforc/duergar + b6 minotaur rendering.
