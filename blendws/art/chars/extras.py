@@ -106,11 +106,11 @@ def goblin_ears(H, groups, k=1.0):
 def goggles(H, groups, k=1.0):
     """gnome brass goggles pushed up on the forehead + a leather strap round the head"""
     br = plain('m_brass', (0.55, 0.38, 0.16), 0.35); gl = plain('m_lens', (0.12, 0.35, 0.32), 0.15); lt = plain('m_strap', (0.22, 0.14, 0.08), 0.7); e = H['eye']; o = []
-    c = np.array([0, H['hc'][1], e[2] + 0.06 * k]); ry = H['ry'] * 1.06; rx = H['rx'] * 1.06; n = 28
+    c = np.array([0, H['hc'][1], e[2] + 0.07 * k]); ry = H['ry'] * 1.13; rx = H['rx'] * 1.1; n = 28
     P = [c + np.array([rx * math.sin(a), ry * math.cos(a), 0.0]) for a in np.linspace(0, 2 * math.pi, n)]
     o.append(sweep('r_x_strap', P, np.full(n, 0.006), np.full(n, 0.013), seg=4, mat=lt, groups=groups))
     for sx in (-1, 1):
-        b = np.array([sx * 0.032, c[1] + ry * 0.93, c[2] + 0.005]); P = [b, b + np.array([0, 0.022, 0.006])]
+        b = np.array([sx * 0.036, c[1] + ry * 0.93, c[2] + 0.008]); P = [b, b + np.array([0, 0.026, 0.008])]
         o.append(sweep('r_x_gog' + ('L' if sx < 0 else 'R'), P, [0.022, 0.02], seg=10, mat=br, groups=groups))
         o.append(sweep('r_x_lens' + ('L' if sx < 0 else 'R'), [b + np.array([0, 0.022, 0.006]), b + np.array([0, 0.025, 0.007])], [0.017, 0.014], seg=10, mat=gl, groups=groups))
     return o

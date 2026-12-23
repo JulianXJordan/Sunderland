@@ -58,14 +58,14 @@ RACES = {
                                     'forehead/forehead-nubian-incr': 0.6, 'nose/nose-scale-horiz-incr': 0.5, 'nose/nose-width1-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'head/head-scale-horiz-incr': 0.2},
                     prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.5, 'neck/neck-scale-vert-decr': 0.8},
                     build={'brawn': 0.8, 'hulk': 0.95, 'heavy': 0.3, 'barrel': 0.25}, build_f={'brawn': 0.6, 'hulk': 0.7, 'heavy': 0.25, 'barrel': 0.15}, wide=1.12),
-    'gnome': dict(hairs={'m': ['CU_m', 'B05_m'], 'f': ['CL_f']}, amp={'nose/': 3.2, 'ears/': 1.4, 'head/': 1.8}, extras=['goggles'],
+    'gnome': dict(hairs={'m': ['CU_m', 'B05L_m'], 'f': ['CL_f']}, amp={'nose/': 3.2, 'ears/': 1.4, 'head/': 2.6}, extras=['goggles'],
                   face=lambda s: {'nose/nose-scale-horiz-incr': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-point-width-incr': 1.0, 'nose/nose-scale-vert-incr': 0.6, 'nose/nose-scale-depth-incr': 0.6,
                                   'head/head-scale-horiz-incr': 0.9, 'head/head-scale-vert-incr': 0.9, 'head/head-scale-depth-incr': 0.9, 'head/head-round': 0.7, 'cheek/l-cheek-volume-incr': 0.7, 'cheek/r-cheek-volume-incr': 0.7,
                                   'eyes/l-eye-scale-incr': 0.6, 'eyes/r-eye-scale-incr': 0.6, 'ears/l-ear-shape-pointed': 1.0, 'ears/r-ear-shape-pointed': 1.0, 'ears/l-ear-scale-incr': 0.6, 'ears/r-ear-scale-incr': 0.6, 'ears/l-ear-rot-backward': 0.5, 'ears/r-ear-rot-backward': 0.5},
                   prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.6, 'armslegs/r-upperleg-scale-vert-decr': 0.6,
                                   'armslegs/l-lowerleg-scale-vert-decr': 0.6, 'armslegs/r-lowerleg-scale-vert-decr': 0.6, 'neck/neck-scale-vert-decr': 0.6},
                   build={'heavy': 0.35, 'slim': 0.1}),
-    'goblin': dict(hairs={'m': [], 'f': ['F02_f']}, bald={'m': 1, 'f': 0}, feet=1, shave=1, amp={'nose/': 2.6}, extras=['goblin_ears'], marks={'m': ['bald'], 'f': []},
+    'goblin': dict(hairs={'m': [], 'f': ['BR2_f']}, bald={'m': 1, 'f': 0}, feet=1, shave=1, amp={'nose/': 2.6}, extras=['goblin_ears'], marks={'m': ['bald'], 'f': []},
                    face=lambda s: {'nose/nose-scale-depth-incr': 1.0, 'nose/nose-trans-forward': 1.0, 'nose/nose-point-down': 0.8, 'nose/nose-scale-vert-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.4, 'nose/nose-hump-incr': 0.5,
                                    'head/head-scale-horiz-incr': 0.8, 'head/head-scale-vert-incr': 0.7, 'head/head-scale-depth-incr': 0.6, 'head/head-invertedtriangular': 0.8, 'chin/chin-triangle': 0.8, 'chin/chin-prominent-incr': 0.5,
                                    'mouth/mouth-scale-horiz-incr': 1.0, 'mouth/mouth-angles-up': 0.8, 'cheek/l-cheek-bones-incr': 1.0, 'cheek/r-cheek-bones-incr': 1.0, 'cheek/l-cheek-volume-decr': 0.6, 'cheek/r-cheek-volume-decr': 0.6,
@@ -93,7 +93,7 @@ RACES = {
                     prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.8, 'armslegs/r-upperleg-scale-vert-decr': 0.8,
                                     'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.8},
                     build={'barrel': 0.8, 'brawn': 0.6, 'hulk': 0.6, 'heavy': 0.4}, build_f={'barrel': 0.7, 'brawn': 0.45, 'hulk': 0.4, 'heavy': 0.35}),
-    'firbolg': dict(hairs={'m': ['F02_m', 'B05L_m'], 'f': ['BR4_f']}, feet=1, amp={'nose/': 1.8}, extras=['firbolg_ears'], wide=1.08,
+    'firbolg': dict(hairs={'m': ['M04_m', 'B05L_m'], 'f': ['BR4_f']}, feet=1, amp={'nose/': 1.8}, extras=['firbolg_ears'], wide=1.08,
                     face=lambda s: {'nose/nose-scale-horiz-incr': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-point-width-incr': 1.0, 'nose/nose-flaring-incr': 0.8, 'nose/nose-hump-decr': 0.5,
                                     'nose/nose-trans-forward': 0.5, 'head/head-scale-horiz-incr': 0.4, 'head/head-fat-incr': 0.4, 'mouth/mouth-scale-horiz-incr': 0.3, 'eyebrows/eyebrows-trans-forward': 0.4,
                                     'ears/l-ear-scale-decr': 1.0, 'ears/r-ear-scale-decr': 1.0, 'neck/neck-scale-horiz-incr': 0.8},
@@ -365,7 +365,8 @@ def build(rid, s):
         mt0 = bpy.data.materials['m_skin']; img0 = next(n.image for n in mt0.node_tree.nodes if n.type == 'TEX_IMAGE' and 'col' in n.image.name)
         mp = next(n for n in mt0.node_tree.nodes if n.type == 'MAPPING'); uvp = np.array(X.SKIN_UV) * np.array(mp.inputs['Scale'].default_value[:2]) + np.array(mp.inputs['Location'].default_value[:2])
         Wd, Ht = img0.size; px = np.array(img0.pixels[:], np.float32).reshape(Ht, Wd, 4); c = px[int(np.clip(uvp[1], 0, .999) * Ht), int(np.clip(uvp[0], 0, .999) * Wd), :3]
-        if R['bare'] in ('scales', 'fur', 'spots', 'facets'): c = np.array([0.8, 0.596, 0.478])   # whole-atlas overlays are drawn in the skin median
+        if R['bare'] in ('scales', 'fur', 'spots', 'facets'): c = np.array([0.8, 0.596, 0.478])
+        elif R['bare'] == 'tribal': c = np.median(px[..., :3].reshape(-1, 3), 0)   # the face atlas reads darker than its plain patch: match the face   # whole-atlas overlays are drawn in the skin median
         X.bare_marks(P['bare'], R['bare'], c)
     # hair now comes from the hairstyle library (build_hair.py): drop the base fallback hair from the part, record the styles + head fit
     for k in ('hair', 'hairc'): bpy.data.objects.remove(P[k], do_unlink=True); del P[k]
@@ -404,7 +405,7 @@ def head_fit(Q0, Qf, G):
     out = {}
     for key, m in (('scalp', B & (hw > 0.6) & (Q0[:, 2] > eye[2] + 0.01)), ('jaw', B & (hw > 0.6) & (Q0[:, 2] < eye[2] - 0.05) & (Q0[:, 1] > eye[1] - 0.07))):
         a, b = Q0[m], Qf[m]; c = a.mean(0); s_ = np.ptp(b, 0) / np.maximum(np.ptp(a, 0), 1e-4); t = b.mean(0) - c
-        s_ = np.clip(s_, 0.85, 1.25)
+        s_ = np.clip(s_, 0.85, 1.4)
         out[key] = {'c': [round(float(c[0]), 4), round(float(c[2]), 4), round(float(-c[1]), 4)], 's': [round(float(s_[0]), 4), round(float(s_[2]), 4), round(float(s_[1]), 4)],
                     't': [round(float(t[0]), 4), round(float(t[2]), 4), round(float(-t[1]), 4)]}
     return out
