@@ -156,3 +156,5 @@ ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh 
   Before shots kept in art/shots/b2_orc_before/. Renders: /tmp/armfix.sh (log /tmp/armfix.log): b2 orc, b4 halforc duergar halfelf,
   b3 goliath, b6 minotaur.
 2026-12-23 orc re-proofed (art/shots/b2/sheets/rc_part_orc.png) + before/after sheet art/shots/b2/sheets/orc_arms_before_after.png (in-game before|after, Blender arm geometry, ref silhouettes; the shirt 'skirt' strung to the hands in the Blender rows is an artifact of posing the rest-pose shirt, not in game).
+2026-12-23 b4 complete again: aasimar duergar firbolg (polish) + halfelf (polish, finished) + halforc duergar (arm fix) -> art/shots/b4/sheets.
+2026-12-23 arm-fix proofs done: b2 orc, b4 halforc/duergar, b3 goliath, b6 minotaur (0 runtime errors). Open: duergar skin now reads pale beige (neutral palette too light) -- next tweak; dwarf not changed (awaiting word).
