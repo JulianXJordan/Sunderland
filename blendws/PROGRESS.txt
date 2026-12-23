@@ -109,3 +109,7 @@ STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sh
   saurian; +~1.1 KB each). Verified in a test shot (goblin_f ears green). Chained renders restarted: b3 tiefling/dragonborn/goblin,
   then b4, b5, b6 (script /tmp/allrender.sh; log /tmp/allrender.log). goliath + gnome b3 proofs are final.
 2026-12-23 BATCH 2 proofs final: art/shots/b3/sheets/rc_part_{tiefling,dragonborn,goliath,gnome,goblin}.png. Batch 3 rendering -> b4.
+2026-12-23 BATCH 3 PROOFS DONE: art/shots/b4/sheets/rc_part_{aasimar,halfelf,halforc,duergar,firbolg}.png (70 shots, 0 runtime errors).
+  look defects seen on the sheets (runtime palette tweaks, no rebuild needed): aasimar skin reads pale not sun-golden; duergar and
+  firbolg skin read lilac (too blue/purple under the game light); firbolg_m beard reads orange; half-elf ears hidden by F02 hair.
+  Batch 4 rendering -> art/shots/b5.
