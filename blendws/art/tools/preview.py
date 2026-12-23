@@ -7,8 +7,8 @@ HAIRS = []
 if n.startswith('hair_'): HAIRS = n.split('+'); s = HAIRS[0].rsplit('_', 1)[1]; rid = 'woodelf'; rc = {}
 else:
     rid, s = n.rsplit('_', 1); rc = json.load(open('%s/art/build/race_%s.rc.json' % (WS, n)))
-HAIR = {'highelf': (0.85, 0.85, 0.87), 'darkelf': (0.93, 0.93, 0.95), 'woodelf': (0.3, 0.18, 0.1), 'orc': (0.08, 0.07, 0.07), 'dwarf': (0.5, 0.17, 0.07), 'halfling': (0.33, 0.2, 0.1)}
-SKIN = {'highelf': (0.9, 0.75, 0.65), 'darkelf': (0.5, 0.48, 0.58), 'woodelf': (0.62, 0.42, 0.3), 'orc': (0.42, 0.5, 0.35), 'dwarf': (0.8, 0.55, 0.45), 'halfling': (0.85, 0.6, 0.48)}
+HAIR = {'highelf': (0.85, 0.85, 0.87), 'darkelf': (0.93, 0.93, 0.95), 'woodelf': (0.3, 0.18, 0.1), 'orc': (0.08, 0.07, 0.07), 'dwarf': (0.5, 0.17, 0.07), 'halfling': (0.33, 0.2, 0.1), 'tiefling': (0.05, 0.04, 0.04), 'gnome': (0.6, 0.25, 0.08), 'goblin': (0.15, 0.1, 0.06), 'dragonborn': (0, 0, 0), 'goliath': (0, 0, 0), 'aasimar': (.85, .85, .87), 'halfelf': (.3, .2, .1), 'halforc': (.05, .05, .05), 'duergar': (.4, .4, .4), 'firbolg': (.25, .2, .1)}
+SKIN = {'highelf': (0.9, 0.75, 0.65), 'darkelf': (0.5, 0.48, 0.58), 'woodelf': (0.62, 0.42, 0.3), 'orc': (0.42, 0.5, 0.35), 'dwarf': (0.8, 0.55, 0.45), 'halfling': (0.85, 0.6, 0.48), 'tiefling': (0.6, 0.18, 0.15), 'gnome': (0.88, 0.62, 0.52), 'goblin': (0.55, 0.62, 0.25), 'dragonborn': (0.45, 0.4, 0.25), 'goliath': (0.55, 0.57, 0.6), 'aasimar': (.85, .62, .4), 'halfelf': (.82, .6, .46), 'halforc': (.5, .55, .4), 'duergar': (.45, .47, .52), 'firbolg': (.4, .47, .6)}
 K.reset()
 def imp(p):
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); return [o for o in bpy.data.objects if o not in before]
@@ -27,6 +27,8 @@ def flat(c, alpha_from=None):
     return m
 show = {'h_bare', 'h_shirt', 'h_pants', 'h_belt', 'h_boots', 'h_eyes'}
 if rc.get('feet'): show = (show - {'h_boots'}) | {'h_feet'}
+if rc.get('bald'): show = show - {'h_hair', 'h_hairc'}
+if any(o.name.startswith('r_bare') for o in B): show = show - {'h_bare'}
 W = dict(rc.get('morph', {}))
 for o in A + B:
     if o.type != 'MESH': continue
@@ -44,7 +46,7 @@ for o in A + B:
             for nd in m.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image and 'race_hair' in nd.image.name: img = nd.image
     if nm.startswith('r_x_ring'): continue
-    c = SKIN[rid] if nm in ('r_skin', 'h_skin', 'h_bare', 'h_feet') else HAIR[rid] if 'hair' in nm else (0.55, 0.6, 0.7) if nm in ('h_shirt', 'h_pants') else (0.3, 0.22, 0.15) if nm in ('h_belt', 'h_boots') else (0.8, 0.75, 0.6)
+    c = (0.15, 0.1, 0.08) if any(t in nm for t in ('horn', 'spade', 'ridge', 'strap')) else (0.5, 0.15, 0.12) if 'frill' in nm else (0.6, 0.45, 0.2) if 'gog' in nm else SKIN[rid] if nm.startswith('r_x_sk') or nm in ('r_skin', 'r_bare', 'h_skin', 'h_bare', 'h_feet') else HAIR[rid] if 'hair' in nm else (0.55, 0.6, 0.7) if nm in ('h_shirt', 'h_pants') else (0.3, 0.22, 0.15) if nm in ('h_belt', 'h_boots') else (0.8, 0.75, 0.6)
     mt = flat(c, img if nm == 'r_hairc' else None); o.data.materials.clear(); o.data.materials.append(mt)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 12; sc.cycles.device = 'CPU'; sc.render.resolution_x = 360; sc.render.resolution_y = 640
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs[0].default_value = (0.75, 0.75, 0.78, 1); sc.world.node_tree.nodes['Background'].inputs[1].default_value = 1.0
@@ -53,7 +55,7 @@ cam = bpy.data.cameras.new('c'); cam.lens = 50; co = bpy.data.objects.new('c', c
 arm = next(o for o in A if o.type == 'ARMATURE'); hz = max(K.bone_heads(arm)['head'][2], 0.5)
 from mathutils import Vector
 tiles = []
-for name, ang, dist, tz, h in (('front', 0, 3.6, 0.9, 0.95), ('side', 90, 3.6, 0.9, 0.95), ('back', 180, 3.6, 0.9, 0.95), ('face', 25, 0.9, hz + 0.05, hz + 0.08)):
+for name, ang, dist, tz, h in (('front', 0, 3.6, 0.9, 0.95), ('side', 90, 3.6, 0.9, 0.95), ('back', 180, 3.6, 0.9, 0.95), ('face', float(os.environ.get('FACE_ANG', 25)), float(os.environ.get('FACE_D', 0.9)), hz + 0.05, hz + 0.08)):
     a = np.radians(ang); co.location = Vector((np.sin(a) * dist, np.cos(a) * dist, h)); d = Vector((0, 0, tz)) - co.location; co.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
     p = '/tmp/prev_%s_%s.png' % (n, name); sc.render.filepath = p; bpy.ops.render.render(write_still=True); tiles.append(p)
 from PIL import Image

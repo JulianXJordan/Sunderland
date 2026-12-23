@@ -8,7 +8,7 @@
 # usage: python3 build_parts.py highelf_m dwarf_f ...
 import sys, os, json, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import bpy, bmesh, common as K, mh, hairgen as HG
+import bpy, bmesh, common as K, mh, hairgen as HG, extras as X
 from scipy.spatial import cKDTree
 from mathutils import Vector
 WS = '/home/claude/blendws'
@@ -42,6 +42,63 @@ RACES = {
                      prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-lowerleg-scale-vert-decr': 0.3,
                                      'armslegs/r-lowerleg-scale-vert-decr': 0.3}, build={'heavy': 0.75, 'barrel': 0.25}, feet=1,
                      style={'m': [('curly', 0.07)], 'f': [('curly', 0.07), ('curlylong', 0.2)]}),
+    # ---- batch 2 (refs: /home/claude/glbws/races "<Race> - Masculine|Feminine.glb", concept sheets refs/races/<Race>_<s>.webp)
+    'tiefling': dict(hairs={'m': ['M04_m'], 'f': ['F02_f']}, feet=1, shave=1, amp={'ears/': 1.6}, extras=['ram_horns', 'devil_tail'],
+                     face=lambda s: dict(EARS, **{'cheek/l-cheek-bones-incr': 0.8, 'cheek/r-cheek-bones-incr': 0.8, 'eyebrows/eyebrows-angle-up': 0.7, 'chin/chin-triangle': 0.3,
+                                                  'nose/nose-hump-incr': 0.3, 'cheek/l-cheek-volume-decr': 0.4, 'cheek/r-cheek-volume-decr': 0.4}),
+                     prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.3}, build={'slim': 0.25, 'brawn': 0.2}, build_f={'slim': 0.4}),
+    'dragonborn': dict(hairs={'m': [], 'f': []}, bald=1, feet=1, extras=['dragon_head', 'dragon_tail'], snout=0.11, bare='scales', marks=['scales'],
+                       face=lambda s: {'ears/l-ear-scale-decr': 1.0, 'ears/r-ear-scale-decr': 1.0, 'nose/nose-scale-horiz-decr': 0.6, 'nose/nose-flaring-decr': 0.6, 'mouth/mouth-scale-horiz-incr': 0.6,
+                                       'mouth/mouth-lowerlip-volume-decr': 0.8, 'mouth/mouth-upperlip-volume-decr': 0.8, 'chin/chin-prominent-decr': 0.5, 'eyebrows/eyebrows-trans-forward': 1.0,
+                                       'head/head-scale-depth-incr': 0.4, 'forehead/forehead-trans-backward': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'neck/neck-scale-depth-incr': 0.6},
+                       prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.3, 'neck/neck-scale-vert-incr': 0.6},
+                       build={'brawn': 0.7, 'hulk': 0.7, 'heavy': 0.3}, build_f={'brawn': 0.4, 'hulk': 0.35, 'heavy': 0.15}, wide=1.08),
+    'goliath': dict(hairs={'m': [], 'f': []}, bald=1, feet=1, bare='tribal', marks=['tattoo', 'bald'],
+                    face=lambda s: {'head/head-square': 0.9, 'chin/chin-width-incr': 1.0, 'chin/chin-prominent-incr': 0.6, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.5,
+                                    'forehead/forehead-nubian-incr': 0.6, 'nose/nose-scale-horiz-incr': 0.5, 'nose/nose-width1-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'head/head-scale-horiz-incr': 0.2},
+                    prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.5, 'neck/neck-scale-vert-decr': 0.8},
+                    build={'brawn': 0.8, 'hulk': 0.95, 'heavy': 0.3, 'barrel': 0.25}, build_f={'brawn': 0.6, 'hulk': 0.7, 'heavy': 0.25, 'barrel': 0.15}, wide=1.12),
+    'gnome': dict(hairs={'m': ['CU_m', 'B05_m'], 'f': ['CL_f']}, amp={'nose/': 3.2, 'ears/': 1.4, 'head/': 1.8}, extras=['goggles'],
+                  face=lambda s: {'nose/nose-scale-horiz-incr': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-point-width-incr': 1.0, 'nose/nose-scale-vert-incr': 0.6, 'nose/nose-scale-depth-incr': 0.6,
+                                  'head/head-scale-horiz-incr': 0.9, 'head/head-scale-vert-incr': 0.9, 'head/head-scale-depth-incr': 0.9, 'head/head-round': 0.7, 'cheek/l-cheek-volume-incr': 0.7, 'cheek/r-cheek-volume-incr': 0.7,
+                                  'eyes/l-eye-scale-incr': 0.6, 'eyes/r-eye-scale-incr': 0.6, 'ears/l-ear-shape-pointed': 1.0, 'ears/r-ear-shape-pointed': 1.0, 'ears/l-ear-scale-incr': 0.6, 'ears/r-ear-scale-incr': 0.6, 'ears/l-ear-rot-backward': 0.5, 'ears/r-ear-rot-backward': 0.5},
+                  prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.6, 'armslegs/r-upperleg-scale-vert-decr': 0.6,
+                                  'armslegs/l-lowerleg-scale-vert-decr': 0.6, 'armslegs/r-lowerleg-scale-vert-decr': 0.6, 'neck/neck-scale-vert-decr': 0.6},
+                  build={'heavy': 0.35, 'slim': 0.1}),
+    'goblin': dict(hairs={'m': [], 'f': ['F02_f']}, bald={'m': 1, 'f': 0}, feet=1, shave=1, amp={'nose/': 2.6}, extras=['goblin_ears'], marks={'m': ['bald'], 'f': []},
+                   face=lambda s: {'nose/nose-scale-depth-incr': 1.0, 'nose/nose-trans-forward': 1.0, 'nose/nose-point-down': 0.8, 'nose/nose-scale-vert-incr': 0.7, 'nose/nose-scale-horiz-decr': 0.4, 'nose/nose-hump-incr': 0.5,
+                                   'head/head-scale-horiz-incr': 0.8, 'head/head-scale-vert-incr': 0.7, 'head/head-scale-depth-incr': 0.6, 'head/head-invertedtriangular': 0.8, 'chin/chin-triangle': 0.8, 'chin/chin-prominent-incr': 0.5,
+                                   'mouth/mouth-scale-horiz-incr': 1.0, 'mouth/mouth-angles-up': 0.8, 'cheek/l-cheek-bones-incr': 1.0, 'cheek/r-cheek-bones-incr': 1.0, 'cheek/l-cheek-volume-decr': 0.6, 'cheek/r-cheek-volume-decr': 0.6,
+                                   'eyes/l-eye-scale-incr': 0.8, 'eyes/r-eye-scale-incr': 0.8, 'eyebrows/eyebrows-angle-up': 0.5, 'neck/neck-scale-horiz-decr': 0.8},
+                   prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 0.7, 'armslegs/l-lowerarm-scale-vert-incr': 1.0, 'armslegs/r-lowerarm-scale-vert-incr': 1.0,
+                                   'armslegs/l-upperarm-scale-vert-incr': 0.6, 'armslegs/r-upperarm-scale-vert-incr': 0.6, 'armslegs/l-upperleg-scale-vert-decr': 0.5, 'armslegs/r-upperleg-scale-vert-decr': 0.5, 'neck/neck-scale-vert-incr': 0.4},
+                   build={'slim': 0.9}),
+    # ---- batch 3 (these rids also have legacy whole-body assets; the parts replace them only if Julian approves)
+    'aasimar': dict(hairs={'m': ['F02_m'], 'f': ['F02_f']}, feet=1, shave=1, extras=['halo'],
+                    face=lambda s: {'cheek/l-cheek-bones-incr': 0.6, 'cheek/r-cheek-bones-incr': 0.6, 'nose/nose-scale-horiz-decr': 0.3, 'eyebrows/eyebrows-angle-up': 0.2, 'chin/chin-prominent-incr': 0.2, 'head/head-oval': 0.4},
+                    prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.3}, build={'slim': 0.3}, build_f={'slim': 0.5}),
+    'halfelf': dict(hairs={'m': ['F02_m'], 'f': ['F02_f']}, shave=1, ear_amp=1.4, front=0.3,
+                    face=lambda s: dict({k: v * 0.7 for k, v in EARS.items()}, **{'cheek/l-cheek-bones-incr': 0.4, 'cheek/r-cheek-bones-incr': 0.4, 'eyebrows/eyebrows-angle-up': 0.2}),
+                    prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.15}, build={'slim': 0.2}, build_f={'slim': 0.35}),
+    'halforc': dict(hairs={'m': ['UC_m'], 'f': ['UC_f', 'BR2_f']}, feet=1, extras=['tusks'], marks=['U05'], wide=1.06,
+                    face=lambda s: {'head/head-square': 0.5, 'chin/chin-width-incr': 0.6, 'chin/chin-prominent-incr': 0.3, 'eyebrows/eyebrows-trans-forward': 0.7, 'eyebrows/eyebrows-angle-down': 0.4,
+                                    'nose/nose-width1-incr': 0.4, 'nose/nose-flaring-incr': 0.4, 'nose/nose-scale-horiz-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.7,
+                                    'ears/l-ear-shape-pointed': 0.9, 'ears/r-ear-shape-pointed': 0.9, 'ears/l-ear-scale-vert-incr': 0.6, 'ears/r-ear-scale-vert-incr': 0.6},
+                    prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25, 'neck/neck-scale-vert-decr': 0.6},
+                    build={'brawn': 0.6, 'hulk': 0.75, 'heavy': 0.2}, build_f={'brawn': 0.4, 'hulk': 0.45, 'heavy': 0.15}),
+    'duergar': dict(hairs={'m': ['B05L_m'], 'f': ['BR2_f']}, bald={'m': 1, 'f': 0}, marks={'m': ['bald'], 'f': []},
+                    face=lambda s: {'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-volume-incr': 0.6, 'nose/nose-hump-incr': 0.6, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.8,
+                                    'head/head-square': 0.6, 'forehead/forehead-nubian-incr': 0.5, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5, 'neck/neck-scale-horiz-incr': 0.9,
+                                    'ears/l-ear-shape-pointed': 0.5, 'ears/r-ear-shape-pointed': 0.5},
+                    prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.8, 'armslegs/r-upperleg-scale-vert-decr': 0.8,
+                                    'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.8},
+                    build={'barrel': 0.8, 'brawn': 0.6, 'hulk': 0.6, 'heavy': 0.4}, build_f={'barrel': 0.7, 'brawn': 0.45, 'hulk': 0.4, 'heavy': 0.35}),
+    'firbolg': dict(hairs={'m': ['F02_m', 'B05L_m'], 'f': ['BR4_f']}, feet=1, amp={'nose/': 1.8}, extras=['firbolg_ears'], wide=1.08,
+                    face=lambda s: {'nose/nose-scale-horiz-incr': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-point-width-incr': 1.0, 'nose/nose-flaring-incr': 0.8, 'nose/nose-hump-decr': 0.5,
+                                    'nose/nose-trans-forward': 0.5, 'head/head-scale-horiz-incr': 0.4, 'head/head-fat-incr': 0.4, 'mouth/mouth-scale-horiz-incr': 0.3, 'eyebrows/eyebrows-trans-forward': 0.4,
+                                    'ears/l-ear-scale-decr': 1.0, 'ears/r-ear-scale-decr': 1.0, 'neck/neck-scale-horiz-incr': 0.8},
+                    prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.4},
+                    build={'heavy': 0.6, 'brawn': 0.5, 'hulk': 0.5, 'barrel': 0.4}, build_f={'heavy': 0.55, 'brawn': 0.3, 'hulk': 0.3, 'barrel': 0.3}),
 }
 KEEP = ('skin', 'eyes', 'hair', 'hairc')   # (feet are a base piece: barefoot races just show h_feet)
 def slot_mat():
@@ -123,12 +180,18 @@ def overlay_skin(o, kinds, Qf, G):
     spots = Wv[face][rng.choice(int(face.sum()), size=min(int(face.sum()), 220), replace=True)] if 'U07' in kinds and face.any() else np.zeros((0, 3))
     spots = spots + rng.normal(0, 0.003, spots.shape) * [1, 0, 1]; rad = rng.uniform(0.0011, 0.0024, len(spots))
     # U05: three slashes on the character's left cheek (+x), from below the outer eye down toward the jaw, 9 mm apart
+    whole = 'scales' in kinds
+    if whole:   # dragonborn: jittered 3D cell centres over the whole skin (head, neck, hands) -> scale edges
+        lo_, hi_ = Wv.min(0) - 0.01, Wv.max(0) + 0.01; gs = 0.0085; gx = np.mgrid[lo_[0]:hi_[0]:gs, lo_[1]:hi_[1]:gs, lo_[2]:hi_[2]:gs * 0.8].reshape(3, -1).T
+        gx = gx + rng.uniform(-0.3, 0.3, gx.shape) * gs; ctree = cKDTree(gx); cvar = rng.uniform(0.88, 1.06, len(gx))
+        neck_y = float(G['neck'][1])
     claws = [((0.032 + 0.009 * k, ec[2] - 0.006 - 0.004 * k), (0.052 + 0.009 * k, ec[2] - 0.075 + 0.004 * k)) for k in range(3)] if 'U05' in kinds else []
     for poly in me.polygons:
         lis = list(poly.loop_indices)
         for a_, b_, c_ in ((lis[0], lis[i], lis[i + 1]) for i in range(1, len(lis) - 1)):
             ids = [me.loops[l].vertex_index for l in (a_, b_, c_)]; P3 = Wv[ids]
-            if P3[:, 2].min() < ec[2] - 0.16 or P3[:, 2].max() > ec[2] + 0.12 or P3[:, 1].max() < ec[1] - 0.13: continue   # the face only
+            if not (whole or 'bald' in kinds) and (P3[:, 2].min() < ec[2] - 0.16 or P3[:, 2].max() > ec[2] + 0.12 or P3[:, 1].max() < ec[1] - 0.13): continue   # the face only
+            if not whole and P3[:, 2].max() < ec[2] - 0.16: continue
             UV = np.array([uvl[l].uv[:] for l in (a_, b_, c_)]) * sc + lo; X = UV * [Wd, Ht]
             x0, y0 = np.floor(X.min(0)).astype(int); x1, y1 = np.ceil(X.max(0)).astype(int)
             if x1 - x0 > 160 or y1 - y0 > 160: continue
@@ -138,6 +201,22 @@ def overlay_skin(o, kinds, Qf, G):
             bc = (np.linalg.inv(T) @ (pts - X[0]).T).T; w = np.c_[1 - bc.sum(1), bc]; inside = (w >= -0.02).all(1)
             if not inside.any(): continue
             Pp = w[inside] @ P3; yy = ys.reshape(-1)[inside]; xx = xs.reshape(-1)[inside]
+            if whole:
+                d_, i_ = ctree.query(Pp, k=2); edge = np.clip(1 - (d_[:, 1] - d_[:, 0]) / 0.0016, 0, 1); sk = np.array([0.8, 0.596, 0.478], np.float32)
+                c = sk[None] * (cvar[i_[:, 0]] * (1 - 0.42 * edge))[:, None]
+                thr = (Pp[:, 2] < ec[2] - 0.09) & (Pp[:, 2] > ec[2] - 0.32) & (Pp[:, 1] > neck_y + 0.025) & (np.abs(Pp[:, 0]) < 0.05)   # throat plates
+                plate = np.clip(1 - np.abs(((Pp[:, 2] * 70) % 1) - 0.5) / 0.08, 0, 1)
+                c[thr] = (sk * [1.3, 1.25, 1.05])[None] * (1 - 0.3 * plate[thr])[:, None]
+                px[yy, xx, :3] = c
+            if 'bald' in kinds:   # scalp: any stubble / hairline in the atlas -> the skin median
+                sk = np.array([0.8, 0.596, 0.478], np.float32); a = np.clip((Pp[:, 2] - (ec[2] + 0.035)) / 0.02, 0, 1) + np.clip((ec[1] - 0.06 - Pp[:, 1]) / 0.03, 0, 1) * (Pp[:, 2] > ec[2] - 0.08)
+                a = np.clip(a, 0, 1)[:, None] * 0.9; px[yy, xx, :3] = px[yy, xx, :3] * (1 - a) + sk * a
+            if 'tattoo' in kinds:   # goliath: chevrons across the brow + a line down over the left eye to the cheek, and scalp bands
+                q = Pp; dz = q[:, 2] - ec[2]; ax = np.abs(q[:, 0]); a = np.zeros(len(q))
+                for z0 in (0.045, 0.07, 0.095):
+                    d = np.abs(dz - (z0 - ax * 0.55)); a = np.maximum(a, np.clip(1 - d / 0.0035, 0, 1) * (ax < 0.05) * (q[:, 1] > ec[1] - 0.05))
+                d = np.abs(q[:, 0] - 0.034 - 0.08 * np.maximum(0, -dz)); a = np.maximum(a, np.clip(1 - d / 0.003, 0, 1) * (dz < 0.04) * (dz > -0.07) * (q[:, 1] > ec[1] - 0.03) * (np.abs(dz) > 0.012))
+                c = px[yy, xx, :3]; px[yy, xx, :3] = c * (1 - 0.6 * a[:, None]) + np.array([0.18, 0.17, 0.2]) * 0.6 * a[:, None]
             if shave:   # stubble -> the skin median, below the eyes (lips kept)
                 sk = np.array([0.8, 0.596, 0.478], np.float32); c = px[yy, xx, :3]
                 lips = (c[:, 0] / (c[:, 1] + 1e-3) > 1.55) & (c.sum(1) > 1.3); dark = 0.88 * (Pp[:, 2] < ec[2] - 0.02) * ~lips
@@ -154,13 +233,16 @@ def overlay_skin(o, kinds, Qf, G):
                 front = Pp[:, 1] > ec[1] - 0.09; a_in *= front; a_ed *= front
                 c = px[yy, xx, :3]; c = c * (1 - 0.7 * a_ed[:, None]) + np.array([0.38, 0.14, 0.12]) * 0.7 * a_ed[:, None]
                 px[yy, xx, :3] = c * (1 - 0.85 * a_in[:, None]) + np.array([0.98, 0.78, 0.72]) * 0.85 * a_in[:, None]
-    img = bpy.data.images.new('race_skin_' + '_'.join(sorted(kinds)), Wd, Ht); img.pixels = px.ravel().tolist(); img.pack()
+    img = bpy.data.images.new('race_skin_' + '_'.join(sorted(kinds)), Wd, Ht); img.pixels = px.ravel().tolist()
+    if 'scales' in kinds: img.scale(Wd // 2, Ht // 2)   # flat-colour scale pattern: half-size atlas (merge-gate size)
+    img.pack()
     mt = mt0.copy(); mt.name = 'm_skin_race'
     for n in mt.node_tree.nodes:
         if n.type == 'TEX_IMAGE' and 'col' in n.image.name: n.image = img
+    for n in [n for n in mt.node_tree.nodes if n.type == 'TEX_IMAGE' and 'nrm' in n.image.name]: mt.node_tree.nodes.remove(n)   # the runtime keeps the base normal map
     me.materials.clear(); me.materials.append(mt)
 def build(rid, s):
-    R = RACES[rid]; name = 'race_%s_%s' % (rid, s)
+    R = RACES[rid]; name = 'race_%s_%s' % (rid, s); ps = lambda v: v[s] if isinstance(v, dict) and s in v else v
     bpy.ops.wm.open_mainfile(filepath='%s/art/build/base_%s.blend' % (WS, s))
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); G = K.bone_heads(arm)
     P = {o.name[2:]: o for o in bpy.data.objects if o.type == 'MESH'}
@@ -172,13 +254,20 @@ def build(rid, s):
         M = np.array(o.matrix_world, np.float32); return acc.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
     proxy = np.concatenate([morphed(P[k]) for k in ('shirt', 'bare') if k in P])
     for k, o in list(P.items()):
-        if k not in KEEP: bpy.data.objects.remove(o, do_unlink=True); del P[k]
+        if k not in KEEP + (('bare',) if R.get('bare') else ()): bpy.data.objects.remove(o, do_unlink=True); del P[k]
     bm = K.FEMALE if s == 'f' else K.RUGGED; _, body = mh.base_obj(); W = mh.weights()
     V0 = mh.morph(bm); Vf = mh.morph(dict(bm, **R['face'](s)))
     Q0 = mh.pose_to(V0, G)[body]; D = mh.pose_to(Vf, G, Vref=V0)[body] - Q0
     if R.get('ear_amp'):   # the MakeHuman ear targets are subtle: exaggerate the ear region for elves so the points read at game distance
         T = mh.targets(); ei = np.unique(np.concatenate([T['targets/ears/%s-ear-%s.index' % (sd, k)] for sd in ('l', 'r') for k in ('shape-pointed', 'scale-vert-incr', 'wing-incr')]).astype(np.int64))
         Vfx = Vf.copy(); Vfx[ei] = V0[ei] + (Vf[ei] - V0[ei]) * R['ear_amp']; D = mh.pose_to(Vfx, G, Vref=V0)[body] - Q0
+    if R.get('amp'):   # batch 2: exaggerate any target region (prefix -> factor) of the race face: goblin/gnome noses, tiefling ears
+        T = mh.targets(); fd = R['face'](s); Vfx = Vf.copy()
+        for pre, fa in R['amp'].items():
+            ks = [k for k in fd if k.startswith(pre)]
+            if not ks: continue
+            ii = np.unique(np.concatenate([T['targets/%s.index' % k] for k in ks]).astype(np.int64)); Vfx[ii] = V0[ii] + (Vf[ii] - V0[ii]) * fa
+        Vf = Vfx; D = mh.pose_to(Vf, G, Vref=V0)[body] - Q0
     hw = (W[:, mh.NAMES.index('head')] + W[:, mh.NAMES.index('neck')] * 0.5)[body]; D *= np.clip(hw * 1.5, 0, 1)[:, None]   # head/face/ears only
     tree = cKDTree(Q0)
     for k, o in P.items():
@@ -194,12 +283,29 @@ def build(rid, s):
     Qf = mh.pose_to(Vf, G, Vref=V0); hz = float(G['head'][2]); bt = cKDTree(Qf[body])
     ec = [Qf[mh.skel()['joints']['eye.%s____head' % sd]].mean(0) if 'eye.%s____head' % sd in mh.skel()['joints'] else None for sd in ('L', 'R')]
     fit_hair(P, Qf, body, bt, hz, R, G)
-    ov = list(R.get('marks', ())) + (['shave'] if s == 'm' and R.get('shave') else [])
+    # head landmarks (posed race head) for the batch-2 extras and fields
+    T_ = mh.targets(); W_ = mh.weights(); hwv = W_[:, mh.NAMES.index('head')]; Bm = np.zeros(len(Qf), bool); Bm[body] = True
+    ei_ = T_['targets/ears/l-ear-shape-pointed.index'].astype(np.int64); eyc = np.mean([Qf[mh.skel()['joints']['eye.%s____head' % sd]].mean(0) for sd in ('L', 'R')], 0)
+    Hd = Bm & (hwv > 0.6); band_ = Hd & (np.abs(Qf[:, 2] - (eyc[2] + 0.06)) < 0.012); yb = Qf[band_, 1]
+    Hl = {'eye': eyc, 'ear': Qf[ei_].mean(0), 'hc': np.array([0, (yb.max() + yb.min()) / 2, eyc[2]]), 'rx': float(np.abs(Qf[band_, 0]).max()), 'ry': float((yb.max() - yb.min()) / 2)}
+    if R.get('snout'): set_shape(P['skin'], X.snout_field(Hl, R['snout'])); set_shape(P['skin'], X.ears_flat(Hl))
+    ov = list(ps(R.get('marks', ()))) + (['shave'] if s == 'm' and R.get('shave') else [])
     if ov: overlay_skin(P['skin'], ov, Qf, G)
+    elif 'skin' in P: P['skin'].data.materials.clear(); P['skin'].data.materials.append(slot_mat())
+    if R.get('bare'):
+        mt0 = bpy.data.materials['m_skin']; img0 = next(n.image for n in mt0.node_tree.nodes if n.type == 'TEX_IMAGE' and 'col' in n.image.name)
+        mp = next(n for n in mt0.node_tree.nodes if n.type == 'MAPPING'); uvp = np.array(X.SKIN_UV) * np.array(mp.inputs['Scale'].default_value[:2]) + np.array(mp.inputs['Location'].default_value[:2])
+        Wd, Ht = img0.size; px = np.array(img0.pixels[:], np.float32).reshape(Ht, Wd, 4); c = px[int(np.clip(uvp[1], 0, .999) * Ht), int(np.clip(uvp[0], 0, .999) * Wd), :3]
+        X.bare_marks(P['bare'], R['bare'], c)
     # hair now comes from the hairstyle library (build_hair.py): drop the base fallback hair from the part, record the styles + head fit
     for k in ('hair', 'hairc'): bpy.data.objects.remove(P[k], do_unlink=True); del P[k]
     objs = [o for o in objs if o.name in {x.name for x in bpy.data.objects}] if False else list(P.values())
     hairfit = head_fit(mh.pose_to(V0, G), Qf, G)
+    grp = [g_.name for g_ in objs[0].vertex_groups]
+    for ex in R.get('extras', ()):
+        if ex == 'tusks': continue
+        fn = getattr(X, ex); new = fn(Hl, grp, 1.0 if s == 'm' else 0.88) if ex in ('ram_horns', 'dragon_head', 'goblin_ears', 'goggles', 'halo', 'firbolg_ears') else fn(G, grp, 1.0 if s == 'm' else 0.88)
+        for t in new: t.parent = arm; mm = t.modifiers.new('arm', 'ARMATURE'); mm.object = arm; objs.append(t)
     if 'tusks' in R.get('extras', ()):
         mc = mh.to_bl(np.stack([mh.joint(Vf, j) for j in ('oris01', 'oris05', 'oris03.L', 'oris03.R')]).mean(0)[None])[0]
         mc = mh.pose_to(Vf, G, Vref=V0)[body][np.argmin(np.linalg.norm(mh.to_bl(Vf[body]) - mc, axis=1))]   # the race mouth, posed
@@ -216,7 +322,7 @@ def build(rid, s):
     lat = ('clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'thigh.L', 'thigh.R')   # sideways offsets: the meshes do not widen with them, keep small
     wide = R.get('wide', 1.0)
     sc = {k: round(min(1.12, max(0.92, v / H * (wide if k.startswith('clav') else 1))) if k in lat else min(1.2, max(0.8, v / H)), 4) for k, v in sc.items()}; hip = min(1.2, max(0.8, hip / H))
-    json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {}), 'feet': R.get('feet', 0), 'hairs': R['hairs'][s], 'hairfit': hairfit}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
+    json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {}), 'feet': R.get('feet', 0), 'hairs': R['hairs'][s], 'hairfit': hairfit, 'bald': int(bool(ps(R.get('bald', 0))))}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
     p = K.export('%s/game_assets/chars/%s.glb' % (WS, name), objs, arm)
     print('[part] exported', p, os.path.getsize(p), 'hips', round(hip, 3), 'legs', sc['shin.L'], sc['foot.L'])
 def head_fit(Q0, Qf, G):

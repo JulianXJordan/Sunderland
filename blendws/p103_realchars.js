@@ -38,7 +38,8 @@ function rcNeed(k) {
 }
 // bone names arrive sanitised by GLTFLoader ('hand.L' -> 'handL')
 const RC_JN = { hips: 'hips', spine: 'spine', chest: 'chest', neck: 'neck', head: 'head', clavL: 'clav.L', uarmL: 'uarm.L', farmL: 'farm.L', handL: 'hand.L', clavR: 'clav.R', uarmR: 'uarm.R', farmR: 'farm.R', handR: 'hand.R', thighL: 'thigh.L', shinL: 'shin.L', footL: 'foot.L', thighR: 'thigh.R', shinR: 'shin.R', footR: 'foot.R' };
-const RC_PART = { highelf: 1, woodelf: 1, darkelf: 1, dwarf: 1, orc: 1, halfling: 1 };   // races drawn as base + race part
+const RC_PART = { highelf: 1, woodelf: 1, darkelf: 1, dwarf: 1, orc: 1, halfling: 1, tiefling: 1, dragonborn: 1, goliath: 1, gnome: 1, goblin: 1,
+  aasimar: 1, halfelf: 1, halforc: 1, duergar: 1, firbolg: 1 };   // batch 3: these also have legacy whole-body assets (RC_RACE); the part wins here (proof build)   // races drawn as base + race part
 const RC_B = ['hips', 'spine', 'chest', 'neck', 'head', 'clavL', 'uarmL', 'farmL', 'handL', 'clavR', 'uarmR', 'farmR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
 function rcPrep(kind, gl) {
   const root = gl.scene || gl.scenes[0];
@@ -80,6 +81,7 @@ const RC_HAIRMUL = [0.8, 0.82, 0.88, 0.45]; // [r, g, b mul, desaturate] // the 
 const RC_RACE = { halfelf: ['halfelf', 0], halforc: ['halforc', 0], dhampir: ['dhampir', 0], duergar: ['duergar', 0], aasimar: ['aasimar', 1], emberkin: ['emberkin', 0], firbolg: ['firbolg', 0], felinari: ['felinari', 0], saurian: ['saurian', 0], kobold: ['kobold', 0] };
 const RC_GLOW = { dhampir_m: 0.9, duergar_m: 1.0, aasimar_f: 0.8, emberkin_f: 1.0 };
 const RC_FIRE = { emberkin_f: 1 };
+const RC_PGLOW = { race_duergar: ['#ff7a2a', 0.7], race_aasimar: ['#ffd27a', 0.45] };   // race parts: glowing eyes (colour, strength)
 const RC_SKINMUL = { aasimar_f: [1.04, 0.98, 0.9] }; // warmer
 const RC_AUTH = { felinari_m: 1, saurian_m: 1, kobold_m: 1 }; // fur / scale skin: authored colours (the sheet), not the game's skin colour // ember-cracked skin and flame hair: authored colours, self-lit
 // races whose skin is canonical (sheet), not the game's colour: authored texture (texel median 'base') tinted to one of a few shades,
@@ -94,9 +96,22 @@ Object.assign(RC_SKIN, {
   race_darkelf: { base: RC_SB, pal: ['#7a7488', '#80788f', '#726e80', '#847c92'] },      // ash-grey to lilac
   race_highelf: { base: RC_SB, pal: ['#d0aa92', '#d4ae98', '#caa48c'] },                 // pale ivory (texel-relative: stays shaded, not porcelain)
   race_woodelf: { base: RC_SB, pal: ['#a8724e', '#b07a54', '#9c6a48', '#b48058'] },      // bronze
+  // batch 2 (race-sheet colours; Julian to confirm dragonborn: sheet bronze-olive vs the game's teal #3f8f7a)
+  race_tiefling: { base: RC_SB, pal: ['#6a2626', '#622222', '#722a2a', '#5c2020'] },     // infernal red (deep crimson on screen)
+  race_dragonborn: { base: RC_SB, pal: ['#7a6c46', '#726642', '#80704a', '#6c6040'] },   // bronze-olive scale
+  race_goliath: { base: RC_SB, pal: ['#8a94a6', '#828c9e', '#909aac', '#7c869a'] },      // stone grey (cool: the game's warm light browns a neutral grey)
+  race_gnome: { base: RC_SB, pal: ['#d6a28a', '#cf9a82', '#dca890'] },                   // ruddy fair
+  race_goblin: { base: RC_SB, pal: ['#8c9446', '#848c40', '#949a4c', '#7e8640'] },       // yellow-green
+  race_aasimar: { base: RC_SB, pal: ['#c0905e', '#b8885a', '#c89864'] },                 // sun-golden
+  race_halforc: { base: RC_SB, pal: ['#7c846a', '#747c62', '#828a70', '#6e765e'] },      // grey-green (lighter than orc)
+  race_duergar: { base: RC_SB, pal: ['#6a7082', '#62687a', '#727888', '#5c6274'] },      // slate
+  race_firbolg: { base: RC_SB, pal: ['#5a6a86', '#52627e', '#62708c', '#4e5c78'] },      // blue-grey
 });
 const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_darkelf: ['#ececf0', '#e4e4ea', '#f2f2f4'], race_woodelf: ['#2a2019', '#30241a', '#261c15'],
-  race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#3a1812', '#421c14', '#341610'], race_halfling: ['#2c2017', '#33251a', '#271c14'] };
+  race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#3a1812', '#421c14', '#341610'], race_halfling: ['#2c2017', '#33251a', '#271c14'],
+  race_tiefling: ['#0c0b0c', '#100e0f', '#0e0c0c'], race_gnome: ['#7a2c10', '#862f12', '#70280e'], race_goblin: ['#1e1912', '#241d15', '#1a1610'],
+  race_aasimar: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_halfelf: ['#2a1d14', '#33241a', '#3a2a1c'], race_halforc: ['#0e0e10', '#141312', '#100f10'],
+  race_duergar: ['#6a6a6e', '#5e5e62', '#747478'], race_firbolg: ['#3a3020', '#40361f', '#342c1c'] };
 const RC_HAIRFIX = Object.assign({ aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] }, RC_HAIRRACE);
 // ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
 const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
@@ -164,7 +179,7 @@ function rcNote(m, o) {
   if (!m || !o || m.shape !== 'humanoid') return;
   const look = o.look || (typeof RACE_LOOK !== 'undefined' && RACE_LOOK[o.rid]) || 'human';
   // body from o.sex (p104); a body with no asset yet (e.g. human_f) simply stays procedural, never the wrong sex
-  const sx = o.sex === 'f' ? 'f' : 'm', race = RC_RACE[o.rid];
+  const sx = o.sex === 'f' ? 'f' : 'm', race = RC_PART[o.rid] ? null : RC_RACE[o.rid];
   // candidates in order; the first one with a loaded asset is used (a race without an asset for this sex stays procedural,
   // except where RC_RACE lists the human body as a fallback)
   const part = RC_PART[o.rid] && !race ? 'race_' + o.rid + '_' + sx : null;   // shared base + a small race part (all-races plan)
@@ -232,7 +247,12 @@ function rcApplyPart(m, I, PL) {
     }
     if (nm === 'skin') S.skinMat = o.material;
   }
-  if (S.skinMat) for (const k of ['bare', 'feet']) if (base[k]) base[k].material = S.skinMat;   // the race skin (overlays included) on every skin mesh
+  if (S.skinMat) for (const k of ['bare', 'feet']) if (base[k]) base[k].material = S.skinMat;
+  if (S.skinMat) for (const o of skin) if (/^x_sk/.test(rcPiece(o))) o.material = S.skinMat;   // tails, goblin ears: the race skin
+  const PG = RC_PGLOW[S.part.replace(/_[mf]$/, '')];
+  if (PG) for (const o of skin) if (rcPiece(o) === 'eyes') { const k = 'pglow|' + S.part; let mm = RC_MATS.get(k); if (!mm) { mm = o.material.clone(); mm.emissive = new THREE.Color(PG[0]); mm.emissiveIntensity = PG[1]; RC_MATS.set(k, mm); } o.material = mm; }
+  for (const o of skin) if (rcPiece(o) === 'x_halo') { o.material = o.material.clone(); o.material.emissive = new THREE.Color(1, 0.85, 0.45); o.material.emissiveIntensity = 1.3; o.castShadow = false; }
+  if (rc.bald) for (const k of ['hair', 'hairc']) if (base[k]) { base[k].visible = false; base[k].userData.rcPart = 1; }   // bald races (no hairstyle file)   // the race skin (overlays included) on every skin mesh
   if (rc.feet && !S.coat && base.feet && base.skin) {   // barefoot in the plain set
     base.feet.visible = true; if (base.boots) base.boots.visible = false;
   }

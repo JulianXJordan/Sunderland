@@ -35,3 +35,31 @@ Batch 1 (base + parts): highelf, woodelf, darkelf, dwarf, orc, halfling x m/f.
     p103 rcApplyHair folds the fit into each hair mesh's bind matrix; hair files load before the realistic body shows.
   decals: overlay_skin(kinds): U07 freckles (wood elf), U05 claw scars (orc), shave (male elves/halfling). Halfling rounder face + softer build.
   hair tints darker/cooler (RC_HAIRRACE). Before shots: art/shots/b1_before ; after: art/shots/b2.
+
+2026-12-22 BATCH 2 (tiefling, dragonborn, goliath, gnome, goblin x m/f) -- built + packed, NOT merged
+  code: art/chars/extras.py (new): swept-tube extras rigid to one bone (sweep/bez), ram_horns, devil_tail (+spade), dragon_head (horns +
+        cheek frills), dragon_tail (+ridge spikes), goblin_ears, goggles (gnome), snout_field (dragon muzzle on r_skin, eyes kept clear),
+        ears_flat, bare_marks (r_bare = base bare arms with own cylindrical UVs + 256px pattern: 'tribal' goliath, 'scales' dragonborn).
+        Extras named r_x_sk_* take the instance skin material at runtime.
+  build_parts.py: RACES entries; 'amp' {target prefix: factor} (noses, ears, gnome head); per-sex marks/bald; overlays 'scales' (whole
+        atlas, 3D cell pattern + throat plates, half-size atlas), 'bald' (scalp -> skin median), 'tattoo' (goliath brow chevrons + eye
+        line); race skin copy drops the duplicate normal map (-50 KB; batch-1 parts still carry it -- rebuild them to save 50 KB each);
+        rc.json gains 'bald'. extras get head landmarks (eye, ear, head centre/radii).
+  p103 (my runtime copy): RC_PART + RC_SKIN palettes (tiefling crimson, dragonborn bronze-olive (sheet; game colour is teal #3f8f7a --
+        Julian to pick), goliath cool stone grey, gnome ruddy, goblin yellow-green), RC_HAIRRACE (tiefling black, gnome ginger, goblin
+        dark), x_sk_* -> skin material, rc.bald hides the fallback hair.
+  tools: preview.py (FACE_ANG / FACE_D env, new races, extras colours), refsil.py (reference GLB silhouettes; refs decoded to /tmp/refu
+        with unpack.mjs first), silsheet.py (black silhouette line-up with rc proportions + race height + hairstyles + hairfit).
+  sizes packed .glb / .glb.json: tiefling_m 171548/229401 (shave atlas), tiefling_f 70768/95010, dragonborn_m 225184/300926,
+        dragonborn_f 219556/293425, goliath_m 235944/315285, goliath_f 224768/300377, gnome_m 69396/93195, gnome_f 69488/93303,
+        goblin_m 161784/216363 (shave+bald atlas), goblin_f 66504/89323.
+  proofs: art/shots/b3/sheets/silhouettes_b2.png (front+side, m|f, human for scale); ref silhouettes art/shots/b3/ref/;
+        in-game shots art/shots/b3 (runbatch, OUT=art/shots/b3) -> sheets/rc_part_<race>.png.
+  known: gnome head only slightly larger than human (hairfit clamp 1.25); goggles mostly under the hair; dragonborn hands/feet human
+        shape (scaled skin only); tails rigid to hips (may clip legs in big strides); goliath arm marks are a band texture (no shoulder
+        tattoo across the bare chest seam).
+2026-12-22 BATCH 3 (aasimar, halfelf, halforc, duergar, firbolg) -- parts built + packed, proofs pending
+  extras.py: halo (aasimar, self-lit at runtime), firbolg_ears (broad drooping). p103: these rids bypass the legacy RC_RACE whole-body
+        assets when RC_PART lists them (proof build only -- Julian decides part vs legacy), RC_PGLOW eye glow (duergar orange, aasimar
+        gold), palettes + hair tints. Sizes (glb): aasimar 167440/66156, halfelf 164740/63368, halforc 173772/161504, duergar 166732/63344,
+        firbolg 66456/66472 (m/f).

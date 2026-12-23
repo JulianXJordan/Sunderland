@@ -8,7 +8,11 @@ except Exception: F = FS = ImageFont.load_default()
 H = 460
 DESC = {'highelf': 'High Elf: tall, long-lived scholars of the old star-magic', 'woodelf': 'Wood Elf: fleet foresters who read the wind like a map',
         'darkelf': 'Dark Elf: exiles of the deep gloom, patient and exact', 'dwarf': 'Dwarf: barrel-chested delvers who never forgive and never tire',
-        'orc': 'Orc: warband kin who measure a life in scars', 'halfling': 'Halfling: hearth-lovers with uncanny luck and big appetites'}
+        'orc': 'Orc: warband kin who measure a life in scars', 'halfling': 'Halfling: hearth-lovers with uncanny luck and big appetites',
+        'tiefling': 'Tiefling: horned, hot-blooded, and stared at everywhere they go', 'dragonborn': "Dragonborn: scaled warriors who carry a dragon's pride",
+        'goliath': 'Goliath: mountain giants who treat doorframes as suggestions', 'gnome': 'Gnome: tinkerers who treat magic as a very interesting machine',
+        'goblin': 'Goblin: small, loud, and very hard to pin down', 'aasimar': 'Aasimar: mortals touched by the heavens', 'halfelf': 'Half-Elf: two bloodlines, one road',
+        'halforc': 'Half-Orc: born between warband and town', 'duergar': 'Duergar: grey dwarves of the deepest halls', 'firbolg': 'Firbolg: gentle forest giants'}
 def shot(n, box=(0.16, 0.06, 0.84, 0.94)):
     p = os.path.join(SH, n + '.png')
     if not os.path.exists(p): im = Image.new('RGB', (260, H), (40, 40, 40)); ImageDraw.Draw(im).text((10, 10), 'missing', fill=(255, 80, 80), font=FS); return im
@@ -20,7 +24,7 @@ def row(title, ims, labels):
     for im, lb in zip(ims, labels): r.paste(im, (x, 36)); d.text((x + 4, 40 + H), lb, fill=(200, 200, 200), font=FS); x += im.width + 12
     return r
 FACE = (0.1, 0.0, 0.9, 0.8)
-REFN = {'highelf': 'High_Elf', 'woodelf': 'Wood_Elf', 'darkelf': 'Dark_Elf', 'dwarf': 'Dwarf', 'orc': 'Orc', 'halfling': 'Halfling'}
+REFN = {'highelf': 'High_Elf', 'woodelf': 'Wood_Elf', 'darkelf': 'Dark_Elf', 'dwarf': 'Dwarf', 'orc': 'Orc', 'halfling': 'Halfling', 'tiefling': 'Tiefling', 'dragonborn': 'Dragonborn', 'goliath': 'Goliath', 'gnome': 'Gnome', 'goblin': 'Goblin', 'aasimar': 'Aasimar', 'halfelf': 'Half-Elf', 'halforc': 'Half-Orc', 'duergar': 'Duergar', 'firbolg': 'Firbolg'}
 def ref(race, sx, k):
     # turnaround sheet (1920x1080): front, side, back, 3/4 portrait from left to right
     p = '/home/claude/blendws/refs/races/%s_%s.webp' % (REFN.get(race, race), sx)
