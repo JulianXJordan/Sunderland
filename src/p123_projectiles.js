@@ -1,13 +1,14 @@
 // =============================== Addendum 5 (steps 1–3): the projectile recipe — PATTERN × BEHAVIOUR × PAYLOAD; caps; Band I types ===============================
 // §7.1 record fields: beh, pay, pat, chargeTier, parent, leg, stuck — data on the flat record in G.proj
 // §1.3 canon favourites are the null rows: bolt = single/straight/direct, volley = fan/straight/direct, orb = single/ballistic(1.5)/burst, tome = single/homing/direct
+const PRJ_PASS = { pierce: 1, wave: 1, hover: 1, return: 1 };
 const PRJ_CAP_TEAM = 128, PRJ_CAP_ALL = 256, PRJ_RES_CAST = 48;
 const PRJ_BAND1 = { pat: ['single', 'fan', 'radial'], beh: ['straight', 'pierce', 'ballistic', 'wave'], pay: ['direct', 'burst'] };
 const PRJ_NAMES = { scatter: 'bursts into a cone of pellets that weaken past 12 m', wave: 'rolls along the ground as a wave that cannot touch the airborne', nova: 'flies outward as a ring of shards with gaps to stand in', lob_air: 'is lobbed high and bursts in the air above its mark', lob_prox: 'is lobbed and bursts when a foe comes within 2 m', lob_imp: 'is lobbed in a heavy arc and bursts on impact', pierce: 'passes through up to six foes, each taking less' };
 // ---- generation (§7.4): new worlds roll a recipe for projectile shapes; canon worlds keep the canon rows ----
 function prjRoll(sk) {
   if (!sk || G.canonWorld) return null;
-  const h = hashStr(String(sk.seed !== undefined ? sk.seed : sk.name) + '|prj|v1'), r = h % 100, r2 = (h >> 8) % 100;
+  const h = hashStr(String(sk.id || (sk.seed !== undefined ? sk.seed : sk.name)) + '|prj|v1'), r = h % 100, r2 = (h >> 8) % 100;
   if (sk.shape === 'bolt') {
     if (r < 40) return null; // the reference recipe stays common
     if (r < 58) return { id: 'scatter', pat: 'fan', beh: 'straight', pay: 'direct', n: 5, spread: 0.2 + (r2 % 23) / 100 };
@@ -52,7 +53,7 @@ function prjSpawn(c, origin, dir, o) {
   if (o.fuse) { p.fuse = o.fuse; p.ft = o.ft || 0.7; }
   if (o.falloffKnee) p.knee = o.falloffKnee;
   if (o.w) p.rad = o.w;
-  p.managed = p.beh === 'pierce' || p.beh === 'wave' || !!p.fuse || !!p.knee || p.pat === 'radial';
+  p.managed = p.beh !== 'straight' && p.beh !== 'ballistic' || !!p.fuse || !!p.knee || p.pat === 'radial' || p.pay !== 'direct' && p.pay !== 'burst';
   return p;
 }
 let PRJ_RAW = null;
@@ -102,7 +103,7 @@ function updateManaged(p, dt) {
   p.trail -= dt; if (p.trail <= 0) { p.trail = p.beh === 'wave' ? 0.04 : 0.05; fxBurst({ x: p.x, y: p.y, z: p.z }, elHex(p.el), p.beh === 'wave' ? 2 : 1, 1); }
   let dead = p.life <= 0;
   const gy = groundY(p.x, p.z);
-  if (p.beh !== 'wave' && p.y < gy + 0.1) dead = true;
+  if (p.beh !== 'wave' && p.beh !== 'hover' && p.y < gy + 0.1) dead = true;
   if (G.inArena && Math.hypot(p.x, p.z) > (G.arena ? G.arena.r : ARENA_R) + 8) dead = true;
   // fuses: airburst on a timer, proximity within 2 m
   if (!dead && p.fuse === 'air') { p.ft -= dt; if (p.ft <= 0) { prjBurst(p); prjKill(p); return; } }
@@ -118,7 +119,7 @@ function updateManaged(p, dt) {
         if (t === G.P && G.P.inv > 0) continue;
         prjResolve(p, t);
         if (p.beh === 'pierce' && p.hit.size >= 6) { dead = true; break; }
-        if (p.beh !== 'pierce' && p.beh !== 'wave') { dead = true; break; }
+        if (!PRJ_PASS[p.beh]) { dead = true; break; }
       }
     }
   } else if (p.aoe) prjBurst(p);

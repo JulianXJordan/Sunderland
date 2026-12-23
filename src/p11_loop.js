@@ -90,7 +90,7 @@ function updatePlayer(dt) {
   const wantGuard = (G.mouse.r || K.KeyK || G.tGuard) && P.stam > 3 && !stunned;
   if (wantGuard && !P.guard) P.perfect = 0.22;
   P.guard = !!wantGuard;
-  let speed = 6.2 * P.spd * (P.buffs.slow > 0 ? 0.55 : 1) * (G.state === 'explore' && hasLaw('roads') ? 1.15 : 1);
+  let speed = 6.2 * P.spd * (P.buffs.slow > 0 ? 0.55 : 1) * (G.state === 'explore' && hasLaw('roads') ? 1.15 : 1) * (G._chg ? 0.7 : 1);
   P.sprint = false;
   const joySprint = J && J.m > 0.97 && G.state === 'explore';
   if ((K.ShiftLeft || joySprint) && len > 0 && P.stam > 2 && !P.guard && iz >= 0 && !stunned) { speed *= 1.55; P.stam -= 13 * dt; P.stamLock = 0.5; P.sprint = true; }

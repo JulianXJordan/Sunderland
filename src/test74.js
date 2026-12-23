@@ -15,8 +15,8 @@ chk(X.prjRoll({ shape: 'volley', seed: 3 }) === null && X.prjRoll({ shape: 'zone
 const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
 G.P.maxHp = G.P.hp = 1e7; G.P.inv = 1e9;
 const foes = G.enemies.filter((e) => !e.dead); for (const e of foes) { e.maxHp = e.hp = 1e6; e.inert = true; }
-const base = { shape: 'bolt', el: 'fire', power: 2, mods: [], name: 'Test Bolt', seed: 1, tier: 1 };
-const mk = (R) => Object.assign({}, base, { prj: R });
+const base = { shape: 'bolt', el: 'fire', power: 2, mods: [], name: 'Test Bolt', seed: 1, tier: 1, _prjForce: 'none' };
+const mk = (R) => Object.assign({}, base, { _prjForce: R });
 const cast = (sk) => { const n0 = G.proj.length; X.castSkill(G.P, sk, { x: 1, y: 0, z: 0 }, null); return G.proj.slice(n0); };
 // canon bolt reference
 const ref = cast(base); chk(ref.length === 1 && !ref[0].managed && ref[0].beh === 'straight' && ref[0].pay === 'direct', 'the canon bolt is single/straight/direct and unmanaged'); const U = ref[0].mult;
@@ -33,7 +33,7 @@ const t = foes[0]; t.pos.set(wv.x + 4, 0, wv.z); const fy = foes[1] || null;
 const h0 = t.hp; for (let i = 0; i < 20; i++) X.updateProj(0.02); chk(t.hp < h0, 'the wave hits a grounded foe');
 if (fy) { const w2 = cast(mk({ id: 'wave', pat: 'single', beh: 'wave', pay: 'direct', w: 1.5 }))[0]; fy.pos.set(w2.x + 4, 0, w2.z); fy.buffs.fly = 5; const f0 = fy.hp; for (let i = 0; i < 30; i++) X.updateProj(0.02); chk(fy.hp === f0, 'the wave cannot touch a flying foe'); fy.buffs.fly = 0; }
 // airburst fuse
-const lob = cast(Object.assign({}, base, { shape: 'orb', prj: { id: 'lob_air', pat: 'single', beh: 'ballistic', pay: 'burst', grav: 4, fuse: 'air', ft: 0.5 } }))[0];
+const lob = cast(Object.assign({}, base, { shape: 'orb', _prjForce: { id: 'lob_air', pat: 'single', beh: 'ballistic', pay: 'burst', grav: 4, fuse: 'air', ft: 0.5 } }))[0];
 chk(lob && lob.fuse === 'air' && lob.grav === 4, 'lobbed arc with an airburst fuse');
 for (let i = 0; i < 20; i++) X.updateProj(0.02); chk(!G.proj.includes(lob), 'the airburst detonates on its fuse');
 // pierce falloff (new worlds)
