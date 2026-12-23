@@ -134,3 +134,4 @@ ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh 
   emissive 1.6 (now only the fissures read bright), fey wings faint self-light.
   renders: /tmp/polish.sh (log /tmp/polish.log): b6 all, b3 dragonborn, b5 emberkin shardborn fey undine dhampir, b4 aasimar duergar
   firbolg halfelf. Open decisions untouched.
+2026-12-23 polish: b6 re-proofed (beastkin felinari kobold minotaur saurian) -> art/shots/b6/sheets.

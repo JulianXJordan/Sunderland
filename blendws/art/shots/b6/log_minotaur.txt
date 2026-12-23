@@ -2,13 +2,13 @@ error: Failed to load resource: net::ERR_FAILED
 error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
 error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
 error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
-warning: [.WebGL-0xb6400355400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning: [.WebGL-0xb6400355400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning: [.WebGL-0xb6400355400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
-warning: [.WebGL-0xb6400355400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning: [.WebGL-0x28d40036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x28d40036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x28d40036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x28d40036e000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
 error: THREE.BufferGeometry.computeBoundingSphere(): Computed radius is NaN. The "position" attribute is likely to have NaN values. En
-log: GLB ready p_deadtree,k_set,ka_misc,w_set_a,w_set_b,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,h_set,c_dragon,c_eyehand,ka_head,ka_torso,ka_limb,kr_set,c_stag,f_set,c_spider,c_ooze,boar,c_wolf,c_serpent,c_kraken,c_skeleton,c_eyeball in 37960ms (main-thread 59ms) {"p_deadtree":[3,7876],"k_set":[4,5],"ka_misc":[2,3],"w_set_a":[1,7738],"w_set_b":[1,6012],"b_set":[1,3956],"m_heads":[1,4148],"c_avian":[4,3247],"x_set":[2,3915],"t_set":[1,4349],"c_bear":[2,4348],"s_set":[1,3715],"h_set":[3,3625],"c_dragon":[3,3625],"c_eyehand":[1,2688],"ka_head":[6,7],"ka_torso":[6,7],"ka_limb":[3,6],"kr_set":[1,2],"c_stag":[1,3057],"f_set":[1,3056],"c_spider":[1,2198],"c_ooze":[1,2162],"boar":[1,2162],"c_wolf":[1,2196],"c_serpent":[1,2358],"c_kraken":[1,2358],"c_skeleton":[3,2262],"c_eyeball":[2,1980]}
+log: GLB ready p_deadtree,k_set,ka_misc,w_set_a,w_set_b,b_set,m_heads,c_avian,x_set,t_set,c_bear,s_set,h_set,c_dragon,c_eyehand,c_stag,ka_head,ka_torso,ka_limb,kr_set,f_set,c_spider,c_ooze,boar,c_wolf,c_serpent,c_skeleton,c_kraken,c_eyeball in 39528ms (main-thread 81ms) {"p_deadtree":[6,5977],"k_set":[8,9],"ka_misc":[2,4],"w_set_a":[2,8517],"w_set_b":[1,8431],"b_set":[1,3497],"m_heads":[1,4052],"c_avian":[8,4251],"x_set":[4,3889],"t_set":[2,3899],"c_bear":[2,4795],"s_set":[3,3935],"h_set":[1,3234],"c_dragon":[3,4135],"c_eyehand":[3,2625],"c_stag":[2,3075],"ka_head":[4,6],"ka_torso":[5,7],"ka_limb":[6,10],"kr_set":[1,2],"f_set":[1,3121],"c_spider":[1,2796],"c_ooze":[1,2689],"boar":[1,2222],"c_wolf":[1,2219],"c_serpent":[1,2331],"c_skeleton":[5,2552],"c_kraken":[2,2557],"c_eyeball":[4,2920]}
 log: RCX start {"st":"ready","town":"0,0"}
 log: RCX sheet {"rid":"minotaur","sex":"m","view":0,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
 log: RCX sheet {"rid":"minotaur","sex":"m","view":1,"tod":0.42,"on":true,"rc":true,"kind":"base_m","err":"","mats":[],"hair":"#4a3222"}
