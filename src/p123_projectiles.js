@@ -81,7 +81,7 @@ const BEH = {
   ballistic(p, dt) { p.vy -= p.grav * dt; },
   wave(p, dt) { const gy = groundY(p.x, p.z); p.y = gy + 0.3; p.vy = 0; },
 };
-function prjBudget(p) { const C = p.cast; if (!C) return true; const k = '_res' + C; G[k] = (G[k] || 0) + 1; if (G[k] > PRJ_RES_CAST) { try { fxBurst({ x: p.x, y: p.y, z: p.z }, 0xffffff, 2, 1); } catch (e) {} return false; } return true; }
+function prjBudget(p) { const C = p.cast; if (!C) return true; const B = G._prjRes || (G._prjRes = {}); B[C] = (B[C] || 0) + 1; if (B[C] > PRJ_RES_CAST) { try { fxBurst({ x: p.x, y: p.y, z: p.z }, 0xffffff, 2, 1); } catch (e) {} return false; } return true; }
 function prjResolve(p, t) {
   if (!prjBudget(p)) return;
   const L = Math.hypot(p.vx, p.vz) || 1;
@@ -139,5 +139,5 @@ function updateManaged(p, dt) {
   };
   // per-cast bookkeeping is cleared between fights
   const ba = beginArena;
-  beginArena = function (keep) { ba(keep); if (keep !== true) { G._novaHits = new Map(); for (const k in G) if (k.indexOf('_res') === 0) delete G[k]; } };
+  beginArena = function (keep) { ba(keep); if (keep !== true) { G._novaHits = new Map(); G._prjRes = {}; } };
 }

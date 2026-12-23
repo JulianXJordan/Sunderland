@@ -1,7 +1,7 @@
 // =============================== Addendum 5 step 4: Band II — homing, ricochet, boomerang, barrier fan, chain shot, trail-layer, scatter to 9, and charge ===============================
 // a skill's band comes from its place in the kit, so its recipe is stable across saves: slots 1–3 at tier 1 are Band I,
 // slot 4 and second-tier evolutions Band II, tier 3+ Band III (§3.4: gating by generation, not lock-out)
-function skillBand(sk) { if (!sk) return 1; const t = sk.tier || 1; return t >= 3 ? 3 : (t >= 2 || sk.slot === 4) ? 2 : 1; }
+function skillBand(sk) { if (!sk) return 1; if (sk._bandOverride) return sk._bandOverride; const t = sk.tier || 1; return t >= 3 ? 3 : (t >= 2 || sk.slot === 4) ? 2 : 1; }
 const PRJ_CACHE = new Map();
 function prjOf(sk) {
   if (sk && sk._prjForce && !G.canonWorld) return sk._prjForce === 'none' ? null : sk._prjForce;
