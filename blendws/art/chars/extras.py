@@ -129,7 +129,7 @@ def snout_field(H, L=0.085, narrow=0.32, lift=0.014):
         top = np.where(np.abs(x) < 0.02, 0.02, -0.02)   # the nose ridge rises to the brow; the eyes stay clear at the sides
         band = np.clip((top - dz) / 0.03, 0, 1) * np.clip((dz + 0.125) / 0.04, 0, 1)
         de = np.minimum(np.hypot(x - ex, dz), np.hypot(x + ex, dz)); band *= np.clip((de - 0.02) / 0.02, 0, 1)   # eyes and lids untouched
-        g = fy * band; Wn = W.copy()
+        g = fy * band; Wn = W.copy(); f.g = g
         Wn[:, 1] += L * g; Wn[:, 0] *= 1 - narrow * g * fy; Wn[:, 2] += lift * g * np.clip((dz + 0.04) / 0.04, -1, 1)   # muzzle out, tapering, flat top
         return Wn
     return f
@@ -164,8 +164,8 @@ def bare_marks(o, kind, sk_rgb, size=256):
     elif kind in ('cracks', 'facets'):   # voronoi cells in UV space: emberkin glowing fissures / shardborn bright facet edges
         rng = np.random.default_rng(3); pts = rng.uniform(0, 1, (220, 2)); from scipy.spatial import cKDTree as KD
         Q = np.stack([xx.ravel(), yy.ravel()], 1); allp = np.concatenate([pts + [dx, 0] for dx in (-1, 0, 1)]); d, i = KD(allp).query(Q, k=2)
-        e = np.clip(1 - (d[:, 1] - d[:, 0]) / 0.008, 0, 1).reshape(size, size); var = rng.uniform(0.85, 1.12, len(allp))[i[:, 0]].reshape(size, size)
-        if kind == 'cracks': img = np.array([0.16, 0.12, 0.11]) * var[..., None] * (1 - e[..., None]) + np.array([1.0, 0.42, 0.08]) * e[..., None]
+        e = np.clip(1 - (d[:, 1] - d[:, 0]) / (0.004 if kind == 'cracks' else 0.008), 0, 1) * (((i[:, 0] + i[:, 1]) % 3 == 0) if kind == 'cracks' else 1); e = e.reshape(size, size); var = rng.uniform(0.85, 1.12, len(allp))[i[:, 0]].reshape(size, size)
+        if kind == 'cracks': img = np.array([0.07, 0.055, 0.05]) * var[..., None] * (1 - e[..., None]) + np.array([1.0, 0.42, 0.08]) * e[..., None]
         else: img = np.clip(img * (var[..., None] ** 3) * (1 + 0.5 * e[..., None]), 0, 1)
     elif kind in ('fur', 'spots'):
         rng = np.random.default_rng(4); n = rng.normal(0, 1, (size, size)); from scipy.ndimage import gaussian_filter
@@ -203,7 +203,7 @@ def _alpha(name, rgb, a, rough=0.3):
     return m
 def fey_wings(G, groups, k=1.0):
     """four dragonfly wings from the shoulder blades (rigid to the chest), thin translucent panels"""
-    mt = _alpha('m_wing', (0.78, 0.82, 0.95), 0.38); c = np.array(G['chest']); o = []
+    mt = _alpha('m_wing', (0.62, 0.7, 0.98), 0.62); c = np.array(G['chest']); o = []
     for sx in (-1, 1):
         for j, (ang, ln, wd) in enumerate(((0.55, 0.62, 0.13), (-0.35, 0.48, 0.1))):
             b = c + np.array([sx * 0.05, -0.13, 0.2 - 0.08 * j]); d = np.array([sx * math.cos(ang) * 0.75, -0.35, math.sin(ang)]); d /= np.linalg.norm(d)
@@ -231,7 +231,7 @@ def flames(H, groups, k=1.0):
     return o
 def crystals(G, H, groups, k=1.0):
     """shardborn: faceted crystal clusters -- a crown on the head, spurs on the shoulders, forearms and shins (rigid to those bones)"""
-    mt = plain('m_crystal', (0.62, 0.7, 0.98), 0.12); rng = np.random.default_rng(9); o = []; e = H['eye']
+    mt = plain('m_crystal', (0.36, 0.48, 0.95), 0.12); rng = np.random.default_rng(9); o = []; e = H['eye']
     def shard(nm, base, d, ln, w, bone):
         d = d / np.linalg.norm(d); P = [base, base + d * ln * 0.55, base + d * ln]
         o.append(sweep(nm, P, [w, w * 0.8, 0.0008], seg=4, roll=rng.uniform(0, 1), mat=mt, groups=groups, bone=bone))
@@ -260,8 +260,8 @@ def _ears_up(H, groups, k, ln, wd, tilt, name='r_x_sk_ear'):
         t = np.linspace(0, 1, 8); P = [b + d * ln * k * u for u in t]
         o.append(sweep(name + ('L' if sx < 0 else 'R'), P, (wd * (1 - t) ** 0.9 + 0.002) * k, np.full(8, 0.008 * k) * (1 - 0.6 * t), seg=6, roll=0.0, groups=groups))
     return o
-def wolf_ears(H, groups, k=1.0): return _ears_up(H, groups, k, 0.115, 0.048, 0.3)
-def cat_ears(H, groups, k=1.0): return _ears_up(H, groups, k, 0.085, 0.042, 0.42)
+def wolf_ears(H, groups, k=1.0): return _ears_up(H, groups, k, 0.15, 0.06, 0.3)
+def cat_ears(H, groups, k=1.0): return _ears_up(H, groups, k, 0.11, 0.055, 0.42)
 def bull_horns(H, groups, k=1.0):
     mt = plain('m_bhorn', (0.8, 0.74, 0.62), 0.45); o = []; e = H['eye']
     for sx in (-1, 1):
@@ -270,7 +270,7 @@ def bull_horns(H, groups, k=1.0):
         r = 0.03 * k * (1 - 0.92 * np.linspace(0, 1, 16)); o.append(sweep('r_x_horn' + ('L' if sx < 0 else 'R'), P, r, seg=8, mat=mt, groups=groups))
     return o
 def nose_ring(H, groups, k=1.0):
-    m = H['mouth']; c = np.array([0, m[1] + 0.1, m[2] + 0.0]); n = 16; R = 0.016
+    m = H['mouth']; c = np.array([0, m[1] + 0.135, m[2] + 0.004]); n = 16; R = 0.018
     P = [c + np.array([R * math.sin(a), 0.004 * math.cos(a), -R * math.cos(a) + R * 0.3]) for a in np.linspace(0, 2 * math.pi, n)]
     return [sweep('r_x_ring', P, np.full(n, 0.0025), seg=5, mat=plain('m_brass', (0.55, 0.38, 0.16), 0.35), groups=groups)]
 def _tail(G, groups, name, pts, r0, rend=0.1, ry=None, seg=8):
@@ -294,3 +294,19 @@ def lizard_crest(H, groups, k=1.0):
         o.append(sweep('r_x_crest%d' % i, [b, b + np.array([0, -h * 0.4, h * 0.6]), b + np.array([0, -h * 0.9, h])], [0.012 * k, 0.006 * k, 0.001], [0.003, 0.002, 0.001], seg=5, mat=mt, groups=groups))
     return o
 def kobold_head(H, groups, k=1.0): return dragon_head(H, groups, k * 0.75)
+def smooth_region(o, w, iters=14, keep_eyes=None):
+    """Laplacian smoothing of a mesh region (weights w in 0..1) applied equally to every shape key: erases the human lips, brows and
+    nose detail left on a pushed-out muzzle so it reads as one smooth snout"""
+    me = o.data; n = len(me.vertices); E = np.array([e.vertices[:] for e in me.edges]); deg = np.bincount(E.ravel(), minlength=n).astype(np.float32)
+    kb = me.shape_keys.key_blocks; B = np.empty(n * 3, np.float32); kb[0].data.foreach_get('co', B); B = B.reshape(-1, 3); S = B.copy()
+    bnd = np.zeros(n, bool)
+    import bmesh as _bm
+    bm = _bm.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table(); bnd[[v.index for v in bm.verts if v.is_boundary]] = True; bm.free()
+    a = (np.clip(w, 0, 1) * ~bnd)[:, None] * 0.6
+    for _ in range(iters):
+        acc = np.zeros_like(S); np.add.at(acc, E[:, 0], S[E[:, 1]]); np.add.at(acc, E[:, 1], S[E[:, 0]])
+        S = S + a * (acc / np.maximum(deg, 1)[:, None] - S)
+    D = S - B
+    for k in kb:
+        c = np.empty(n * 3, np.float32); k.data.foreach_get('co', c); k.data.foreach_set('co', (c.reshape(-1, 3) + D).ravel())
+    me.update()

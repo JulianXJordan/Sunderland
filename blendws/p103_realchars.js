@@ -73,7 +73,7 @@ function rcPrep(kind, gl) {
   L.rc = RC.meta[kind] || null;   // race proportions + default build (from the .glb.json wrapper)
   return L;
 }
-function rcHair(S) { const f = RC_HAIRFIX[S.kind] || (S.part && RC_HAIRFIX[S.part.replace(/_[mf]$/, '')]); return f ? f[(S.h >>> 7) % f.length] : S.hair; }
+function rcHair(S) { const f = RC_HAIRFIX[S.kind] || (S.part && (RC_HAIRFIX[S.part] || RC_HAIRFIX[S.part.replace(/_[mf]$/, '')])); return f ? f[(S.h >>> 7) % f.length] : S.hair; }
 function rcPiece(o) { let p = o; while (p && !/^[hmsr]_/.test(p.name)) p = p.parent; return p ? p.name.slice(2) : ''; }
 // ----- tints (texel medians of the baked atlases, so a tint of ratio 1 reproduces the authored look) -----
 const RC_BASE = { belt: [0.3, 0.22, 0.15], skin: [0.8, 0.596, 0.478], hair: [0.604, 0.565, 0.533], shirt: [0.714, 0.659, 0.553], pants: [0.533, 0.514, 0.486], hide: [0.3, 0.3, 0.3], hairc: [0.6, 0.56, 0.52] }; // hide: brightness only (the authored dark mauve-brown of the sheet is kept)
@@ -84,7 +84,7 @@ const RC_RACE = { halfelf: ['halfelf', 0], halforc: ['halforc', 0], dhampir: ['d
 const RC_GLOW = { dhampir_m: 0.9, duergar_m: 1.0, aasimar_f: 0.8, emberkin_f: 1.0 };
 const RC_FIRE = { emberkin_f: 1 };
 const RC_PGLOW = { race_kobold: ['#ffd030', 0.5], race_saurian: ['#e0d040', 0.4], race_felinari: ['#ffb030', 0.35], race_duergar: ['#ff7a2a', 0.7], race_aasimar: ['#ffd27a', 0.45], race_dhampir: ['#ff2020', 0.6], race_revenant: ['#9ad0ff', 0.6], race_emberkin: ['#ff9a2a', 0.9], race_shardborn: ['#b070ff', 0.7] };
-const RC_PEMIS = { race_emberkin: 0.9 };   // race skin texture self-lit (emberkin fissures)   // race parts: glowing eyes (colour, strength)
+const RC_PEMIS = { race_emberkin: 1.6 };   // race skin texture self-lit (emberkin fissures)   // race parts: glowing eyes (colour, strength)
 const RC_SKINMUL = { aasimar_f: [1.04, 0.98, 0.9] }; // warmer
 const RC_AUTH = { felinari_m: 1, saurian_m: 1, kobold_m: 1 }; // fur / scale skin: authored colours (the sheet), not the game's skin colour // ember-cracked skin and flame hair: authored colours, self-lit
 // races whose skin is canonical (sheet), not the game's colour: authored texture (texel median 'base') tinted to one of a few shades,
@@ -105,19 +105,19 @@ Object.assign(RC_SKIN, {
   race_goliath: { base: RC_SB, pal: ['#666e7e', '#5e6676', '#6e7686', '#586072'] },      // stone grey (cool: the game's warm light browns a neutral grey)
   race_gnome: { base: RC_SB, pal: ['#d6a28a', '#cf9a82', '#dca890'] },                   // ruddy fair
   race_goblin: { base: RC_SB, pal: ['#8c9446', '#848c40', '#949a4c', '#7e8640'] },       // yellow-green
-  race_aasimar: { base: RC_SB, pal: ['#c0905e', '#b8885a', '#c89864'] },                 // sun-golden
+  race_aasimar: { base: RC_SB, pal: ['#b07a40', '#a87238', '#b88248'] },                 // sun-golden
   race_halforc: { base: RC_SB, pal: ['#7c846a', '#747c62', '#828a70', '#6e765e'] },      // grey-green (lighter than orc)
-  race_duergar: { base: RC_SB, pal: ['#6a7082', '#62687a', '#727888', '#5c6274'] },      // slate
-  race_firbolg: { base: RC_SB, pal: ['#5a6a86', '#52627e', '#62708c', '#4e5c78'] },      // blue-grey
+  race_duergar: { base: RC_SB, pal: ['#6c6c6c', '#646464', '#727272', '#5e5e60'] },      // slate grey (neutral: the light adds the blue)
+  race_firbolg: { base: RC_SB, pal: ['#5c6670', '#545e68', '#626c76', '#505a64'] },      // blue-grey (less lilac)
   race_fey: { base: RC_SB, pal: ['#b8a0c0', '#b098bc', '#c0a8c8'] },                     // lilac
   race_dhampir: { base: RC_SB, pal: ['#c4b8bc', '#bcb0b6', '#ccc0c4'] },                 // bloodless pale
   race_revenant: { base: RC_SB, pal: ['#8a9088', '#828a82', '#90948c'] },                // grave grey
   race_emberkin: { base: RC_SB, pal: ['#cc987a'] },                                      // authored charcoal + fissures (untinted)
   race_undine: { base: RC_SB, pal: ['#4a8a8a', '#448484', '#509090', '#3e7c80'] },       // sea teal
-  race_shardborn: { base: RC_SB, pal: ['#a8b4e0', '#a0acd8', '#b0bce8'] },               // crystal blue
+  race_shardborn: { base: RC_SB, pal: ['#6c80c8', '#6478c0', '#7488d0'] },               // crystal blue
   race_beastkin: { base: RC_SB, pal: ['#5c5650', '#66605a', '#544e48', '#6e6052'] },     // wolf grey / brown pelts
-  race_felinari: { base: RC_SB, pal: ['#c49a62', '#bc925a', '#cca26a'] },               // tawny (spots in the texture)
-  race_kobold: { base: RC_SB, pal: ['#a24a30', '#9a442c', '#aa5236'] },                  // brick red scale
+  race_felinari: { base: RC_SB, pal: ['#ac8450', '#a47c4a', '#b48c58'] },               // tawny (spots in the texture)
+  race_kobold: { base: RC_SB, pal: ['#844a3c', '#7c4436', '#8c5042'] },                  // brick red scale
   race_minotaur: { base: RC_SB, pal: ['#4a3a30', '#42342c', '#524036'] },                // dark bull brown
   race_saurian: { base: RC_SB, pal: ['#6a7444', '#626c40', '#727c4a'] },                 // marsh olive scale
 });
@@ -125,8 +125,8 @@ const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_dark
   race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#3a1812', '#421c14', '#341610'], race_halfling: ['#2c2017', '#33251a', '#271c14'],
   race_tiefling: ['#0c0b0c', '#100e0f', '#0e0c0c'], race_gnome: ['#4a2210', '#522612', '#441e0e'], race_goblin: ['#1e1912', '#241d15', '#1a1610'],
   race_aasimar: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_halfelf: ['#2a1d14', '#33241a', '#3a2a1c'], race_halforc: ['#0e0e10', '#141312', '#100f10'],
-  race_duergar: ['#6a6a6e', '#5e5e62', '#747478'], race_firbolg: ['#3a3020', '#40361f', '#342c1c'],
-  race_fey: ['#d8b0d8', '#e0b8e0', '#ccaad4'], race_dhampir: ['#0c0b0c', '#d8d8dc', '#101012'], race_revenant: ['#5a5a50', '#62625a', '#504e48'], race_undine: ['#1c4a48', '#204e3a', '#1a3a4a'] };
+  race_duergar: ['#6a6a6e', '#5e5e62', '#747478'], race_firbolg: ['#24221a', '#282618', '#201e16'],
+  race_fey: ['#d8b0d8', '#e0b8e0', '#ccaad4'], race_dhampir: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_dhampir_m: ['#0c0b0c', '#101012', '#0e0c0e'], race_revenant: ['#5a5a50', '#62625a', '#504e48'], race_undine: ['#24403e', '#283c36', '#223642'] };
 const RC_HAIRFIX = Object.assign({ aasimar_f: ['#e0e0e8', '#ececf0', '#d6d8e0'], firbolg_m: ['#7a5a32', '#86643a', '#6e5230'] }, RC_HAIRRACE);
 // ----- armour sets (class-sheet standard): which set pieces a humanoid wears, from its gear slots (t 0..3 + item name)
 const RC_SETS_ON = false; // armour sets ship in the next report (set_plate/set_mail); off until then
@@ -272,7 +272,7 @@ function rcApplyPart(m, I, PL) {
   if (PG) for (const o of skin) if (rcPiece(o) === 'eyes') { const k = 'pglow|' + S.part; let mm = RC_MATS.get(k); if (!mm) { mm = o.material.clone(); mm.emissive = new THREE.Color(PG[0]); mm.emissiveIntensity = PG[1]; RC_MATS.set(k, mm); } o.material = mm; }
   for (const o of skin) if (/^x_flame/.test(rcPiece(o))) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(1, 0.5, 0.1); o.material.emissiveIntensity = 1.4; o.castShadow = false; }
   for (const o of skin) if (/^x_cr_/.test(rcPiece(o))) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(0.45, 0.4, 0.9); o.material.emissiveIntensity = 0.35; }
-  for (const o of skin) if (/^x_wing/.test(rcPiece(o))) { o.material.depthWrite = false; o.castShadow = false; }
+  for (const o of skin) if (/^x_wing/.test(rcPiece(o))) { o.material = o.material.clone(); o.material.depthWrite = false; o.material.emissive = new THREE.Color(0.35, 0.4, 0.6); o.material.emissiveIntensity = 0.5; o.castShadow = false; }
   for (const o of skin) if (rcPiece(o) === 'x_halo') { o.material = o.material.clone(); o.material.emissive = new THREE.Color(1, 0.85, 0.45); o.material.emissiveIntensity = 1.3; o.castShadow = false; }
   if (rc.bald) for (const k of ['hair', 'hairc']) if (base[k]) { base[k].visible = false; base[k].userData.rcPart = 1; }   // bald races (no hairstyle file)   // the race skin (overlays included) on every skin mesh
   if (rc.feet && !S.coat && base.feet && base.skin) {   // barefoot in the plain set

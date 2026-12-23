@@ -13,7 +13,7 @@ K.reset()
 def imp(p):
     before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=p); return [o for o in bpy.data.objects if o not in before]
 _s = '%s/game_assets/chars/base_%s.glb' % (WS, s); A = imp(_s if b'EXT_meshopt' not in open(_s, 'rb').read(4096) else '%s/art/build/src/base_%s.glb' % (WS, s))
-B = sum([imp('%s/game_assets/chars/%s.glb' % (WS, h)) for h in HAIRS], []) if HAIRS else imp('%s/game_assets/chars/race_%s.glb' % (WS, n))
+B = sum([imp('%s/game_assets/chars/%s.glb' % (WS, h)) for h in HAIRS], []) if HAIRS else imp('%s/art/build/src/race_%s.glb' % (WS, n))
 def piece(o):
     p = o
     while p and not p.name[:2] in ('h_', 'r_'): p = p.parent
@@ -46,6 +46,7 @@ for o in A + B:
             for nd in m.node_tree.nodes:
                 if nd.type == 'TEX_IMAGE' and nd.image and 'race_hair' in nd.image.name: img = nd.image
     if nm.startswith('r_x_ring'): continue
+    SKIN.setdefault(rid, (0.5, 0.45, 0.4)); HAIR.setdefault(rid, (0.2, 0.15, 0.1))
     c = (0.15, 0.1, 0.08) if any(t in nm for t in ('horn', 'spade', 'ridge', 'strap')) else (0.5, 0.15, 0.12) if 'frill' in nm else (0.6, 0.45, 0.2) if 'gog' in nm else SKIN[rid] if nm.startswith('r_x_sk') or nm in ('r_skin', 'r_bare', 'h_skin', 'h_bare', 'h_feet') else HAIR[rid] if 'hair' in nm else (0.55, 0.6, 0.7) if nm in ('h_shirt', 'h_pants') else (0.3, 0.22, 0.15) if nm in ('h_belt', 'h_boots') else (0.8, 0.75, 0.6)
     mt = flat(c, img if nm == 'r_hairc' else None); o.data.materials.clear(); o.data.materials.append(mt)
 sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = 12; sc.cycles.device = 'CPU'; sc.render.resolution_x = 360; sc.render.resolution_y = 640

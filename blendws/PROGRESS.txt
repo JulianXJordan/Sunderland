@@ -123,3 +123,14 @@ STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sh
   brows, lips, human eyes); beast ears read small in the face shots; felinari spots too blotchy/pale; kobold skin too saturated
   orange; minotaur muzzle weak (horns carry it). Silhouettes (b6/sheets/silhouettes_b5.png) read clearly.
 ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh finished (ALLDONE).
+2026-12-23 POLISH PASS (coordinator tasking): built + packed, re-rendering affected races into their batch folders.
+  models: muzzle smoothing (extras.smooth_region: Laplacian smoothing of the snout region on every shape key -- erases human lips/brows/
+  nose detail) for all snout races; stronger muzzles (dragonborn .14, minotaur .11, wolf .11, cat .06); bigger wolf (0.15) / cat (0.11)
+  ears; minotaur nose ring moved out with the muzzle; emberkin: near-black base, sparse thin fissures (1/3 of cell edges) in atlas and
+  arms; fey wings alpha .62 + bluer; shardborn crystals deeper blue; felinari small round rosettes; half-elf hair M04_m / BR4_f, ears
+  bigger (ear_amp 2.0, EARS x0.9). preview.py now reads unpacked sources (art/build/src).
+  runtime p103: aasimar sun-gold, duergar neutral slate, firbolg less lilac + darker beard tint, shardborn crystal blue, kobold less
+  orange, felinari darker tawny, undine hair desaturated, dhampir_m black hair (per-sex RC_HAIRFIX key race_<rid>_<s>), emberkin
+  emissive 1.6 (now only the fissures read bright), fey wings faint self-light.
+  renders: /tmp/polish.sh (log /tmp/polish.log): b6 all, b3 dragonborn, b5 emberkin shardborn fey undine dhampir, b4 aasimar duergar
+  firbolg halfelf. Open decisions untouched.
