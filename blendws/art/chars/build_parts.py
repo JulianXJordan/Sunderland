@@ -35,7 +35,7 @@ RACES = {
                                 'mouth/mouth-scale-horiz-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'ears/l-ear-shape-pointed': 0.8,
                                 'ears/r-ear-shape-pointed': 0.8, 'forehead/forehead-nubian-incr': 0.5},
                 prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.4, 'neck/neck-scale-vert-decr': 1.0}, extras=['tusks'],
-                arms={'m': dict(prof=[1.1, 1.35, 1.45, 1.45, 1.8, 1.6, 1.3], hand=1.3, trap=0.02, muscle=2.3, out=0.85), 'f': dict(prof=[1.06, 1.25, 1.32, 1.35, 1.6, 1.45, 1.22], hand=1.2, trap=0.012, muscle=1.8, out=0.7)},
+                arms={'m': dict(prof=[1.1, 1.35, 1.45, 1.45, 1.8, 1.6, 1.3], hand=1.45, trap=0.0, muscle=1.6, out=0.85, fist=0.85, power=1), 'f': dict(prof=[1.06, 1.25, 1.32, 1.35, 1.6, 1.45, 1.22], hand=1.3, trap=0.0, muscle=1.3, out=0.7, fist=0.85, power=1)}, fit='orc',
                 build={'brawn': 1.0, 'hulk': 0.6, 'heavy': 0.3}, build_f={'brawn': 0.7, 'hulk': 0.4, 'heavy': 0.25}, marks=['U05'], feet=1, wide=1.12,
                 style={'m': [('undercut', 0), ('knot', 0), ('backbraid', 0.32), ('beard', 0.14)], 'f': [('undercut', 0), ('knot', 0), ('braids2', 0.34)]}),
     'halfling': dict(hairs={'m': ['CU_m'], 'f': ['CL_f']}, shave=1, face=lambda s: {'head/head-round': 1.0, 'head/head-fat-incr': 0.7, 'head/head-scale-horiz-incr': 0.25, 'cheek/l-cheek-volume-incr': 1.0, 'cheek/r-cheek-volume-incr': 1.0, 'cheek/l-cheek-bones-decr': 0.4, 'cheek/r-cheek-bones-decr': 0.4, 'chin/chin-prominent-decr': 0.4, 'chin/chin-width-incr': 0.3, 'mouth/mouth-dimples-in': 0.5, 'nose/nose-point-up': 0.5,
@@ -58,7 +58,7 @@ RACES = {
                     face=lambda s: {'head/head-square': 0.9, 'chin/chin-width-incr': 1.0, 'chin/chin-prominent-incr': 0.6, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.5,
                                     'forehead/forehead-nubian-incr': 0.6, 'nose/nose-scale-horiz-incr': 0.5, 'nose/nose-width1-incr': 0.5, 'neck/neck-scale-horiz-incr': 1.0, 'head/head-scale-horiz-incr': 0.2},
                     prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.5, 'neck/neck-scale-vert-decr': 0.8},
-                    arms={'m': dict(prof=[1.1, 1.35, 1.45, 1.45, 1.8, 1.6, 1.3], hand=1.3, trap=0.02, muscle=2.3, out=0.85), 'f': dict(prof=[1.06, 1.25, 1.32, 1.35, 1.6, 1.45, 1.22], hand=1.2, trap=0.012, muscle=1.8, out=0.7)}, build={'brawn': 0.95, 'hulk': 0.5, 'heavy': 0.3, 'barrel': 0.25}, build_f={'brawn': 0.7, 'hulk': 0.35, 'heavy': 0.25, 'barrel': 0.15}, wide=1.12),
+                    arms={'m': dict(hand=1.45, muscle=1.6, out=0.85, fist=0.85, power=1), 'f': dict(hand=1.3, muscle=1.3, out=0.7, fist=0.85, power=1)}, fit='goliath', build={'brawn': 0.95, 'hulk': 0.5, 'heavy': 0.3, 'barrel': 0.25}, build_f={'brawn': 0.7, 'hulk': 0.35, 'heavy': 0.25, 'barrel': 0.15}, wide=1.12),
     'gnome': dict(hairs={'m': ['CU_m', 'B05L_m'], 'f': ['CL_f']}, amp={'nose/': 3.2, 'ears/': 1.4, 'head/': 2.6}, extras=['goggles'],
                   face=lambda s: {'nose/nose-scale-horiz-incr': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-point-width-incr': 1.0, 'nose/nose-scale-vert-incr': 0.6, 'nose/nose-scale-depth-incr': 0.6,
                                   'head/head-scale-horiz-incr': 0.9, 'head/head-scale-vert-incr': 0.9, 'head/head-scale-depth-incr': 0.9, 'head/head-round': 0.7, 'cheek/l-cheek-volume-incr': 0.7, 'cheek/r-cheek-volume-incr': 0.7,
@@ -86,14 +86,14 @@ RACES = {
                                     'nose/nose-width1-incr': 0.4, 'nose/nose-flaring-incr': 0.4, 'nose/nose-scale-horiz-incr': 0.4, 'mouth/mouth-lowerlip-volume-incr': 0.3, 'neck/neck-scale-horiz-incr': 0.7,
                                     'ears/l-ear-shape-pointed': 0.9, 'ears/r-ear-shape-pointed': 0.9, 'ears/l-ear-scale-vert-incr': 0.6, 'ears/r-ear-scale-vert-incr': 0.6},
                     prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25, 'neck/neck-scale-vert-decr': 0.6},
-                    arms={'m': dict(prof=[1.06, 1.22, 1.3, 1.3, 1.55, 1.42, 1.2], hand=1.2, trap=0.012, muscle=1.8, out=0.6), 'f': dict(prof=[1.04, 1.15, 1.2, 1.22, 1.4, 1.3, 1.14], hand=1.12, trap=0.008, muscle=1.4, out=0.45)}, build={'brawn': 0.7, 'hulk': 0.4, 'heavy': 0.2}, build_f={'brawn': 0.5, 'hulk': 0.25, 'heavy': 0.15}),
+                    arms={'m': dict(hand=1.3, muscle=1.6, out=0.85, fist=0.85, power=1), 'f': dict(hand=1.2, muscle=1.3, out=0.7, fist=0.85, power=1)}, fit='halforc', build={'brawn': 0.7, 'hulk': 0.4, 'heavy': 0.2}, build_f={'brawn': 0.5, 'hulk': 0.25, 'heavy': 0.15}),
     'duergar': dict(hairs={'m': ['B05L_m'], 'f': ['BR2_f']}, bald={'m': 1, 'f': 0}, marks={'m': ['bald'], 'f': []},
                     face=lambda s: {'nose/nose-scale-horiz-incr': 0.6, 'nose/nose-volume-incr': 0.6, 'nose/nose-hump-incr': 0.6, 'eyebrows/eyebrows-trans-forward': 1.0, 'eyebrows/eyebrows-angle-down': 0.8,
                                     'head/head-square': 0.6, 'forehead/forehead-nubian-incr': 0.5, 'cheek/l-cheek-volume-decr': 0.5, 'cheek/r-cheek-volume-decr': 0.5, 'neck/neck-scale-horiz-incr': 0.9,
                                     'ears/l-ear-shape-pointed': 0.5, 'ears/r-ear-shape-pointed': 0.5},
                     prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-minheight': 1.0, 'armslegs/l-upperleg-scale-vert-decr': 0.8, 'armslegs/r-upperleg-scale-vert-decr': 0.8,
                                     'armslegs/l-lowerleg-scale-vert-decr': 0.8, 'armslegs/r-lowerleg-scale-vert-decr': 0.8, 'neck/neck-scale-vert-decr': 0.8},
-                    arms={'m': dict(prof=[1.06, 1.22, 1.3, 1.3, 1.55, 1.42, 1.2], hand=1.2, trap=0.012, muscle=1.8, out=0.6), 'f': dict(prof=[1.04, 1.15, 1.2, 1.22, 1.4, 1.3, 1.14], hand=1.12, trap=0.008, muscle=1.4, out=0.45)}, build={'barrel': 0.8, 'brawn': 0.65, 'hulk': 0.35, 'heavy': 0.4}, build_f={'barrel': 0.7, 'brawn': 0.5, 'hulk': 0.25, 'heavy': 0.35}),
+                    arms={'m': dict(hand=1.3, muscle=1.6, out=0.85, fist=0.85, power=1), 'f': dict(hand=1.2, muscle=1.3, out=0.7, fist=0.85, power=1)}, fit='duergar', build={'barrel': 0.8, 'brawn': 0.65, 'hulk': 0.35, 'heavy': 0.4}, build_f={'barrel': 0.7, 'brawn': 0.5, 'hulk': 0.25, 'heavy': 0.35}),
     'firbolg': dict(hairs={'m': ['M04_m', 'B05L_m'], 'f': ['BR4_f']}, feet=1, amp={'nose/': 1.8}, extras=['firbolg_ears'], wide=1.08,
                     face=lambda s: {'nose/nose-scale-horiz-incr': 1.0, 'nose/nose-volume-incr': 1.0, 'nose/nose-point-width-incr': 1.0, 'nose/nose-flaring-incr': 0.8, 'nose/nose-hump-decr': 0.5,
                                     'nose/nose-trans-forward': 0.5, 'head/head-scale-horiz-incr': 0.4, 'head/head-fat-incr': 0.4, 'mouth/mouth-scale-horiz-incr': 0.3, 'eyebrows/eyebrows-trans-forward': 0.4,
@@ -138,7 +138,7 @@ RACES = {
     'minotaur': dict(hairs={'m': [], 'f': []}, bald=1, feet=1, snout=(0.11, 0.14, 0.0), extras=['bull_horns', 'nose_ring', 'bull_tail'], marks=['fur'], bare='fur', wide=1.12,
                      face=lambda s: dict({'ears/l-ear-scale-decr': 1.0, 'ears/r-ear-scale-decr': 1.0, 'nose/nose-scale-horiz-decr': 0.4, 'mouth/mouth-scale-horiz-incr': 0.6, 'mouth/mouth-lowerlip-volume-decr': 0.8, 'mouth/mouth-upperlip-volume-decr': 0.8, 'chin/chin-prominent-decr': 0.4, 'eyebrows/eyebrows-trans-forward': 0.8, 'head/head-scale-depth-incr': 0.4, 'neck/neck-scale-horiz-incr': 0.8}, **{'head/head-scale-horiz-incr': 0.8, 'nose/nose-scale-horiz-incr': 1.0, 'neck/neck-scale-horiz-incr': 1.0}),
                      prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.5, 'neck/neck-scale-vert-decr': 1.0},
-                     arms={'m': dict(prof=[1.1, 1.35, 1.45, 1.45, 1.8, 1.6, 1.3], hand=1.3, trap=0.02, muscle=2.3, out=0.85), 'f': dict(prof=[1.06, 1.25, 1.32, 1.35, 1.6, 1.45, 1.22], hand=1.2, trap=0.012, muscle=1.8, out=0.7)}, build={'brawn': 1.0, 'hulk': 0.6, 'heavy': 0.4, 'barrel': 0.3}, build_f={'brawn': 0.8, 'hulk': 0.4, 'heavy': 0.3, 'barrel': 0.2}),
+                     arms={'m': dict(hand=1.45, muscle=1.6, out=0.85, fist=0.85, power=1), 'f': dict(hand=1.3, muscle=1.3, out=0.7, fist=0.85, power=1)}, fit='minotaur', build={'brawn': 1.0, 'hulk': 0.6, 'heavy': 0.4, 'barrel': 0.3}, build_f={'brawn': 0.8, 'hulk': 0.4, 'heavy': 0.3, 'barrel': 0.2}),
     'saurian': dict(hairs={'m': [], 'f': []}, bald=1, feet=1, snout=(0.135, 0.3, 0.0), extras=['lizard_crest', 'croc_tail'], marks=['scales'], bare='scales',
                     face=lambda s: {'ears/l-ear-scale-decr': 1.0, 'ears/r-ear-scale-decr': 1.0, 'nose/nose-scale-horiz-decr': 0.4, 'mouth/mouth-scale-horiz-incr': 0.6, 'mouth/mouth-lowerlip-volume-decr': 0.8, 'mouth/mouth-upperlip-volume-decr': 0.8, 'chin/chin-prominent-decr': 0.4, 'eyebrows/eyebrows-trans-forward': 0.8, 'head/head-scale-depth-incr': 0.4, 'neck/neck-scale-horiz-incr': 0.8}, prop=lambda s: {f'macrodetails/height/{g(s)}-young-averagemuscle-averageweight-maxheight': 0.25, 'neck/neck-scale-vert-incr': 0.6},
                     build={'brawn': 0.5, 'hulk': 0.4, 'heavy': 0.1}, build_f={'brawn': 0.3, 'hulk': 0.2}),
@@ -323,7 +323,7 @@ def build(rid, s):
         M = np.array(o.matrix_world, np.float32); return acc.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
     proxy = np.concatenate([morphed(P[k]) for k in ('shirt', 'bare') if k in P])
     for k, o in list(P.items()):
-        if k not in KEEP + (('bare',) if R.get('bare') or R.get('arms') else ()): bpy.data.objects.remove(o, do_unlink=True); del P[k]
+        if k not in KEEP + (('bare',) if R.get('bare') or R.get('arms') else ()) + (('shirt', 'coat', 'mail') if R.get('fit') and not os.environ.get('NOFIT') else ()): bpy.data.objects.remove(o, do_unlink=True); del P[k]
     bm = K.FEMALE if s == 'f' else K.RUGGED; _, body = mh.base_obj(); W = mh.weights()
     V0 = mh.morph(bm); Vf = mh.morph(dict(bm, **R['face'](s)))
     Q0 = mh.pose_to(V0, G)[body]; D = mh.pose_to(Vf, G, Vref=V0)[body] - Q0
@@ -366,16 +366,21 @@ def build(rid, s):
     elif 'skin' in P: P['skin'].data.materials.clear(); P['skin'].data.materials.append(slot_mat())
     if R.get('arms') and not os.environ.get('NOARMS'):   # heavy-race arm mass (reference silhouettes) + smoother shoulder/elbow skin weights
         am = R['arms']; am = am[s] if isinstance(am, dict) and s in am else am
-        pr = lambda t, a=am: np.interp(t, [0.0, 0.25, 0.6, 1.0, 1.3, 1.7, 2.0], a['prof'])
+        pr = lambda t, a=am: np.interp(t, [0.0, 0.25, 0.6, 1.0, 1.3, 1.7, 2.0], a.get('prof', [1] * 7))
+        if R.get('fit') and not os.environ.get('NOFIT'):   # second pass: fit to the reference mesh's arm profile; the procedural profile is then only muscle detail + hands
+            X.FADE0 = 0.05; X.arm_key_profile(P['bare'], G)   # build morphs off the arms (the base hulk leaves an elbow step); the fit supplies the mass
+            lg = {}; X.arm_fit(P, bw, json.load(open('%s/art/build/refprof/%s_%s.json' % (WS, R['fit'], s))), None, log=lg); print('[part] arm fit', lg)
+            pr = lambda t: np.ones_like(t)
         X.arm_bulk(P['bare'], G, pr, trap=am.get('trap', 0), muscle=am.get('muscle', 1.0)); X.arm_bulk(P['skin'], G, pr, hand_scale=am.get('hand', 1.0), muscle=am.get('muscle', 1.0))
         X.smooth_arm_weights(P['bare'], G=G); X.smooth_arm_weights(P['skin'], G=G)
-        if not R.get('bare'): X.shade_uv(P['bare'], (0.8, 0.596, 0.478), am.get('shade', 1.0))   # muscle definition (groove/bulge shading)
+        if not R.get('bare'): X.shade_uv(P['bare'], X.face_tone(P['skin']) * np.array(am.get('tone', (0.88, 0.88, 0.8))), am.get('shade', 1.6))   # the face's own tone + muscle definition
+        if am.get('fist'): X.fist_key(P['skin'], G)   # muscle definition (groove/bulge shading)
     if R.get('bare'):
         mt0 = bpy.data.materials['m_skin']; img0 = next(n.image for n in mt0.node_tree.nodes if n.type == 'TEX_IMAGE' and 'col' in n.image.name)
         mp = next(n for n in mt0.node_tree.nodes if n.type == 'MAPPING'); uvp = np.array(X.SKIN_UV) * np.array(mp.inputs['Scale'].default_value[:2]) + np.array(mp.inputs['Location'].default_value[:2])
         Wd, Ht = img0.size; px = np.array(img0.pixels[:], np.float32).reshape(Ht, Wd, 4); c = px[int(np.clip(uvp[1], 0, .999) * Ht), int(np.clip(uvp[0], 0, .999) * Wd), :3]
         if R['bare'] in ('scales', 'fur', 'spots', 'facets'): c = np.array([0.8, 0.596, 0.478])
-        elif R['bare'] == 'tribal': c = np.median(px[..., :3].reshape(-1, 3), 0)   # the face atlas reads darker than its plain patch: match the face   # whole-atlas overlays are drawn in the skin median
+        elif R['bare'] == 'tribal': c = X.face_tone(P['skin']) * np.array([0.88, 0.88, 0.8])   # the face's tone (as the fitted heavy arms)   # the face atlas reads darker than its plain patch: match the face   # whole-atlas overlays are drawn in the skin median
         X.bare_marks(P['bare'], R['bare'], c)
     # hair now comes from the hairstyle library (build_hair.py): drop the base fallback hair from the part, record the styles + head fit
     for k in ('hair', 'hairc'): bpy.data.objects.remove(P[k], do_unlink=True); del P[k]
@@ -403,7 +408,7 @@ def build(rid, s):
     lat = ('clav.L', 'clav.R', 'uarm.L', 'uarm.R', 'thigh.L', 'thigh.R')   # sideways offsets: the meshes do not widen with them, keep small
     wide = R.get('wide', 1.0)
     sc = {k: round(min(1.12, max(0.92, v / H * (wide if k.startswith('clav') else 1))) if k in lat else min(1.2, max(0.8, v / H)), 4) for k, v in sc.items()}; hip = min(1.2, max(0.8, hip / H))
-    json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {}), 'feet': R.get('feet', 0), 'hairs': R['hairs'][s], 'hairfit': hairfit, 'bald': int(bool(ps(R.get('bald', 0)))), 'armsOut': (ps(R['arms']) or {}).get('out', 0) if R.get('arms') else 0}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
+    json.dump({'scale': sc, 'hips': round(hip, 4), 'height': round(H, 4), 'morph': R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {}), 'feet': R.get('feet', 0), 'hairs': R['hairs'][s], 'hairfit': hairfit, 'bald': int(bool(ps(R.get('bald', 0)))), 'armsOut': (ps(R['arms']) or {}).get('out', 0) if R.get('arms') else 0, 'fist': (ps(R['arms']) or {}).get('fist', 0) if R.get('arms') else 0, 'power': (ps(R['arms']) or {}).get('power', 0) if R.get('arms') else 0}, open('%s/art/build/%s.rc.json' % (WS, name), 'w'))
     p = K.export('%s/game_assets/chars/%s.glb' % (WS, name), objs, arm)
     print('[part] exported', p, os.path.getsize(p), 'hips', round(hip, 3), 'legs', sc['shin.L'], sc['foot.L'])
 def head_fit(Q0, Qf, G):

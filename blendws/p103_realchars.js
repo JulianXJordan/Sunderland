@@ -107,7 +107,7 @@ Object.assign(RC_SKIN, {
   race_goblin: { base: RC_SB, pal: ['#8c9446', '#848c40', '#949a4c', '#7e8640'] },       // yellow-green
   race_aasimar: { base: RC_SB, pal: ['#b07a40', '#a87238', '#b88248'] },                 // sun-golden
   race_halforc: { base: RC_SB, pal: ['#7c846a', '#747c62', '#828a70', '#6e765e'] },      // grey-green (lighter than orc)
-  race_duergar: { base: RC_SB, pal: ['#6c6c6c', '#646464', '#727272', '#5e5e60'] },      // slate grey (neutral: the light adds the blue)
+  race_duergar: { base: RC_SB, pal: ['#4e5258', '#484c52', '#54585e', '#44484e'] },      // slate grey (neutral: the light adds the blue)
   race_firbolg: { base: RC_SB, pal: ['#5c6670', '#545e68', '#626c76', '#505a64'] },      // blue-grey (less lilac)
   race_fey: { base: RC_SB, pal: ['#b8a0c0', '#b098bc', '#c0a8c8'] },                     // lilac
   race_dhampir: { base: RC_SB, pal: ['#c4b8bc', '#bcb0b6', '#ccc0c4'] },                 // bloodless pale
@@ -298,12 +298,12 @@ function rcApplyPart(m, I, PL) {
   I.L = Object.assign({}, I.L, { R: Rr, headY: Rr.head.wp.y, len: { a: Rr.farmL.p.length(), b: Rr.handL.p.length() } });
   // build: the race default plus the game's body type (wider / narrower than average); width then comes from the morphs
   const bs = m.body.scale, bx = bs.x / bs.y, mo = rc.morph || {};
-  const W = Object.assign({}, mo, { heavy: Math.min(1, (mo.heavy || 0) + Math.max(0, (bx - 1) * 3)), slim: Math.min(1, (mo.slim || 0) + Math.max(0, (1 - bx) * 3)) });
+  const W = Object.assign({}, mo, rc.fist ? { fist: rc.fist } : {}, { heavy: Math.min(1, (mo.heavy || 0) + Math.max(0, (bx - 1) * 3)), slim: Math.min(1, (mo.slim || 0) + Math.max(0, (1 - bx) * 3)) });
   I.model.traverse((o) => {   // every build blend the race names (heavy, slim, brawn, barrel), on every piece, body and part alike
     if (!o.isMesh || !o.morphTargetDictionary) return;
     const d = o.morphTargetDictionary; o.morphTargetInfluences.fill(0); for (const k in W) if (d[k] !== undefined) o.morphTargetInfluences[d[k]] = W[k];
   });
-  S.wx = 0; S.armsOut = rc.armsOut || 0;
+  S.wx = 0; S.armsOut = rc.armsOut || 0; S.power = rc.power || 0;
 }
 // ----- hairstyle library (hair_<style>_<sex>: built on the shared base head, reused by every race) -----
 // r_hair / r_hairc replace the base fallback hair; r_x_ring* keep their own metal material. The race fits the style to its head with a
@@ -392,6 +392,15 @@ function rcDrive(m) {
   }
   // arms: two-bone IK on the realistic lengths toward the game's hand targets
   rest('clavL'); rest('clavR');
+  // PROPOSAL (needs Julian's OK; heavy races only, rc.power): power idle -- while the game idles the arms (hands-on-hips rest) the arms
+  // hang heavy with fists, elbows out and a little forward, shoulders dropped and rolled forward. Fades in with the game's idle blend.
+  const wpOn = !!(P.wp && P.wp.visible !== false && P.wp.children.length);
+  const pw = S.power && !wpOn && !(m.atk > 0) ? Math.min(1, m.idleK || 0) * S.power : 0;
+  if (pw) for (const s of ['L', 'R']) {
+    fk('uarm' + s); const sx = Math.sign(Pp['uarm' + s].x - Pp['clav' + s].x) || (s === 'L' ? 1 : -1);
+    const qd = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), -sx * 0.14 * pw).multiply(new THREE.Quaternion().setFromAxisAngle(RCV.Y, -sx * 0.16 * pw));
+    setW('clav' + s, qd.multiply(W['clav' + s].clone()));
+  }
   const a = L.len.a, b = L.len.b, H = m.hand || {}, kk = H.k || 1, mainL = !!H.left;
   const game = (s) => {
     const sh = s === 'L' ? P.armL : P.armR, el = s === 'L' ? P.elL : P.elR; if (!sh || !el) return null;
@@ -407,7 +416,7 @@ function rcDrive(m) {
     if (pole.lengthSq() < 1e-8) { pole.set(s === 'L' ? -1 : 1, -0.5, 0.3); pole.addScaledVector(u, -pole.dot(u)); }
     pole.normalize();
     if (S.armsOut) {   // heavy races: elbows swing out to the side (akimbo, broad), not straight back
-      const lat = new THREE.Vector3(Math.sign(Sr.x) || 1, 0, 0.15); lat.addScaledVector(u, -lat.dot(u));
+      const lat = new THREE.Vector3(Math.sign(Sr.x) || 1, 0, 0.15 + 0.35 * (pw || 0)); lat.addScaledVector(u, -lat.dot(u));
       if (lat.lengthSq() > 1e-6) { pole.multiplyScalar(1 - S.armsOut).addScaledVector(lat.normalize(), S.armsOut); pole.addScaledVector(u, -pole.dot(u)).normalize(); }
     }
     const ca = Math.min(1, Math.max(-1, (a * a + dl * dl - b * b) / (2 * a * dl))), sa = Math.sqrt(1 - ca * ca);
@@ -422,7 +431,9 @@ function rcDrive(m) {
   };
   const SW = {}; fk('uarmL'); fk('uarmR');
   const gM = game(mainL ? 'L' : 'R'), gO = game(mainL ? 'R' : 'L'), sM = mainL ? 'L' : 'R', sO = mainL ? 'R' : 'L';
-  const reach = (gm, s) => { fk('uarm' + s); const Sr = Pp['uarm' + s]; return Sr.clone().add(gm.Hg.clone().sub(gm.Sg).multiplyScalar((a + b) / Math.max(0.05, gm.Lg))); };
+  const reach = (gm, s) => { fk('uarm' + s); const Sr = Pp['uarm' + s]; const T = Sr.clone().add(gm.Hg.clone().sub(gm.Sg).multiplyScalar((a + b) / Math.max(0.05, gm.Lg)));
+    if (pw) { const sx = Math.sign(Sr.x) || 1; T.lerp(Sr.clone().add(new THREE.Vector3(sx * 0.16 * (a + b), -0.86 * (a + b), 0.12 * (a + b))), pw); }
+    return T; };
   let D = null;
   if (gM) {
     const palm = solve(sM, gM, reach(gM, sM));

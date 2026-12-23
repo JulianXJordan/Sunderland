@@ -158,3 +158,21 @@ ALL BATCHES 2-5 BUILT + PROOFED; nothing merged. Render chain /tmp/allrender.sh 
 2026-12-23 orc re-proofed (art/shots/b2/sheets/rc_part_orc.png) + before/after sheet art/shots/b2/sheets/orc_arms_before_after.png (in-game before|after, Blender arm geometry, ref silhouettes; the shirt 'skirt' strung to the hands in the Blender rows is an artifact of posing the rest-pose shirt, not in game).
 2026-12-23 b4 complete again: aasimar duergar firbolg (polish) + halfelf (polish, finished) + halforc duergar (arm fix) -> art/shots/b4/sheets.
 2026-12-23 arm-fix proofs done: b2 orc, b4 halforc/duergar, b3 goliath, b6 minotaur (0 runtime errors). Open: duergar skin now reads pale beige (neutral palette too light) -- next tweak; dwarf not changed (awaiting word).
+2026-12-23 ORC ARMS SECOND PASS (coordinator review: pass 1 nearly invisible in game)
+  MASS: art/tools/refprof.py extracts the reference mesh's arm profile (decoded refs /tmp/refu; profiles in art/build/refprof/<rid>_<s>.json):
+    landmarks shoulder-top (highest point beyond 80% of max shoulder width) and fingertip; per horizontal slice below where the arm
+    separates from the torso: arm centroid + 90th-percentile radius per 16 angle bins; above it the lateral extent; the trap top line.
+    extras.arm_fit: build arm-weighted verts (r_bare + r_skin wrists) pushed radially to the reference radius per (slice, angle), radii
+    compared at equal BODY height (ratio cap 2.9), shoulder extent + trap line matched above the armpit, displacement smoothed and welded,
+    added to every shape key; build morphs faded off the arms first (removes the hulk elbow step); hands scaled whole (1.45 m / 1.3 f).
+    Clothing now ships in the part for fit races: r_shirt (follows only torso/shoulder-top displacement, so armholes don't wrap the arm),
+    r_coat + r_mail (sleeves follow the arm). Topology and 19-bone weights unchanged.
+  TONE: arm shade texture base = the face's own texture median (extras.face_tone) x (0.88, 0.88, 0.80) measured in-game; groove/bulge
+    contrast raised (0.42x .. 1.22x). Goliath tribal arms use the same face tone. Duergar palette darker slate (#4e5258..).
+  POSE (PROPOSAL, my p103 copy only, needs Julian's OK): rc.power -> while the game idles the arms, they hang heavy (target below and
+    slightly out/forward of the shoulder), elbows out + forward, clavicles dropped and rolled forward; rc.fist -> 'fist' shape key on the
+    hands (extras.fist_key: fingers curl toward the palm; no finger bones exist). Fades with the game's idleK; off while armed/attacking.
+  Applied to orc, goliath, minotaur, half-orc, duergar (fit to each race's own reference). Dwarf untouched (awaiting Julian).
+  sizes (glb/json): orc_m 323916/432k, orc_f 318356/425k, goliath 322812/316620, minotaur 284684/288312, halforc 324072/318448,
+    duergar 316996/220296 -- all under the 500 KB gate (clothing + fist key added ~90 KB).
+  shots: pass-1 orc shots moved to art/shots/b2_orc_pass1/, original batch-1 shots in art/shots/b2_orc_before/. Renders /tmp/armfix2.sh.
