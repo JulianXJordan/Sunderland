@@ -297,6 +297,9 @@ def overlay_skin(o, kinds, Qf, G):
                 front = Pp[:, 1] > ec[1] - 0.09; a_in *= front; a_ed *= front
                 c = px[yy, xx, :3]; c = c * (1 - 0.7 * a_ed[:, None]) + np.array([0.38, 0.14, 0.12]) * 0.7 * a_ed[:, None]
                 px[yy, xx, :3] = c * (1 - 0.85 * a_in[:, None]) + np.array([0.98, 0.78, 0.72]) * 0.85 * a_in[:, None]
+    if whole:   # the plain skin patch (bare arms, feet, skin-coloured extras) takes the overlay's base colour
+        import extras as X_; pu = np.array(X_.SKIN_UV) * sc + lo; cx_, cy_ = int(pu[0] * Wd), int(pu[1] * Ht)
+        px[max(0, cy_ - 8):cy_ + 8, max(0, cx_ - 8):cx_ + 8, :3] = [0.16, 0.12, 0.11] if 'cracks' in kinds else [0.8, 0.596, 0.478]
     img = bpy.data.images.new('race_skin_' + '_'.join(sorted(kinds)), Wd, Ht); img.pixels = px.ravel().tolist()
     if {'scales', 'cracks', 'facets', 'fur', 'spots'} & set(kinds): img.scale(Wd // 2, Ht // 2)   # flat-colour scale pattern: half-size atlas (merge-gate size)
     img.pack()
@@ -310,6 +313,7 @@ def build(rid, s):
     bpy.ops.wm.open_mainfile(filepath='%s/art/build/base_%s.blend' % (WS, s))
     arm = next(o for o in bpy.data.objects if o.type == 'ARMATURE'); G = K.bone_heads(arm)
     P = {o.name[2:]: o for o in bpy.data.objects if o.type == 'MESH'}
+    X.SKIN_UV = tuple(float(v) for v in np.array([l.uv[:] for l in P['bare'].data.uv_layers.active.data]).mean(0))   # the plain skin patch differs per base
     bw = R.get('build_f', R.get('build', {})) if s == 'f' else R.get('build', {})
     def morphed(o):   # world verts with the race's default build blended in (hair rests on the clothed, built body)
         kb = o.data.shape_keys.key_blocks; b0 = np.empty(len(kb[0].data) * 3, np.float32); kb[0].data.foreach_get('co', b0); acc = b0.copy()
@@ -361,6 +365,7 @@ def build(rid, s):
         mt0 = bpy.data.materials['m_skin']; img0 = next(n.image for n in mt0.node_tree.nodes if n.type == 'TEX_IMAGE' and 'col' in n.image.name)
         mp = next(n for n in mt0.node_tree.nodes if n.type == 'MAPPING'); uvp = np.array(X.SKIN_UV) * np.array(mp.inputs['Scale'].default_value[:2]) + np.array(mp.inputs['Location'].default_value[:2])
         Wd, Ht = img0.size; px = np.array(img0.pixels[:], np.float32).reshape(Ht, Wd, 4); c = px[int(np.clip(uvp[1], 0, .999) * Ht), int(np.clip(uvp[0], 0, .999) * Wd), :3]
+        if R['bare'] in ('scales', 'fur', 'spots', 'facets'): c = np.array([0.8, 0.596, 0.478])   # whole-atlas overlays are drawn in the skin median
         X.bare_marks(P['bare'], R['bare'], c)
     # hair now comes from the hairstyle library (build_hair.py): drop the base fallback hair from the part, record the styles + head fit
     for k in ('hair', 'hairc'): bpy.data.objects.remove(P[k], do_unlink=True); del P[k]

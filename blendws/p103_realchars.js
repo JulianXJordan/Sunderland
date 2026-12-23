@@ -102,7 +102,7 @@ Object.assign(RC_SKIN, {
   // batch 2 (race-sheet colours; Julian to confirm dragonborn: sheet bronze-olive vs the game's teal #3f8f7a)
   race_tiefling: { base: RC_SB, pal: ['#6a2626', '#622222', '#722a2a', '#5c2020'] },     // infernal red (deep crimson on screen)
   race_dragonborn: { base: RC_SB, pal: ['#7a6c46', '#726642', '#80704a', '#6c6040'] },   // bronze-olive scale
-  race_goliath: { base: RC_SB, pal: ['#8a94a6', '#828c9e', '#909aac', '#7c869a'] },      // stone grey (cool: the game's warm light browns a neutral grey)
+  race_goliath: { base: RC_SB, pal: ['#666e7e', '#5e6676', '#6e7686', '#586072'] },      // stone grey (cool: the game's warm light browns a neutral grey)
   race_gnome: { base: RC_SB, pal: ['#d6a28a', '#cf9a82', '#dca890'] },                   // ruddy fair
   race_goblin: { base: RC_SB, pal: ['#8c9446', '#848c40', '#949a4c', '#7e8640'] },       // yellow-green
   race_aasimar: { base: RC_SB, pal: ['#c0905e', '#b8885a', '#c89864'] },                 // sun-golden
@@ -123,7 +123,7 @@ Object.assign(RC_SKIN, {
 });
 const RC_HAIRRACE = { race_highelf: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_darkelf: ['#ececf0', '#e4e4ea', '#f2f2f4'], race_woodelf: ['#2a2019', '#30241a', '#261c15'],
   race_orc: ['#0c0d10', '#101114', '#0e0e12'], race_dwarf: ['#3a1812', '#421c14', '#341610'], race_halfling: ['#2c2017', '#33251a', '#271c14'],
-  race_tiefling: ['#0c0b0c', '#100e0f', '#0e0c0c'], race_gnome: ['#7a2c10', '#862f12', '#70280e'], race_goblin: ['#1e1912', '#241d15', '#1a1610'],
+  race_tiefling: ['#0c0b0c', '#100e0f', '#0e0c0c'], race_gnome: ['#4a2210', '#522612', '#441e0e'], race_goblin: ['#1e1912', '#241d15', '#1a1610'],
   race_aasimar: ['#d8d8dc', '#e0e0e4', '#cfd0d6'], race_halfelf: ['#2a1d14', '#33241a', '#3a2a1c'], race_halforc: ['#0e0e10', '#141312', '#100f10'],
   race_duergar: ['#6a6a6e', '#5e5e62', '#747478'], race_firbolg: ['#3a3020', '#40361f', '#342c1c'],
   race_fey: ['#d8b0d8', '#e0b8e0', '#ccaad4'], race_dhampir: ['#0c0b0c', '#d8d8dc', '#101012'], race_revenant: ['#5a5a50', '#62625a', '#504e48'], race_undine: ['#1c4a48', '#204e3a', '#1a3a4a'] };

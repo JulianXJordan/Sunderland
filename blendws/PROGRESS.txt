@@ -88,3 +88,14 @@ RESUME (in-game proofs): gamecopy must be rebuilt (bash art/tools/wbuild.sh) onl
   OUT=art/shots/b3 bash art/tools/runbatch.sh <batch-2 races left> ; OUT=art/shots/b4 ... aasimar halfelf halforc duergar firbolg ;
   OUT=art/shots/b5 ... fey dhampir revenant emberkin undine shardborn ; OUT=art/shots/b6 ... beastkin felinari kobold minotaur saurian ;
   then python3 art/tools/partsheet.py art/shots/bN art/shots/bN/sheets <races>. ~9-10 min per race (14 shots).
+2026-12-22 FIX: the plain skin patch UV differs per base (m 0.0315,0.985 / f 0.0502,0.9622); extras.SKIN_UV is now read from the
+  base's h_bare per build, whole-atlas overlays repaint that patch, r_bare for scales/fur/spots/facets is drawn in the skin median.
+  Rebuilt + repacked every part with x_sk extras or r_bare (b2 tiefling/dragonborn/goliath/goblin, firbolg_f, b4 undine/emberkin/
+  shardborn, all b5). Batch-2 proofs restarted from scratch with the fixed build (art/shots/b3).
+2026-12-22 BATCH 2 PROOFS DONE (art/shots/b3, gamecopy via wbuild.sh): sheets art/shots/b3/sheets/rc_part_{tiefling,dragonborn,goliath,
+  gnome,goblin}.png + silhouettes_b2.png. Runtime tweaks before the final goliath/gnome shots: goliath palette darker (#666e7e..),
+  gnome hair tint darker (#4a2210..). All 14 shots per race, no runtime errors in the logs.
+  open defects: goliath bare arms (r_bare 'tribal') render lighter than the face; dragonborn muzzle modest from the front; gnome head
+  not enlarged enough, beard B05 thin, goggles mostly under the hair; goblin_f long hair covers the ears.
+STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sheets/silhouettes_bN.png); their in-game runbatch
+  proofs have NOT been rendered yet. Next: wbuild.sh, then runbatch OUT=art/shots/b4 (b3 races), b5 (b4 races), b6 (b5 races), partsheet.
