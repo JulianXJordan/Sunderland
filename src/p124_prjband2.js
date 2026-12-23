@@ -156,7 +156,7 @@ function chargeRelease() {
   try { assistAim(0.9); } catch (e) {}
   G._chgFire = T;
   try { castSkill(P, C.sk, aimVec(P), null); } finally { G._chgFire = null; }
-  if (T.tier >= 3) try { runeCircle && runeCircle(P.pos, 1.4, elHex(C.sk.el)); } catch (e) {}
+  if (T.tier >= 3) try { runeCircle(P.pos.x, P.pos.z, 1.4, elHex(C.sk.el), 0.8); } catch (e) {}
 }
 function chargeCancel() { const C = G._chg; if (!C) return; G._chg = null; const P = G.P; if (P) { if (C.sk.res === 'mana') P.mana = Math.min(P.maxMana || 1e9, P.mana + C.paid * 0.5); else P.stam = Math.min(P.maxStam, P.stam + C.paid * 0.5); } try { fxText(P, 'CHARGE LOST', '#ff9080', true); } catch (e) {} }
 {

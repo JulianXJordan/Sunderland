@@ -72,7 +72,7 @@ const FORM_NAME = { brute: 'Behemoth', beast: 'Dire Beast', serpent: 'Great Serp
     if (B.haste > 0 && !e._hasted) { e._hasted = true; e.spd *= 1.3; } else if (!(B.haste > 0) && e._hasted) { e._hasted = false; e.spd /= 1.3; }
     if (B.form > 0) { B.form -= dt; if (B.form <= 0) endForm(e); }
     if (B.fly > 0) { B.fly -= dt; if (B.fly <= 0) endFlight(e); }
-    e.flyH = lerp(e.flyH || 0, B.fly > 0 ? 4.2 : 0, Math.min(1, dt * 4));
+    e.flyH = lerp(e.flyH || 0, B.fly > 0 ? (e.flyCap || 4.2) : 0, Math.min(1, dt * 4));
   };
 }
 // ----- transformation -----
@@ -136,7 +136,7 @@ function endFlight(c) {
   updateCamera = function (dt) {
     uc(dt);
     const P = G.P; if (!P || !P.buffs) return;
-    P.flyH = lerp(P.flyH || 0, P.buffs.fly > 0 ? 4.2 : 0, Math.min(1, dt * 3));
+    P.flyH = lerp(P.flyH || 0, P.buffs.fly > 0 ? (P.flyCap || 4.2) : 0, Math.min(1, dt * 3));
     if (P.flyH > 0.01) G.camera.position.y += P.flyH;
   };
   const se = syncEnt;

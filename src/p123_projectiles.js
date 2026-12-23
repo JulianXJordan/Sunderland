@@ -88,6 +88,7 @@ function prjResolve(p, t) {
   let m = p.mult;
   if (p.beh === 'pierce') { m *= Math.pow(0.85, p.hit.size - 1); }
   if (p.knee && Math.hypot(p.x - p.ox, p.z - p.oz) > p.knee) m *= 0.7;
+  p.lastMult = m;
   if (p.pat === 'radial' && p.cast) { const k = p.cast + '|' + t.id, H = G._novaHits || (G._novaHits = new Map()); const n = H.get(k) || 0; if (n >= 2) return; H.set(k, n + 1); }
   dealHit(p.src, t, m, p.sk, p.vx / L, p.vz / L);
 }

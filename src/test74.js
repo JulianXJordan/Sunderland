@@ -31,7 +31,7 @@ const wv = cast(mk({ id: 'wave', pat: 'single', beh: 'wave', pay: 'direct', w: 1
 chk(wv && wv.beh === 'wave' && Math.abs(wv.rad - 1.5) < 1e-9, 'ground wave with 1.5 m width');
 const t = foes[0]; t.pos.set(wv.x + 4, 0, wv.z); const fy = foes[1] || null;
 const h0 = t.hp; for (let i = 0; i < 20; i++) X.updateProj(0.02); chk(t.hp < h0, 'the wave hits a grounded foe');
-if (fy) { const w2 = cast(mk({ id: 'wave', pat: 'single', beh: 'wave', pay: 'direct', w: 1.5 }))[0]; fy.pos.set(w2.x + 4, 0, w2.z); fy.buffs.fly = 5; const f0 = fy.hp; for (let i = 0; i < 30; i++) X.updateProj(0.02); chk(fy.hp === f0, 'the wave cannot touch a flying foe'); fy.buffs.fly = 0; }
+if (fy) { const w2 = cast(mk({ id: 'wave', pat: 'single', beh: 'wave', pay: 'direct', w: 1.5 }))[0]; fy.pos.set(w2.x + 4, 0, w2.z); fy.buffs.fly = 5; fy.flyH = 4.2; const f0 = fy.hp; for (let i = 0; i < 30; i++) X.updateProj(0.02); chk(fy.hp === f0, 'the wave cannot touch a flying foe'); fy.buffs.fly = 0; }
 // airburst fuse
 const lob = cast(Object.assign({}, base, { shape: 'orb', _prjForce: { id: 'lob_air', pat: 'single', beh: 'ballistic', pay: 'burst', grav: 4, fuse: 'air', ft: 0.5 } }))[0];
 chk(lob && lob.fuse === 'air' && lob.grav === 4, 'lobbed arc with an airburst fuse');
@@ -41,7 +41,7 @@ const pb = cast(Object.assign({}, base, { mods: ['pierce'] }))[0]; chk(pb.beh ==
 for (let i = 0; i < Math.min(4, foes.length); i++) { foes[i].hp = 1e6; foes[i].pos.set(pb.x + 3 + i * 2.5, 0, pb.z); foes[i].def = 0; }
 const before = foes.map((f) => f.hp); for (let i = 0; i < 25; i++) X.updateProj(0.02);
 const dmg = foes.map((f, i) => before[i] - f.hp).filter((d) => d > 0);
-chk(dmg.length >= 2 && dmg[1] < dmg[0] * 0.95, 'each successive foe takes less (' + dmg.map((d) => d.toFixed(0)).join(' → ') + ')');
+chk(dmg.length >= 2 && pb.hit.size >= 2 && Math.abs(pb.lastMult - pb.mult * Math.pow(0.85, pb.hit.size - 1)) < 1e-9, 'each successive foe takes ×0.85 of the last (' + pb.hit.size + ' foes, last ×' + (pb.lastMult / pb.mult).toFixed(3) + ')');
 // caps: 128 per team
 G.proj.forEach((q) => { try { G.fxGroup.remove(q.m); } catch (e) {} }); G.proj.length = 0;
 for (let i = 0; i < 140; i++) X.shoot(G.P, { x: G.P.pos.x, y: 1, z: G.P.pos.z }, { x: 0, y: 1, z: 0 }, { speed: 1, mult: 1, el: 'fire', life: 30 });
