@@ -29,6 +29,7 @@ def sweep(name, P, RA, RB=None, seg=8, roll=0.0, mat=None, groups=(), bone='head
 def mesh(name, V, F, mat, groups, bone, uv=None):
     me = bpy.data.meshes.new(name); me.from_pydata([tuple(map(float, v)) for v in V], [], F); me.update()
     o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    if mat is None and name.startswith('r_x_sk'): mat = skin_swatch()   # skin-coloured extras: own 4x4 swatch (no atlas lookup)
     if mat: me.materials.append(mat)
     for n in groups: o.vertex_groups.new(name=n)
     o.vertex_groups[bone].add(list(range(len(me.vertices))), 1.0, 'REPLACE')
@@ -36,6 +37,11 @@ def mesh(name, V, F, mat, groups, bone, uv=None):
     ul = me.uv_layers.new(name='UVMap')
     for l in ul.data: l.uv = uv or SKIN_UV
     return o
+def skin_swatch():
+    m = bpy.data.materials.get('m_xsk')
+    if m: return m
+    m = bpy.data.materials.new('m_xsk'); m.use_nodes = True; im = bpy.data.images.new('xsk', 4, 4); im.pixels = [0.8, 0.596, 0.478, 1.0] * 16; im.pack()
+    t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = im; m.node_tree.links.new(t.outputs['Color'], m.node_tree.nodes['Principled BSDF'].inputs['Base Color']); return m
 def plain(name, rgb, rough=0.55):
     m = bpy.data.materials.get(name)
     if m: return m

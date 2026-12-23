@@ -103,3 +103,8 @@ STOPPED HERE: batches 3/4/5 are built + packed + silhouette-proofed (b4/b5/b6 sh
   hairfit clamp 1.4 (was 1.25), beard B05L_m, goggles strap/lenses lifted above the hair; goblin_f hair BR2_f (ears show);
   firbolg_m hair M04_m (shorter). Rebuilt + packed those parts; re-rendering goliath/gnome/goblin proofs, then batches 3/4/5.
 2026-12-23 batch-2 re-proofs done (goliath, gnome, goblin) -> art/shots/b3/sheets. Batch 3 rendering -> art/shots/b4.
+2026-12-23 FIX: skin-coloured extras (r_x_sk_*: tails, ears, fins) rendered black on some feminine parts. They now carry their own
+  4x4 skin-median swatch (m_xsk) and the runtime gives them a clone of the race skin material with that map (no atlas-patch lookup).
+  Rebuilt + packed every part with x_sk extras (tiefling, dragonborn, goblin, firbolg, undine, beastkin, felinari, kobold, minotaur,
+  saurian; +~1.1 KB each). Verified in a test shot (goblin_f ears green). Chained renders restarted: b3 tiefling/dragonborn/goblin,
+  then b4, b5, b6 (script /tmp/allrender.sh; log /tmp/allrender.log). goliath + gnome b3 proofs are final.

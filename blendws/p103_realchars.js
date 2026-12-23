@@ -263,7 +263,11 @@ function rcApplyPart(m, I, PL) {
     if (nm === 'skin') S.skinMat = o.material;
   }
   if (S.skinMat) for (const k of ['bare', 'feet']) if (base[k]) base[k].material = S.skinMat;
-  if (S.skinMat) for (const o of skin) if (/^x_sk/.test(rcPiece(o))) o.material = S.skinMat;   // tails, goblin ears: the race skin
+  if (S.skinMat) for (const o of skin) if (/^x_sk/.test(rcPiece(o))) {   // tails, ears, fins: the race skin tint on the extra's own skin-median swatch
+    const own = o.material && o.material.map, k = 'xsk|' + S.skinMat.uuid; let mm = RC_MATS.get(k);
+    if (!mm) { mm = S.skinMat.clone(); if (own) { mm.map = own; own.encoding = THREE.LinearEncoding; } mm.emissiveMap = null; mm.emissiveIntensity = 0; RC_MATS.set(k, mm); }
+    o.material = mm;
+  }
   const PG = RC_PGLOW[S.part.replace(/_[mf]$/, '')];
   if (PG) for (const o of skin) if (rcPiece(o) === 'eyes') { const k = 'pglow|' + S.part; let mm = RC_MATS.get(k); if (!mm) { mm = o.material.clone(); mm.emissive = new THREE.Color(PG[0]); mm.emissiveIntensity = PG[1]; RC_MATS.set(k, mm); } o.material = mm; }
   for (const o of skin) if (/^x_flame/.test(rcPiece(o))) { o.material = o.material.clone(); o.material.emissive = new THREE.Color(1, 0.5, 0.1); o.material.emissiveIntensity = 1.4; o.castShadow = false; }
