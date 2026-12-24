@@ -12,8 +12,8 @@ gate, which would have needed ~15k triangles and visibly damaged the faces, hems
 colours (no tinting) and every piece is always shown. Scale still comes from the game's own head height for the race.
 
 **Validation exceptions (reported, not worked around):**
-- goblin_m: the manifest lists a `hair` group, but the file has none. The manifest note explains it (bald by design, the group is
-  empty), and an empty group simply isn't exported. Integrated as delivered.
+- goblin_m: the manifest first listed a `hair` group the file doesn't have. Resolved upstream (muse-assets 8531a92): the
+  manifest now lists skin, eyes, shirt, pants, hide — he is bald by design. The file was correct as delivered.
 - goliath_f: thin tan streaks on the face from the band texture paint, left as-is per Julian's approval (manifest note).
 
 | asset | delivered tris | fitted tris | delivered | fitted |

@@ -394,12 +394,11 @@
       "material_groups": [
         "skin",
         "eyes",
-        "hair",
         "shirt",
         "pants",
         "hide"
       ],
-      "note": "M is bald by design, so his hair group is empty. Rope belt, wraps and ankle ties in skin. M tooth pendant in hide. The eyes group is the eyeball surface only."
+      "note": "M is bald by design, so he has no hair group (an empty group is not exported). Rope belt, wraps and ankle ties in skin. M tooth pendant in hide. The eyes group is the eyeball surface only."
     },
     {
       "race": "goblin",
@@ -417,7 +416,7 @@
         "pants",
         "hide"
       ],
-      "note": "M is bald by design, so his hair group is empty. Rope belt, wraps and ankle ties in skin. M tooth pendant in hide. The eyes group is the eyeball surface only."
+      "note": "M is bald by design, so he has no hair group (an empty group is not exported). Rope belt, wraps and ankle ties in skin. M tooth pendant in hide. The eyes group is the eyeball surface only."
     }
   ]
 }
