@@ -253,7 +253,7 @@ function addXp(n) {
     ch.level++;
     refreshPlayer(true);
     G.P.hp = Math.min(G.P.maxHp, G.P.hp + G.P.maxHp * 0.4);
-    for (const c of G.party) c.level = Math.max(c.level, ch.level - 1);
+    if (G.canonWorld) for (const c of G.party) c.level = Math.max(c.level, ch.level - 1); // new worlds: participation levelling (Addendum 10 §5)
     sfx('level');
     toast('Level ' + ch.level + '!');
     if (SLOT_LEVELS.includes(ch.level)) toast('A new skill slot unlocks: ' + G.P.kit[SLOT_LEVELS.indexOf(ch.level)].name);
