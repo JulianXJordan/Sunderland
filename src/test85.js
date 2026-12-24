@@ -9,7 +9,7 @@ const mk = (el, shape, extra) => Object.assign({ el, shape, power: 2, mods: [], 
 const kitA = [mk('fire', 'bolt'), mk('fire', 'nova'), mk('fire', 'zone'), mk('frost', 'bolt'), mk('frost', 'heal')];
 chk(!X.viable({ dim: 'el', tag: 'fire' }, [kitA]) && X.viable({ dim: 'el', tag: 'frost' }, [kitA]), 'a Silence that leaves < 3 skills is illegal; one that leaves 3 is legal');
 let bad = 0; for (let s = 0; s < 300; s++) { const S = X.rollSilence(new X.RNG(s), [G.P.kit], []); if (S && !X.viable(S, [G.P.kit])) bad++; } chk(bad === 0, 'rolled Silences always honour ≥3 of 5 for the real kit');
-const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
+const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2); for (let w = 0; w < 12 && !G.enemies.some((e) => !e.dead && !(e.arrive > 0)); w++) run(0.5);
 const P = G.P; P.maxHp = P.hp = 1e7; P.inv = 1e9;
 for (const e of G.enemies) { e.maxHp = e.hp = 1e7; e.inert = true; e.def = 0; e.wards = null; e._wardRolled = true; }
 // silence: the cast does not fire and costs nothing

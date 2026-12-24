@@ -5,9 +5,9 @@ let ok = 0; const chk = (c, m) => { assert(c, m); ok++; if (!c) console.log('  f
 X.startNewGame({ name: 'W', raceI: 5, clsI: 9, seed: 'seedA' }); run(0.3); G.graceT = 9999; G.cutsOff = true;
 G.canonWorld = false;
 { const d0 = X.genCompanion('seedA', 'disc-x', G.chapterInfo); const c0 = { name: d0.name, race: X.RACE_BY_ID[d0.raceId], cls: X.CLS_BY_ID[d0.clsId], level: 3, xp: 0, comp: d0, weapon: null }; c0.kit = X.genKit(d0.seed, c0.race, c0.cls); G.party.push(c0); G.recruited.add(d0.id); }
-const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
+const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2); const R0 = { mana: G.P.mana, stam: G.P.stam }; for (let w = 0; w < 12 && !G.enemies.some((e) => !e.dead && !(e.arrive > 0)); w++) run(0.5);
 const P = G.P, k = X.ARCH[P.ch.cls.arch].res === 'mana' ? 'mana' : 'stam', M = k === 'mana' ? P.maxMana : P.maxStam;
-chk(P[k] <= M * 0.65, 'the encounter starts at about half a bar (' + (P[k] / M * 100).toFixed(0) + '%)');
+chk(R0[k] <= M * 0.65, 'the encounter starts at about half a bar (' + (R0[k] / M * 100).toFixed(0) + '%)');
 P.maxHp = P.hp = 1e7; P.inv = 1e9;
 const foes = G.enemies.filter((e) => !e.dead); for (const e of foes) { e.maxHp = e.hp = 1e7; e.inert = true; e.wards = null; e._wardRolled = true; e._aff2 = true; }
 const T = foes[0];
@@ -33,11 +33,11 @@ chk(!!ally, 'companion present'); if (ally) {
   chk(shooters.length < 2 || onP <= Math.max(Math.floor(shooters.length * 0.6), Math.ceil(shooters.length / 2)), 'no more than 60% of the ranged pack focuses one target (' + onP + '/' + shooters.length + ')');
 }
 // hero wounds: a 30% hit in a won fight, never in a lost one
-P.inv = 0; P.maxHp = P.hp = 1000; const E = foes[1] || foes[0]; E.inert = false;
+P.ch.level = Math.max(P.ch.level, 10); P.inv = 0; P.maxHp = P.hp = 1000; /* Grit (Addendum 13) softens hits below level 10 */ const E = foes[1] || foes[0]; E.inert = false;
 X.hurt(P, 400, E); chk(P._pendW === 1, 'a single hit of 30%+ marks a wound');
 for (const e of G.enemies) { e.hp = 0; X.kill(e, P); } run(5, () => { for (const e of G.enemies) if (!e.dead) { e.hp = 0; X.kill(e, P); } });
 chk(X.heroW() === 1, 'the fight is won: the wound is kept');
-const mh = X.deriveStats(P.ch).maxHp; X.setHeroW(0); const fh = X.deriveStats(P.ch).maxHp; X.setHeroW(1); chk(Math.abs(mh / fh - 0.95) < 0.01, 'a hero wound: −5% max health');
+const mh = X.deriveStats(P.ch).maxHp; X.setHeroW(0); const fh = X.deriveStats(P.ch).maxHp; X.setHeroW(1); chk(Math.abs(mh / fh - 0.95) < 0.01, 'a hero wound: −5% max health (' + mh + '/' + fh + ')');
 if (G.state !== 'explore') { X.leaveArena(); run(3); }
 G.gold = 5000; X.campfireClick('hwound'); chk(X.heroW() === 0, 'camp dressing clears the first wound');
 // affixes

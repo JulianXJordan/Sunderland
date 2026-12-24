@@ -146,7 +146,7 @@ function dhBossOf() { return G.enemies.find((e) => !e.dead && e.boss && e.fam &&
     const r = ba.apply(this, arguments);
     try {
       G._dhAmb = null; G._dhDrop = null;
-      if (G.canonWorld || keep === true || G.realm) return r;
+      if (G.canonWorld || (keep === true && !(G.encPack && G.encPack.mega)) || G.realm) return r;
       const pk = G.encPack; if (!pk || !(pk.boss || pk.mega) || pk.god || pk.enc === 'god' || pk.enc === 'colo') return r;
       if (heroW() >= 2) return r; // the wound suppression: Addendum 7 priced these fights as two-party encounters
       if (!dvs().list.length) return r; // no relic, no hunt

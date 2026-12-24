@@ -12,7 +12,7 @@ chk(n.none > 120 && n.scatter > 40 && n.wave > 40 && n.nova > 40 && n.lob > 200,
 chk(JSON.stringify(X.prjRoll({ shape: 'bolt', seed: 77 })) === JSON.stringify(X.prjRoll({ shape: 'bolt', seed: 77 })), 'recipes are deterministic from the seed');
 chk(X.prjRoll({ shape: 'volley', seed: 3 }) === null && X.prjRoll({ shape: 'zone', seed: 3 }) === null, 'only projectile shapes carry recipes');
 // fight
-const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
+const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2); for (let w = 0; w < 12 && !G.enemies.some((e) => !e.dead && !(e.arrive > 0)); w++) run(0.5);
 G.P.maxHp = G.P.hp = 1e7; G.P.inv = 1e9;
 const foes = G.enemies.filter((e) => !e.dead); for (const e of foes) { e.maxHp = e.hp = 1e6; e.inert = true; }
 const base = { shape: 'bolt', el: 'fire', power: 2, mods: [], name: 'Test Bolt', seed: 1, tier: 1, _prjForce: 'none' };

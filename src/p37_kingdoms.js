@@ -131,6 +131,9 @@ const KINGDOM = {
   iron: { n: 'Forgeheim', ruler: 'Forge-Lord Brannoc', style: 'iron', stone: '#4a4a50', roof: '#2a2a2e', trim: '#b05a2a', glow: '#ff8a3a', d: 'Smoke, sparks and hammering. Forgeheim never sleeps; its furnaces light the clouds orange all night.' },
   veil: { n: 'the Umbral Spire', ruler: 'the Veiled Oracle', style: 'veil', stone: '#2a2434', roof: '#1a1422', trim: '#7a4ab0', glow: '#c08aff', d: 'Black spires and silent streets. Every window is lit, and every face is masked.' },
 };
+// the seat's architecture with its current holder's ruler: canon worlds never change hands
+function kCtrl(seat) { try { if (G.canonWorld) return seat; const R = ext().kgdm && ext().kgdm[seat]; return (R && R.controller) || seat; } catch (e) { return seat; } }
+function kView(seat) { const K = KINGDOM[seat]; try { const R = !G.canonWorld && ext().kgdm && ext().kgdm[seat]; if (R && R.governor) return Object.assign({}, K, { ruler: R.governor.name + ', ' + R.governor.title }); } catch (e) {} return K; }
 function kingdomCells() {
   if (kingdomCells.c && kingdomCells.s === WORLD_SEED) return kingdomCells.c;
   const r = new RNG(WORLD_SEED + '|kingdoms'), off = r.range(0, TAU), out = {};
@@ -143,13 +146,13 @@ function kingdomCells() {
     const key = cx + ',' + cz, fid = kingdomCells()[key];
     if (!fid) return li(cx, cz);
     const x = (cx + 0.5) * LM_CELL, z = (cz + 0.5) * LM_CELL, K = KINGDOM[fid];
-    return { key, x, z, y: heightAt(x, z), biome: BB(biomeAt(x, z)), v: 0, seed: hashStr(WORLD_SEED + '|kg|' + fid), name: K.n, fid, kingdom: true };
+    return { key, x, z, y: heightAt(x, z), biome: BB(biomeAt(x, z)), v: 0, seed: hashStr(WORLD_SEED + '|kg|' + fid), name: K.n, fid: kCtrl(fid), seat: fid, kingdom: true };
   };
   const bl = buildLandmark;
   buildLandmark = function (d) { return d.kingdom ? buildKingdom(d) : bl(d); };
 }
 function buildKingdom(d) {
-  const K = KINGDOM[d.fid], F = FAC[d.fid], rng = new RNG(d.seed), items = [], glow = [], cols = [], oy = Math.max(d.y, WL + 1) - 0.5;
+  const K = Object.assign({}, KINGDOM[d.seat || d.fid], { trim: KINGDOM[d.fid].trim, glow: KINGDOM[d.fid].glow }), F = FAC[d.fid], rng = new RNG(d.seed), items = [], glow = [], cols = [], oy = Math.max(d.y, WL + 1) - 0.5;
   const C = (h) => hexRgb(h);
   const add = (geo, x, y, z, sx, sy, sz, col, rx, ry, rz) => items.push({ geo, m: mat(d.x + x, oy + y, d.z + z, sx, sy, sz, rx, ry, rz), c: C(col) });
   const gl = (geo, x, y, z, sx, sy, sz, col, rx, ry, rz) => glow.push({ geo, m: mat(d.x + x, oy + y, d.z + z, sx, sy, sz, rx, ry, rz), c: C(col) });
@@ -219,13 +222,13 @@ function buildKingdom(d) {
   const mi = megaInfo;
   megaInfo = function (lm) {
     if (!lm.kingdom) return mi(lm);
-    const K = KINGDOM[lm.fid], F = FAC[lm.fid], key = 'L' + lm.key, rng = new RNG(WORLD_SEED + '|siege|' + key);
+    const K = KINGDOM[lm.seat || lm.fid], F = FAC[lm.fid], key = 'L' + lm.key, rng = new RNG(WORLD_SEED + '|siege|' + key);
     const lord = (F.rank || 'Lord') + '-Commander of ' + K.n;
-    return { key, x: lm.x, z: lm.z, biome: lm.biome, theme: 'crypt', kind: 'dungeon', name: 'Siege of ' + K.n, rooms: 24 + rng.int(0, 8), mega: true, kingdom: true, fid: lm.fid, seed: rng.int(1, 1e9),
+    return { key, x: lm.x, z: lm.z, biome: lm.biome, theme: 'crypt', kind: 'dungeon', name: 'Siege of ' + K.n, rooms: 24 + rng.int(0, 8), mega: true, kingdom: true, fid: lm.fid, seat: lm.seat || lm.fid, seed: rng.int(1, 1e9),
       bossFam: { id: 'dgboss', name: lord, plural: lord, shape: 'humanoid', abil: 'summoner', el: F.el, col: F.col2, acc: F.col, hp: 1.5, dmg: 1.2, spd: MSTAT.humanoid.spd, sc: 1.5, seed: rng.int(1, 1e9) } };
   };
   const mp = megaPack;
-  megaPack = function (lm) { const p = mp(lm); if (lm.kingdom) { p.kingdom = lm.fid; p.level = clamp(G.P.ch.level + 5, 5, 95); } return p; };
+  megaPack = function (lm) { const p = mp(lm); if (lm.kingdom) { p.kingdom = lm.fid; p.seat = lm.seat || lm.fid; p.level = clamp(G.P.ch.level + 5, 5, 95); } return p; };
   const bd = buildDungeonWaves;
   buildDungeonWaves = function (pack) {
     const w = bd(pack); if (!pack.kingdom) return w;
@@ -239,7 +242,7 @@ function buildKingdom(d) {
   const lp = lmPrompt;
   lmPrompt = function (lm) {
     if (!lm.kingdom) return lp(lm);
-    const st = standing(lm.fid), K = KINGDOM[lm.fid];
+    const st = standing(lm.fid), K = KINGDOM[lm.seat || lm.fid];
     if (st === 'sworn' || st === 'friend') return 'Enter ' + K.n + ', seat of ' + FAC[lm.fid].n;
     if (st === 'enemy') return 'Storm ' + K.n + ' (' + megaInfo(lm).rooms + ' chambers of fortress)';
     return K.n + ' — the gates are shut to strangers';
@@ -248,8 +251,8 @@ function buildKingdom(d) {
   startEncounter = function (pack) {
     if (pack && pack.mega && pack.dg && pack.dg.kingdom && !pack.gateOk) {
       const st = standing(pack.dg.fid);
-      if (st === 'sworn' || st === 'friend') { openCourt(pack.dg.fid); return; }
-      if (st === 'neutral') { toast('The gates of ' + KINGDOM[pack.dg.fid].n + ' stay shut. Earn their friendship — or their hatred.'); G.graceT = 3; return; }
+      if (st === 'sworn' || st === 'friend') { openCourt(pack.dg.fid, pack.dg.seat); return; }
+      if (st === 'neutral') { toast('The gates of ' + KINGDOM[pack.dg.seat || pack.dg.fid].n + ' stay shut. Earn their friendship — or their hatred.'); G.graceT = 3; return; }
     }
     return se(pack);
   };
@@ -265,15 +268,15 @@ function buildKingdom(d) {
   };
 }
 // the court: what a friendly kingdom offers
-function openCourt(fid) {
-  const K = KINGDOM[fid], F = FAC[fid];
-  G.paused = true; G.dialog = { court: fid, data: { name: K.n, id: 'court' } };
+function openCourt(fid, seat) {
+  const K = KINGDOM[seat || fid], F = FAC[fid];
+  G.paused = true; G.dialog = { court: fid, seat: seat || fid, data: { name: K.n, id: 'court' } };
   try { document.exitPointerLock && document.exitPointerLock(); } catch (e) {}
   $('dialog').classList.remove('hidden'); $('dwho').textContent = K.n; $('dsub').textContent = 'Seat of ' + F.n;
   courtMenu(fid);
 }
 function courtMenu(fid, text) {
-  const K = KINGDOM[fid], F = FAC[fid], st = standing(fid), e = ext(), P = G.P;
+  const K = kView(G.dialog && G.dialog.seat || fid), F = FAC[fid], st = standing(fid), e = ext(), P = G.P;
   const greet = st === 'sworn' ? 'The guards at the gate strike their spears on the stones as you pass. One of their own has come home.' : 'The guards let you through with a nod. You are a friend of ' + F.short + ', and that is enough.';
   const o = [['Rest in the barracks (free, full heal)', 'krest'], ['Visit the royal quartermaster', 'kshop'], ['Seek an audience with ' + K.ruler, 'kaud'], ['Sit at the war council', 'kwar']];
   if (st === 'sworn' && typeof grantFactionArmor === 'function') o.push(['Collect your ' + F.short + ' armour from the armoury', 'karm']);
@@ -281,7 +284,7 @@ function courtMenu(fid, text) {
   dlgText(text || greet + '\n\n' + K.d, o);
 }
 function courtClick(a) {
-  const fid = G.dialog.court, K = KINGDOM[fid], F = FAC[fid], P = G.P, e = ext(), st = standing(fid);
+  const fid = G.dialog.court, K = kView(G.dialog.seat || fid), F = FAC[fid], P = G.P, e = ext(), st = standing(fid);
   if (a === 'krest') { P.hp = P.maxHp; P.mana = P.maxMana; P.stam = P.maxStam; for (const c of G.allies) if (c.kind === 'ally') c.hp = c.maxHp; saveGame(); return courtMenu(fid, 'You sleep behind the thickest walls in the land. For one night, nothing hunts you.'); }
   if (a === 'kshop') {
     const day = gameDay(), key = fid + '|qm|' + G.chapter + '|' + day, r = new RNG(hashStr(key)), disc = st === 'sworn' ? 0.6 : 0.8;

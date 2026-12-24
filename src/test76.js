@@ -8,7 +8,7 @@ const ids = {}; for (let s = 0; s < 500; s++) { const R = X.prjOf({ shape: 'bolt
 chk(['split', 'swarm', 'helix', 'lance', 'sticky'].every((k) => ids[k] > 25), 'Band III bolts roll the new types: ' + JSON.stringify(ids));
 let orb = 0; for (let s = 0; s < 200; s++) { const R = X.prjOf({ shape: 'volley', id: 'v' + s, tier: 3 }); if (R && R.id === 'orbit') { orb++; if (R.charge) orb = -999; } } chk(orb > 30, 'volleys roll orbits, never charged (' + orb + ')');
 let b2 = 0; for (let s = 0; s < 300; s++) { const R = X.prjOf({ shape: 'bolt', id: 'f' + s, tier: 2 }); if (R && ['split', 'swarm', 'helix', 'lance', 'sticky', 'orbit'].includes(R.id)) b2++; } chk(b2 === 0, 'Band II skills never roll Band III axes');
-const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
+const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2); for (let w = 0; w < 12 && !G.enemies.some((e) => !e.dead && !(e.arrive > 0)); w++) run(0.5);
 const P = G.P; P.maxHp = P.hp = 1e7; P.inv = 1e9;
 const foes = G.enemies.filter((e) => !e.dead); for (const e of foes) { e.maxHp = e.hp = 1e6; e.inert = true; e.def = 0; e.pos.set(e.pos.x, 0, e.pos.z + 60); }
 const base = { shape: 'bolt', el: 'fire', power: 2, mods: [], name: 'B3', id: 'sB3', tier: 3, slot: 2, cost: 1, cd: 1, res: 'mana' };

@@ -10,7 +10,7 @@ chk(['homing', 'ricochet', 'boomerang', 'chain', 'trail', 'scatter'].every((k) =
 let b1bad = 0; for (let s = 0; s < 300; s++) { const R = X.prjOf({ shape: 'bolt', id: 'c' + s, tier: 1, slot: 1 }); if (R && !['scatter', 'wave', 'nova'].includes(R.id)) b1bad++; if (R && R.charge) b1bad++; }
 chk(b1bad === 0, 'Band I skills never roll Band II axes or charge');
 let chg = 0; for (let s = 0; s < 400; s++) { const R = X.prjOf({ shape: 'bolt', id: 'd' + s, tier: 2 }); if (R && R.charge) chg++; } chk(chg > 40, 'charge rides some Band II recipes (' + chg + '/400)');
-const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
+const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2); for (let w = 0; w < 12 && !G.enemies.some((e) => !e.dead && !(e.arrive > 0)); w++) run(0.5);
 G.P.maxHp = G.P.hp = 1e7; G.P.inv = 1e9; G.P.mana = G.P.stam = 1e6;
 const foes = G.enemies.filter((e) => !e.dead); for (const e of foes) { e.maxHp = e.hp = 1e6; e.inert = true; e.def = 0; }
 const base = { shape: 'bolt', el: 'fire', power: 2, mods: [], name: 'B2', id: 'sB2', tier: 2, slot: 2, cost: 1, cd: 1, res: 'mana' };

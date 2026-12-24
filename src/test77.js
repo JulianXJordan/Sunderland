@@ -4,7 +4,7 @@ X.boot();
 let ok = 0; const chk = (c, m) => { assert(c, m); ok++; if (!c) console.log('  failed:', m); };
 X.startNewGame({ name: 'M', raceI: 5, clsI: 9, seed: 'seedA' }); run(0.3); G.graceT = 9999; G.cutsOff = true;
 G.canonWorld = false;
-const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2);
+const p = Array.from(G.packs.values()).find((q) => !q.boss && (q.nw || 1) <= 2); G.P.pos.set(p.x + 6, 0, p.z); X.startEncounter(p); run(1.2); for (let w = 0; w < 12 && !G.enemies.some((e) => !e.dead && !(e.arrive > 0)); w++) run(0.5);
 const P = G.P; P.maxHp = P.hp = 1e7; P.inv = 1e9;
 const foes = G.enemies.filter((e) => !e.dead); for (const e of foes) { e.maxHp = e.hp = 1e6; e.inert = true; e.def = 0; }
 const fsk = { shape: 'flight', el: 'radiant', power: 1, mods: [], name: 'Wings', id: 'fw', tier: 1, slot: 2, cost: 0, cd: 1, res: 'mana' };
