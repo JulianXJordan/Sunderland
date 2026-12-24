@@ -27,12 +27,13 @@ X.campfireClick('cq:0'); const dA = X.cdata(A), sp = X.cqActive(A);
 chk(sp && sp.t.indexOf(A.comp.muster.thread.foe) >= 0, 'the first oath is about their thread: ' + (sp && sp.t));
 dA.prog = 999; const lv0 = A.level, xp0 = A.xp; X.campfireClick('cq:0'); chk(dA.done.length === 1 && (A.level > lv0 || A.xp > xp0), 'their own quest pays them a quest award');
 // revelations
-dA.bond = 1; X.campfireClick('cp:0'); chk(els.dopts.innerHTML.indexOf('crv:0') < 0, 'no revelation below bond 2');
-dA.bond = 2; X.campfireClick('cp:0'); chk(els.dopts.innerHTML.indexOf('crv:0') >= 0, 'bond 2 opens the first revelation');
-X.campfireClick('crv:0'); chk(dA.rev === 1 && els.dtx.textContent.indexOf(A.comp.muster.upbringing.livelihood) >= 0, 'the life before: ' + els.dtx.textContent.slice(0, 80));
+const rv = () => { dA.talked = -1; X.campfireClick('ct:0'); const cls = G._cv && G._cv.cls, txt = els.dtx.textContent; if (G._cv) X.campfireClick('cv:0:0'); if (G._cv) X.campfireClick('cv:0:0'); return [cls, txt]; };
+dA.bond = 1; let rr = rv(); chk(rr[0] !== 'reveal' && (dA.rev || 0) === 0, 'no revelation below bond 2');
+dA.bond = 2; rr = rv(); chk(rr[0] === 'reveal', 'bond 2 brings the first revelation to the fire');
+chk(dA.rev === 1 && rr[1].indexOf(A.comp.muster.upbringing.livelihood) >= 0, 'the life before: ' + rr[1].slice(0, 80));
 // beat 2 needs the origin revelation
 X.campfireClick('cq:0'); dA.prog = 999; X.campfireClick('cq:0'); chk(dA.done.length === 1 && /day it happened/.test(els.dtx.textContent), 'Old Wounds waits until they have told you the day it happened');
-dA.bond = 5; X.campfireClick('crv:0'); chk(dA.rev === 2 && els.dtx.textContent.indexOf(A.comp.muster.origin.lost) >= 0, 'the origin revelation names the loss');
+dA.bond = 5; rr = rv(); chk(dA.rev === 2 && rr[1].indexOf(A.comp.muster.origin.lost) >= 0, 'the origin revelation names the loss');
 X.campfireClick('cq:0'); chk(dA.done.length === 2, 'then the oath can be fulfilled');
 // final oath and the kept arc's offer
 X.gates()[A.comp.id] = { state: 'joined', arc: 'kept' };
