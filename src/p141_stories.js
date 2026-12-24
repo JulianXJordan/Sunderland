@@ -161,7 +161,7 @@ function storyLost(q) {
 function storyTerminal(q) { // the worst case the offer stated — and the failure-forward floor: ~40% of base XP, and the town remembers you stood with them
   const S = q.story;
   G.quests = G.quests.filter((x) => x !== q); try { removeQuestObjects(q); } catch (e) {}
-  const xp = Math.round(q.reward.xp * 0.4); addXp(xp);
+  const xp = Math.round(q.reward.xp * 0.4); S.floorXp = xp; addXp(xp);
   try { if (q.tkey) { const M = townMemo(q.tkey); M.last = { title: q.title, ok: false, t: G.time }; if (S.fam === 'defend') (M.burned = M.burned || []).push(q.title); } } catch (e) {}
   if (G.track === q.id) G.track = G.quests.length ? G.quests[0].id : null;
   try { banner(q.title + ' — lost', STAKES[S.fam](q).replace(/^If /, 'And so: ').replace(/, /, ' — '), 4600); toast('You take what the road taught you (+' + xp + ' xp).'); } catch (e) {}

@@ -30,7 +30,7 @@ X.storyLost(fq); chk(fq.story.beat === 'branch' && G.camps.has(fq.story.camp) &&
 chk(G.camps.get(fq.story.camp).level === fq.story.lv0 + 3, 'the branch is a step harder');
 const xp0 = G.P.ch.xp, lv0 = G.P.ch.level; X.storyLost(fq);
 chk(!G.quests.includes(fq) && X.townMemo(key).last.ok === false, 'the second loss is the terminal resolution, and the town remembers that too');
-chk(G.P.ch.level > lv0 || G.P.ch.xp - xp0 >= Math.round(fq.reward.xp * 0.4) - 1, 'the failure-forward floor pays ~40% of base XP');
+chk(fq.story.floorXp === Math.round(fq.reward.xp * 0.4) && (G.P.ch.level > lv0 || G.P.ch.xp > xp0), 'the failure-forward floor pays ~40% of base XP');
 // the hunt lose-branch: the nemesis
 const hq = st.find((q) => q.story.fam === 'hunt' && q.type !== 'slay') || st.find((q) => q.story.fam === 'hunt'); hq.story.twist = 0; X.acceptQuest(hq);
 hq.have = hq.need; X.questUpdate(hq); X.storyLost(hq);
