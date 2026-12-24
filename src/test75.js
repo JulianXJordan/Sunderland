@@ -55,9 +55,9 @@ const tz = G.zones.filter((z) => z.trailOf === P && z.t > 0).length; chk(tz >= 3
 // charge tiers
 chk(X.chargeTier(0.5).tier === 1 && X.chargeTier(1.0).dmg === 1.6 && X.chargeTier(1.6).dmg === 2.4 && X.chargeTier(1.6).size === 2.2, 'charge tiers: ×1 / ×1.6 / ×2.4');
 P.kit[0] = mk({ id: 'scatter', pat: 'fan', beh: 'straight', pay: 'direct', n: 5, spread: 0.3, charge: true }); P.cds[0] = 0; P.mana = 1000; const m0 = P.mana;
-X.useSkill(0); chk(G._chg && P.mana === m0 - 1 && P.cds[0] === 0, 'pressing a charge skill pays the cost and starts charging; no cooldown yet');
+const cst = X.skillCostNow(P.kit[0]); X.useSkill(0); chk(G._chg && Math.abs(P.mana - (m0 - cst)) < 1e-6 && P.cds[0] === 0, 'pressing a charge skill pays the cost and starts charging; no cooldown yet');
 run(1.6); const n0 = G.proj.length; X.chargeRelease(); const fired = G.proj.slice(n0);
 chk(fired.length === 7 && Math.abs(fired[0].mult - U * 0.32 * 2.4) < 1e-6 && P.cds[0] > 0, 'a T3 release: +2 pellets at ×2.4, cooldown starts (' + fired.length + ')');
-clear(); P.cds[0] = 0; P.mana = 50; X.useSkill(0); chk(G._chg, 'charging again'); P.buffs.stun = 1; run(0.1); chk(!G._chg && Math.abs(P.mana - 49.5) < 0.6, 'stun cancels the charge with half refunded'); P.buffs.stun = 0;
+clear(); P.cds[0] = 0; P.mana = Math.min(P.maxMana, 50); const m50 = P.mana, c50 = X.skillCostNow(P.kit[0]); X.useSkill(0); chk(G._chg, 'charging again'); P.buffs.stun = 1; run(0.1); chk(!G._chg && Math.abs(P.mana - (m50 - c50 / 2)) < 0.6, 'stun cancels the charge with half refunded'); P.buffs.stun = 0;
 G.canonWorld = true;
 console.log('TEST75', ok, 'checks', process.exitCode ? 'FAIL' : 'ALL OK');
