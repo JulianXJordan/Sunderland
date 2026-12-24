@@ -262,7 +262,7 @@ function lmNear(P) {
 function lmPrompt(lm) { const d = megaInfo(lm), s = ext().mega[d.key] || 0; return 'Descend into the ' + d.name + ' (' + d.rooms + ' chambers' + (s ? ', camp at ' + s : '') + ')'; }
 function campStock(pack) {
   const rng = new RNG(hashStr(G.seed + pack.id + '|camp|' + G.dgRoom)), ch = G.P.ch, out = [];
-  for (let i = 0; i < 3; i++) { const it = genItem(rng, pack.level + Math.floor(G.dgRoom * 0.12) + 1, i === 0 ? 'weapon' : randSlot(rng), 2, ch.cls); out.push({ it, cost: Math.round(itemValue(it) * 2.2) }); }
+  for (let i = 0; i < 3; i++) { const it = genItem(rng, pack.level + Math.floor(G.dgRoom * 0.12) + 1, i === 0 ? 'weapon' : randSlot(rng), 2, ch.cls); out.push({ it, cost: WP(itemValue(it) * 2.2, 'gear', it.q) }); }
   return out;
 }
 function megaCamp() {
@@ -279,7 +279,7 @@ function megaCamp() {
   return true;
 }
 function campMenu(text) {
-  const pack = G.dialog.camp, opts = [['Rest by the fire (heal fully and save)', 'crest'], ['Buy a health potion (25g)', 'cpot'], ['Buy 3 potions (65g)', 'cpot3']];
+  const pack = G.dialog.camp, opts = [['Rest by the fire (heal fully and save)', 'crest'], ['Buy a health potion (' + WP(25, 'potion', 0, 1) + 'g)', 'cpot'], ['Buy 3 potions (' + WP(65, 'potion', 0, 3) + 'g)', 'cpot3']];
   pack.stock.forEach((s, i) => { if (!pack.bought[i]) opts.push(['Buy ' + s.it.name + ' — ' + itemTip(s.it) + ' (' + s.cost + 'g)', 'cbuy:' + i]); });
   if ((G.bag || []).length) opts.push(['Sell everything in your bag', 'csell']);
   opts.push(['Press on to chamber ' + (G.dgRoom + 2), 'cgo'], ['Leave the dungeon (you can return to this camp)', 'cexit']);
@@ -288,7 +288,7 @@ function campMenu(text) {
 function campClick(a) {
   const pack = G.dialog.camp, P = G.P;
   if (a === 'crest') { P.hp = P.maxHp; P.mana = P.maxMana; P.stam = P.maxStam; for (const al of G.allies) if (al.kind === 'ally') { al.down = false; al.hp = al.maxHp; al.m.g.rotation.z = 0; if (al.bar) al.bar.visible = true; } saveGame(); sfx('level'); return campMenu('You sleep without dreaming. The game is saved.'); }
-  if (a === 'cpot' || a === 'cpot3') { const n = a === 'cpot' ? 1 : 3, c = a === 'cpot' ? 25 : 65; if (G.gold < c) return campMenu('“Coin first.”'); G.gold -= c; G.potions += n; sfx('pick'); return campMenu('“Drink it before you need it, not after.”'); }
+  if (a === 'cpot' || a === 'cpot3') { const n = a === 'cpot' ? 1 : 3, c = a === 'cpot' ? WP(25, 'potion', 0, 1) : WP(65, 'potion', 0, 3); if (G.gold < c) return campMenu('“Coin first.”'); G.gold -= c; G.potions += n; sfx('pick'); return campMenu('“Drink it before you need it, not after.”'); }
   if (a.indexOf('cbuy:') === 0) { const i = +a.slice(5), s = pack.stock[i]; if (!s || pack.bought[i]) return campMenu('“Gone.”'); if (G.gold < s.cost) return campMenu('“That one costs ' + s.cost + '.”'); G.gold -= s.cost; pack.bought[i] = true; giveItem(s.it, true); sfx('pick'); return campMenu('“It has seen worse places than this. Barely.”'); }
   if (a === 'csell') { let g = 0; for (const it of G.bag) g += itemValue(it); G.bag = []; G.gold += g; sfx('pick'); return campMenu('“I will take the lot.” You receive ' + g + ' gold.'); }
   if (a === 'cgo' || a === 'leave') { closeDialog(); nextDungeonRoom(); return; }

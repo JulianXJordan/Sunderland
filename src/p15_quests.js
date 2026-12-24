@@ -287,8 +287,8 @@ function npcMenu(npc, text) {
   if (q) opts.push(q.ready ? ['Report: ' + q.title, 'qturn'] : ['About your request: ' + q.title + ' (' + progressText(q) + ')', 'qprog']);
   else if ((G.qn[d.id] || 0) < qmaxFor(d)) opts.push([d.fid ? 'Ask what ' + FAC[d.fid].n + ' needs done' : d.role === 'guild' ? 'Ask for the Guild’s next task' : d.role === 'board' ? 'Look over the contract board' : d.role === 'king' ? 'Ask what the crown requires' : 'Ask if they need help', 'qoffer']);
   if (d.role === 'companion') opts.push(['Ask why they fight', 'why'], ['Invite to your party', 'recruit']);
-  if (d.role === 'innkeeper') opts.push(['Rest by the fire (heal and save)', 'rest'], ['Buy a health potion (20g)', 'buy'], ['Ask for rumors', 'rumor']);
-  if (d.role === 'merchant') opts.push(['Buy a health potion (15g)', 'mbuy'], ['Buy 3 potions (40g)', 'mbuy3']);
+  if (d.role === 'innkeeper') opts.push(['Rest by the fire (heal and save)', 'rest'], ['Buy a health potion (' + WP(20, 'potion', 0, 1) + 'g)', 'buy'], ['Ask for rumors', 'rumor']);
+  if (d.role === 'merchant') opts.push(['Buy a health potion (' + WP(15, 'potion', 0, 1) + 'g)', 'mbuy'], ['Buy 3 potions (' + WP(40, 'potion', 0, 3) + 'g)', 'mbuy3']);
   if (d.role === 'smith') { const f = forgeOffer(); opts.push(['Commission ' + f.w.name + ' (dmg ' + f.w.dmg + ') for ' + f.cost + 'g', 'forge']); }
   if (d.role === 'priest') opts.push(['Ask for healing (free)', 'heal']);
   factionMenu(npc, opts);
@@ -333,9 +333,9 @@ function dialogClick(e) {
     return dlgText('“' + d.join + '”', [['Onward', 'leave']]);
   }
   if (a === 'rest') { G.P.hp = G.P.maxHp; G.P.mana = G.P.maxMana; G.P.stam = G.P.maxStam; saveGame(); toast('You rest by the fire. Game saved.'); return dlgText('The fire pops. You wake rested, with the road still waiting.', [['Leave', 'leave']]); }
-  if (a === 'buy') { if (G.gold >= 20) { G.gold -= 20; G.potions++; sfx('pick'); return dlgText('One potion, clear and bitter. You now carry ' + G.potions + '.', [['Buy another (20g)', 'buy'], ['Leave', 'leave']]); } return dlgText('Come back when your purse is heavier.', [['Leave', 'leave']]); }
+  if (a === 'buy') { const c1 = WP(20, 'potion', 0, 1); if (G.gold >= c1) { G.gold -= c1; G.potions++; sfx('pick'); return dlgText('One potion, clear and bitter. You now carry ' + G.potions + '.', [['Buy another (' + WP(20, 'potion', 0, 1) + 'g)', 'buy'], ['Leave', 'leave']]); } return dlgText('Come back when your purse is heavier.', [['Leave', 'leave']]); }
   if (a === 'mbuy' || a === 'mbuy3') {
-    const n = a === 'mbuy' ? 1 : 3, c = a === 'mbuy' ? 15 : 40;
+    const n = a === 'mbuy' ? 1 : 3, c = a === 'mbuy' ? WP(15, 'potion', 0, 1) : WP(40, 'potion', 0, 3);
     if (G.gold < c) return dlgText('Coin first, miracles after.', [['Back', 'back']]);
     G.gold -= c; G.potions += n; sfx('pick'); return dlgText('Sold. You now carry ' + G.potions + ' potions.', [['Back', 'back'], ['Leave', 'leave']]);
   }

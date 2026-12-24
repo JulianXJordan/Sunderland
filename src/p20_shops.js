@@ -46,7 +46,7 @@ function armorStock(d) {
   SLOTS.forEach((sl, i) => {
     const rng = new RNG(hashStr(G.seed + '|arm|' + d.id + '|' + (G.stockN || 0) + '|' + Math.floor(ch.level / 3) + '|' + i));
     const it = genItem(rng, lvl, sl, tier >= 3 ? 2 : tier >= 2 ? 1 : 0, ch.cls);
-    it.price = Math.round(itemValue(it) * 3 + 15); it.sid = d.id + '|' + (G.stockN || 0) + '|' + Math.floor(ch.level / 3) + '|' + i;
+    it.price = WP(itemValue(it) * 3 + 15, 'gear', it.q); it.sid = d.id + '|' + (G.stockN || 0) + '|' + Math.floor(ch.level / 3) + '|' + i;
     if (!(G.soldStock && G.soldStock.has(it.sid))) out.push(it);
   });
   return out;
@@ -61,7 +61,7 @@ function tomeStock(d) {
     const dmg = DMG_SHAPES.has(sk.shape), pool = (dmg ? Object.keys(MODS).filter((m) => !(MODS[m].only && !MODS[m].only.includes(sk.shape))) : ['swift', 'wide']).filter((m) => !sk.mods.includes(m));
     if (sk.mods.length < 2 + (i === 2 ? 1 : 0) && pool.length) sk.mods.push(rng.pick(pool));
     sk.base = base.base; sk.name = i === 1 ? base.name : rng.pick(EL[el].adj) + ' ' + base.base;
-    sk.price = 140 + ch.level * 26 + i * 70; sk.sid = d.id + '|t|' + (G.stockN || 0) + '|' + Math.floor(ch.level / 4) + '|' + i;
+    sk.price = WP(140 + ch.level * 26 + i * 70, 'tome'); sk.sid = d.id + '|t|' + (G.stockN || 0) + '|' + Math.floor(ch.level / 4) + '|' + i;
     if (!(G.soldStock && G.soldStock.has(sk.sid))) out.push(sk);
   }
   return out;
@@ -123,14 +123,14 @@ function shopClick(a, npc) {
     return true;
   }
   if (a === 'pets') {
-    dlgText('“Beasts that are raised with care will fight at your side. You can keep one at a time; a new one replaces the old.”', PETS.map((p) => [p.n + ' (' + p.shape + ') • ' + p.price + 'g' + (G.pet && G.pet.id === p.id ? ' • yours' : ''), 'pbuy:' + p.id]).concat([['Back', 'back'], ['Leave', 'leave']]));
+    dlgText('“Beasts that are raised with care will fight at your side. You can keep one at a time; a new one replaces the old.”', PETS.map((p) => [p.n + ' (' + p.shape + ') • ' + WP(p.price, 'plain') + 'g' + (G.pet && G.pet.id === p.id ? ' • yours' : ''), 'pbuy:' + p.id]).concat([['Back', 'back'], ['Leave', 'leave']]));
     return true;
   }
   if (a.startsWith('pbuy:')) {
     const p = PET_BY_ID[a.slice(5)];
     if (!p || (G.pet && G.pet.id === p.id)) { dlgText('“You already have that one.”', [['Back', 'pets']]); return true; }
-    if (G.gold < p.price) { dlgText('“' + p.price + ' gold for the ' + p.n + '. They eat well.”', [['Back', 'pets']]); return true; }
-    G.gold -= p.price; G.pet = { id: p.id, bond: 0 }; syncPet(true); sfx('level'); toast(p.n + ' follows you now.'); saveGame();
+    if (G.gold < WP(p.price, 'plain')) { dlgText('“' + WP(p.price, 'plain') + ' gold for the ' + p.n + '. They eat well.”', [['Back', 'pets']]); return true; }
+    G.gold -= WP(p.price, 'plain'); G.pet = { id: p.id, bond: 0 }; syncPet(true); sfx('level'); toast(p.n + ' follows you now.'); saveGame();
     dlgText('“' + p.d + ' Treat it well.”', [['Back', 'back'], ['Leave', 'leave']]);
     return true;
   }
