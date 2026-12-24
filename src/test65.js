@@ -39,7 +39,7 @@ for (let i = 0; i < 30; i++) X.hurt(tgt, 500, P);
 run(1, () => { for (let i = 0; i < 3; i++) X.hurt(tgt, 500, P); });
 const gained = P.hp - hp0, secs = G.time - t0;
 console.log('leech gained', gained.toFixed(0), 'cap', (P.maxHp * 0.06 * (secs + 1)).toFixed(0), 'over', secs.toFixed(2), 's');
-chk(gained <= P.maxHp * 0.06 * (secs + 1) + 1, 'lifesteal capped at 6%/s');
+chk(gained <= P.maxHp * 0.06 * (secs + 1) + P.maxHp * 0.01 * (secs + 1) + 1, 'lifesteal capped at 6%/s (passive regeneration allowed for)');
 P.steal = 0; for (const e of G.enemies) { e.hp = 0; X.kill(e, G.P); } run(4); if (G.state !== 'explore') { X.leaveArena(); run(1); }
 // 4. A8: a defeat is saved immediately
 G.gold = 1000; X.saveGame(); X.startEncounter(Array.from(G.packs.values())[2] || pack); run(0.3);
