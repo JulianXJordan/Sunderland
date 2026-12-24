@@ -35,7 +35,7 @@ function skillCine(c, sk, dir, aim, k, cast) {
   // 2: the release — the skill fires, camera swings wide round the caster and the effect
   const wide = k === 'divine' ? 11 : k === 'transform' ? 7.5 : 9;
   shots.push({ cam: (kk) => { const e = kk * kk * (3 - 2 * kk), a = a0 + 0.3 + e * 1.6, cx = lerp(c.pos.x, (c.pos.x + tx) / 2, 0.6), cz = lerp(c.pos.z, (c.pos.z + tz) / 2, 0.6), rr = wide + e * 3; return [cx + Math.cos(a) * rr, gy + 2.2 + e * 2.5, cz + Math.sin(a) * rr, cx, gy + ht * 0.55, cz]; },
-    line: k === 'transform' ? (name + ' becomes ' + (FORM_NAME[FORM_SHAPE[sk.el] || 'beast'] || 'something terrible') + '.') : sk.name + '.', col, d: 2.6, voice: false,
+    line: k === 'transform' ? (name + ' becomes ' + ((typeof formNameOf === 'function' ? formNameOf(sk.el) : FORM_NAME[FORM_SHAPE[sk.el] || 'beast']) || 'something terrible') + '.') : sk.name + '.', col, d: 2.6, voice: false,
     fn: () => { G.cut.pose = { c, k: 'release', t: 0 }; G._cineNow = true; try { cast(); } finally { G._cineNow = false; } if (isP && k === 'transform') cineFormStandIn(sk); G.shake = Math.max(G.shake || 0, 0.35); sfx('boom'); } });
   // 3: sometimes someone has something to say about it
   const allies = G.allies.filter((a) => a.kind === 'ally' && !a.dead && !a.down && a !== c), foes = G.enemies.filter((e) => !e.dead && !e.colossal);

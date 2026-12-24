@@ -87,7 +87,7 @@ function startForm(c, sk) {
   B.form = dur; B.shield = Math.max(B.shield, c.maxHp * 0.25);
   fxSprite(center(c), 12, elHex(sk.el), 9, 0.6); fxRing(c.pos, 5, elHex(sk.el), 0.6); sfx('boom'); G.shake = Math.max(G.shake, 0.3);
   if (c === G.P) {
-    banner('You become the ' + FORM_NAME[FORM_SHAPE[sk.el] || 'beast'], 'Your blows land harder and you shrug off wounds — ' + Math.round(dur) + ' seconds', 2600);
+    banner('You become the ' + (typeof formNameOf === 'function' ? formNameOf(sk.el) : FORM_NAME[FORM_SHAPE[sk.el] || 'beast']), 'Your blows land harder and you shrug off wounds — ' + Math.round(dur) + ' seconds', 2600);
     try { document.body.classList.add('beastform'); } catch (e) {}
     return;
   }
@@ -97,7 +97,7 @@ function startForm(c, sk) {
     G.combatGroup.remove(c.mesh);
     c.m = fm; c.mesh = fm.g; c.h = Math.max(c.h, fm.h || c.h); c.r = c.r * 1.3;
     G.combatGroup.add(c.mesh);
-    fxText(c, FORM_NAME[FORM_SHAPE[sk.el] || 'beast'].toUpperCase(), '#ffb060', true);
+    fxText(c, (typeof formNameOf === 'function' ? formNameOf(sk.el) : FORM_NAME[FORM_SHAPE[sk.el] || 'beast']).toUpperCase(), '#ffb060', true);
   }
 }
 function endForm(c) {

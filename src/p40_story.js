@@ -235,7 +235,7 @@ const ST_CAST = {
 {
   const cs = castSkill;
   castSkill = function (c, sk, dir, aim) {
-    if (sk && sk.story) { const f = ST_CAST[sk.k]; if (c.m) quickSwing(c.m, 'cast'); return f ? f(c, sk, aim) : false; }
+    if (sk && sk.story) { const f = ST_CAST[sk.cast || sk.k]; if (c.m) quickSwing(c.m, 'cast'); return f ? f(c, sk, aim) : false; }
     return cs(c, sk, dir, aim);
   };
   // story skills get their own film, like divine ones
