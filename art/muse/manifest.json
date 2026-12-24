@@ -1,0 +1,423 @@
+{
+  "branch": "muse-assets",
+  "delivered_by": "Muse (Sunderlands asset delivery)",
+  "rule": "Every file on this branch passed Julian's pass-3 review. Delivery is the approval. Claude integrates and merges as assets arrive.",
+  "assets": [
+    {
+      "race": "orc",
+      "sex": "m",
+      "file": "orc/orc_m.glb",
+      "bytes": 1389724,
+      "triangles": 120000,
+      "height_m": 1.981,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Loader note: the game loader keys tint/hide slots off node names as well as material names. These exports carry both the preserved h_* anchors and the named materials."
+    },
+    {
+      "race": "orc",
+      "sex": "f",
+      "file": "orc/orc_f.glb",
+      "bytes": 1402344,
+      "triangles": 120004,
+      "height_m": 1.863,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Loader note: the game loader keys tint/hide slots off node names as well as material names. These exports carry both the preserved h_* anchors and the named materials."
+    },
+    {
+      "race": "human",
+      "sex": "m",
+      "file": "human/human_m.glb",
+      "bytes": 1382692,
+      "triangles": 125848,
+      "height_m": 1.769,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "M stubble stays in skin (cannot be isolated by tone)."
+    },
+    {
+      "race": "human",
+      "sex": "f",
+      "file": "human/human_f.glb",
+      "bytes": 1305580,
+      "triangles": 112930,
+      "height_m": 1.663,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "M stubble stays in skin (cannot be isolated by tone)."
+    },
+    {
+      "race": "highelf",
+      "sex": "m",
+      "file": "highelf/highelf_m.glb",
+      "bytes": 1559280,
+      "triangles": 123828,
+      "height_m": 1.769,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "White hair assigned geometrically. F gold circlet in skin under the head-zone rule."
+    },
+    {
+      "race": "highelf",
+      "sex": "f",
+      "file": "highelf/highelf_f.glb",
+      "bytes": 1387116,
+      "triangles": 113666,
+      "height_m": 1.663,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "White hair assigned geometrically. F gold circlet in skin under the head-zone rule."
+    },
+    {
+      "race": "woodelf",
+      "sex": "m",
+      "file": "woodelf/woodelf_m.glb",
+      "bytes": 1636884,
+      "triangles": 123278,
+      "height_m": 1.77,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "Painted leaf-vein marking absent from the Meshy source. Markings default to the creator markings layer."
+    },
+    {
+      "race": "woodelf",
+      "sex": "f",
+      "file": "woodelf/woodelf_f.glb",
+      "bytes": 1605392,
+      "triangles": 112584,
+      "height_m": 1.663,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "Painted leaf-vein marking absent from the Meshy source. Markings default to the creator markings layer."
+    },
+    {
+      "race": "darkelf",
+      "sex": "m",
+      "file": "darkelf/darkelf_m.glb",
+      "bytes": 1460940,
+      "triangles": 120510,
+      "height_m": 1.77,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "White hair assigned geometrically. Painted lavender tracery absent from the Meshy source."
+    },
+    {
+      "race": "darkelf",
+      "sex": "f",
+      "file": "darkelf/darkelf_f.glb",
+      "bytes": 1515504,
+      "triangles": 120438,
+      "height_m": 1.663,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "White hair assigned geometrically. Painted lavender tracery absent from the Meshy source."
+    },
+    {
+      "race": "dwarf",
+      "sex": "m",
+      "file": "dwarf/dwarf_m.glb",
+      "bytes": 1448024,
+      "triangles": 120000,
+      "height_m": 1.521,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "Hair includes the beard (M) and braids (F). Belts in shirt."
+    },
+    {
+      "race": "dwarf",
+      "sex": "f",
+      "file": "dwarf/dwarf_f.glb",
+      "bytes": 1471208,
+      "triangles": 120004,
+      "height_m": 1.43,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "Hair includes the beard (M) and braids (F). Belts in shirt."
+    },
+    {
+      "race": "halfling",
+      "sex": "m",
+      "file": "halfling/halfling_m.glb",
+      "bytes": 1636748,
+      "triangles": 120008,
+      "height_m": 1.344,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "Bare feet stay in skin. Rope sashes in shirt."
+    },
+    {
+      "race": "halfling",
+      "sex": "f",
+      "file": "halfling/halfling_f.glb",
+      "bytes": 1624556,
+      "triangles": 120008,
+      "height_m": 1.264,
+      "approved": "2026-12-23",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants"
+      ],
+      "note": "Bare feet stay in skin. Rope sashes in shirt."
+    },
+    {
+      "race": "tiefling",
+      "sex": "m",
+      "file": "tiefling/tiefling_m.glb",
+      "bytes": 1489932,
+      "triangles": 120001,
+      "height_m": 1.804,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "hide is the horns only. The tail is skin. Painted forehead sigil absent from the Meshy source."
+    },
+    {
+      "race": "tiefling",
+      "sex": "f",
+      "file": "tiefling/tiefling_f.glb",
+      "bytes": 1543040,
+      "triangles": 120019,
+      "height_m": 1.696,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "hide is the horns only. The tail is skin. Painted forehead sigil absent from the Meshy source."
+    },
+    {
+      "race": "dragonborn",
+      "sex": "m",
+      "file": "dragonborn/dragonborn_m.glb",
+      "bytes": 1481416,
+      "triangles": 120002,
+      "height_m": 1.981,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Bald, no hair group. hide is scales, horns, crest, claws, tail and scaled arms. skin is the pale belly plate plus the red jaw frill."
+    },
+    {
+      "race": "dragonborn",
+      "sex": "f",
+      "file": "dragonborn/dragonborn_f.glb",
+      "bytes": 1444512,
+      "triangles": 120000,
+      "height_m": 1.863,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Bald, no hair group. hide is scales, horns, crest, claws, tail and scaled arms. skin is the pale belly plate plus the red jaw frill."
+    },
+    {
+      "race": "goliath",
+      "sex": "m",
+      "file": "goliath/goliath_m.glb",
+      "bytes": 1616588,
+      "triangles": 123636,
+      "height_m": 2.211,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "shirt",
+        "pants",
+        "band"
+      ],
+      "note": "Bald, no hair group. The carved stone brow band is its own band group (stone revision 2, band raised so the eyes show). F has known thin tan streaks on the face from the band texture paint, left as-is on approval."
+    },
+    {
+      "race": "goliath",
+      "sex": "f",
+      "file": "goliath/goliath_f.glb",
+      "bytes": 1586316,
+      "triangles": 122866,
+      "height_m": 2.079,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "shirt",
+        "pants",
+        "band"
+      ],
+      "note": "Bald, no hair group. The carved stone brow band is its own band group (stone revision 2, band raised so the eyes show). F has known thin tan streaks on the face from the band texture paint, left as-is on approval."
+    },
+    {
+      "race": "gnome",
+      "sex": "m",
+      "file": "gnome/gnome_m.glb",
+      "bytes": 1714640,
+      "triangles": 120002,
+      "height_m": 1.309,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Leather belts in skin. F teal pouch in shirt. M trouser cuffs partially in hide."
+    },
+    {
+      "race": "gnome",
+      "sex": "f",
+      "file": "gnome/gnome_f.glb",
+      "bytes": 1703704,
+      "triangles": 120010,
+      "height_m": 1.231,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Leather belts in skin. F teal pouch in shirt. M trouser cuffs partially in hide."
+    },
+    {
+      "race": "goblin",
+      "sex": "m",
+      "file": "goblin/goblin_m.glb",
+      "bytes": 1336036,
+      "triangles": 120000,
+      "height_m": 1.38,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "M is bald by design, so his hair group is empty. Rope belt, wraps and ankle ties in skin. M tooth pendant in hide. The eyes group is the eyeball surface only."
+    },
+    {
+      "race": "goblin",
+      "sex": "f",
+      "file": "goblin/goblin_f.glb",
+      "bytes": 1621680,
+      "triangles": 120020,
+      "height_m": 1.297,
+      "approved": "2026-12-24",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "M is bald by design, so his hair group is empty. Rope belt, wraps and ankle ties in skin. M tooth pendant in hide. The eyes group is the eyeball surface only."
+    }
+  ]
+}

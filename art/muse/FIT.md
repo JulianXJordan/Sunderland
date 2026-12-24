@@ -1,0 +1,44 @@
+# Muse delivery 1 — merge-gate fit record
+
+Delivered on `muse-assets` (accd581), approved by Julian at pass 3; delivery is the approval. The delivered GLBs in this folder
+are the untouched sources. The game ships fitted copies in `src/assets/chars/<race>_<sex>.glb.json`.
+
+**Fit (Claude, merge technicals):** gltfpack simplification to ~40k triangles with border vertices locked (`-si R -slb -cc -kn -km`),
+then textures re-encoded as WebP q80 at base colour 1024 px, normal 1024 px, metal-rough 512 px (`tools/muse/muse_fit.mjs`, batch in `tools/muse/muse_batch.sh`; `tools/muse/loadtest.js` loads every fitted body through the game's own vendored GLTFLoader).
+Bones, skin weights, material groups and the h_* anchors are preserved. Gate: ≤ 1 MB per body (raised from the old 500 KB
+gate, which would have needed ~15k triangles and visibly damaged the faces, hems and UVs).
+
+**Loader:** pieces are read from the material groups (skin, eyes, hair, shirt, pants, hide, band); the bodies keep their authored
+colours (no tinting) and every piece is always shown. Scale still comes from the game's own head height for the race.
+
+**Validation exceptions (reported, not worked around):**
+- goblin_m: the manifest lists a `hair` group, but the file has none. The manifest note explains it (bald by design, the group is
+  empty), and an empty group simply isn't exported. Integrated as delivered.
+- goliath_f: thin tan streaks on the face from the band texture paint, left as-is per Julian's approval (manifest note).
+
+| asset | delivered tris | fitted tris | delivered | fitted |
+|---|---|---|---|---|
+| darkelf_f | 120438 | 39990 | 1479 KB | 741 KB |
+| darkelf_m | 120510 | 39990 | 1426 KB | 718 KB |
+| dragonborn_f | 120000 | 40004 | 1410 KB | 737 KB |
+| dragonborn_m | 120002 | 39990 | 1446 KB | 760 KB |
+| dwarf_f | 120004 | 40008 | 1436 KB | 730 KB |
+| dwarf_m | 120000 | 40000 | 1414 KB | 726 KB |
+| gnome_f | 120010 | 40140 | 1663 KB | 884 KB |
+| gnome_m | 120002 | 41936 | 1674 KB | 914 KB |
+| goblin_f | 120020 | 40150 | 1583 KB | 832 KB |
+| goblin_m | 120000 | 40428 | 1304 KB | 634 KB |
+| goliath_f | 122866 | 40012 | 1549 KB | 802 KB |
+| goliath_m | 123636 | 40002 | 1578 KB | 641 KB |
+| halfling_f | 120008 | 39994 | 1586 KB | 859 KB |
+| halfling_m | 120008 | 39996 | 1598 KB | 851 KB |
+| highelf_f | 113666 | 39994 | 1354 KB | 707 KB |
+| highelf_m | 123828 | 40004 | 1522 KB | 789 KB |
+| human_f | 112930 | 39996 | 1274 KB | 663 KB |
+| human_m | 125848 | 40004 | 1350 KB | 671 KB |
+| orc_f | 120004 | 40254 | 1369 KB | 700 KB |
+| orc_m | 120000 | 39990 | 1357 KB | 661 KB |
+| tiefling_f | 120019 | 40009 | 1506 KB | 773 KB |
+| tiefling_m | 120001 | 39993 | 1455 KB | 764 KB |
+| woodelf_f | 112584 | 40942 | 1567 KB | 876 KB |
+| woodelf_m | 123278 | 40006 | 1598 KB | 827 KB |
