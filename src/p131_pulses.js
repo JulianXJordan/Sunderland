@@ -50,7 +50,7 @@ function choreoOn() { const pk = G.encPack; return !G.canonWorld && G.inArena &&
         continue;
       }
       if (i > 0) at += dung ? 1.2 + rng.next() * 0.8 : 1.4 + rng.next() * 1.2;
-      const pick = pickPoint(rng, pts, prev); prev = pick.p;
+      const pick = pickPoint(rng, pts, prev, chunk); prev = pick.p;
       G.pulses.push({ specs: chunk, at, pt: pick.p, rad: 1 + 0.5 * chunk.length, tele: null, wave: G.waveI, army });
     }
     if (G.waveI > 0 && G.waves.length > 1) try { banner('Wave ' + (G.waveI + 1) + ' of ' + G.waves.length, 'Watch the ground — they are coming in waves.', 1600); } catch (e) {}
@@ -77,7 +77,7 @@ function choreoOn() { const pk = G.encPack; return !G.canonWorld && G.inArena &&
       G.waves = [P.specs, []]; G.waveI = 0; banner = function () {};
       try { sw(); } finally { G.waves = keepW; G.waveI = keepI; banner = bn; }
       const fresh = G.enemies.slice(n0);
-      fresh.forEach((e, j) => { const a = j * 2.4, r = 0.6 + 0.45 * j; e.pos.set(P.pt.x + Math.cos(a) * r, 0, P.pt.z + Math.sin(a) * r); try { clampEnt(e); } catch (er) {} e.arrive = 0.5; e.yaw = Math.atan2(-e.pos.x, -e.pos.z); });
+      fresh.forEach((e, j) => { const T = P.pt.top, a = j * 2.4, r = T ? Math.min(T.r * 0.7, 0.35 + 0.25 * j) : 0.6 + 0.45 * j; e.pos.set(P.pt.x + Math.cos(a) * r, 0, P.pt.z + Math.sin(a) * r); if (T) { e._fy = colBase(T) + colH(T); e.pos.y = e._fy; } try { clampEnt(e); } catch (er) {} e.arrive = 0.5; e.yaw = Math.atan2(-e.pos.x, -e.pos.z); });
       G.pulses.splice(G.pulses.indexOf(P), 1);
     }
   };
