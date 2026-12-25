@@ -61,3 +61,8 @@ Batch 3 race 3 (muse-assets 0569b52, Dec 25): half-orc pair; the left-cheek war-
 | duergar_m | 120000 | 40040 | 1344 KB | 711 KB |
 
 Batch 3 race 4 (muse-assets 7137403, Dec 25): duergar pair; the feminine left-upper-arm tattoo waits for the creator markings layer. Noted for Muse: the male's documented thin inner-forearm membrane at the extreme double-arm raise is the exact pose the skill-cinematic *gather* plays (both arms raised ~2.8 rad) and the combo wind-up reuses; it ships as delivered.
+
+| firbolg_f | 120002 | 40694 | 1512 KB | 827 KB |
+| firbolg_m | 120004 | 40002 | 1550 KB | 849 KB |
+
+Batch 3 complete (muse-assets 9f06fff, Dec 25): firbolg pair; the brow-arc and nose-dot marking waits for the creator markings layer. Noted for Muse: the documented armpit folding-web at the extreme double-arm raise is again the skill-cinematic gather pose (and the combo wind-up) — ships as delivered.
