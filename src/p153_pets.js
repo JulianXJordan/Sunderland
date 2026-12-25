@@ -196,7 +196,7 @@ function petEpitaph(d) {
   };
 }
 // §7.4 the empty place at the fire: noticed, never paid for — no bond moves
-const PET_FIRE = { feral: 'It knew. At the end, it knew, and it stayed. That is the whole of it. There is nothing else.', devout: 'Whatever keeps the small ones, keep {N}. That is all I will ask tonight.', wry: '…', warm: 'I keep looking for {N} by the fire. Then I remember.', stoic: '{N} did not run. I will remember that.', proud: 'Few warriors in this camp fought harder than {N}.', scholar: 'Their kind lives short and fights long. {N} fought longer than most.' };
+const PET_FIRE = { feral: 'It knew. At the end, it knew, and it stayed. That is the whole of it. There is nothing else.', devout: 'Whatever keeps the small ones, keep {N}. That is all I will ask tonight.', wry: '…', cheerful: 'I keep looking for {N} by the fire. Then I remember.', grim: 'Small graves are the worst ones. {N} deserved better than a small grave.', stoic: '{N} did not run. I will remember that.', proud: 'Few warriors in this camp fought harder than {N}.', scholar: 'Their kind lives short and fights long. {N} fought longer than most.' };
 {
   const ec = enterCamp;
   enterCamp = function () {
