@@ -22,7 +22,7 @@ chk(G._demFlags <= 2, 'no pack carries more than two demand flags');
 // D4: damage interrupt
 const h = F[0]; h.ai.tgt = G.P; h.ai.heal = h; X.startWind(h, 'heal', 0.8);
 chk(h.ai.icast && h.ai.st === 'wind' && Math.abs(h.ai.w - 1.5) < 1e-9, 'the first interruptible cast is announced and slower (1.5 s)');
-X.hurt(h, h.maxHp * 0.07, G.P); chk(!h.ai.icast && h.ai.st === 'recover', 'damage of 6% max health interrupts');
+X.hurt(h, h.maxHp * 0.08, G.P); /* 8%: still over the 6% line after Grit's low-level softening (Addendum 13) on a martial foe hero */ chk(!h.ai.icast && h.ai.st === 'recover', 'damage of 6% max health interrupts');
 // D4: hard control interrupt
 X.startWind(h, 'heal', 0.8); chk(Math.abs(h.ai.w - X.intrWindow(false)) < 1e-9, 'later casts use the band window');
 X.stAdd(h, 'frozen', 2, G.P); chk(!h.ai.icast, 'hard control interrupts');
