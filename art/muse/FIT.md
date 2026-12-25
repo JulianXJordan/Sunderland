@@ -42,3 +42,7 @@ colours (no tinting) and every piece is always shown. Scale still comes from the
 | tiefling_m | 120001 | 39993 | 1455 KB | 764 KB |
 | woodelf_f | 112584 | 40942 | 1567 KB | 876 KB |
 | woodelf_m | 123278 | 40006 | 1598 KB | 827 KB |
+| aasimar_f | 121309 | 40433 | 1615 KB | 884 KB |
+| aasimar_m | 120014 | 41500 | 1553 KB | 861 KB |
+
+Batch 3 opener (muse-assets 9122e00, Dec 24): aasimar pair. The fused halo lives in the hide group and is the only halo shown: attaching a real-char body hides the procedural rc_halo with the rest of the procedural body. The earlier aasimar_f sheen/eye-glow tweaks are skipped for Muse bodies (authored look). F hair shoulder-length and the absent cheek-filigree are as delivered (filigree waits for the creator markings layer).

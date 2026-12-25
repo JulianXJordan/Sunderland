@@ -1,11 +1,11 @@
-// Muse delivery 1 (batches 1-2): every approved body is registered, on disk, inside the merge gate, and read by material group
+// Muse deliveries (batches 1-3): every approved body is registered, on disk, inside the merge gate, and read by material group
 const { X, G, run, assert } = require('./harness.js');
 const fs = require('fs');
 X.boot();
 let ok = 0; const chk = (c, m) => { assert(c, m); ok++; if (!c) console.log('  failed:', m); };
-const races = ['orc', 'human', 'highelf', 'woodelf', 'darkelf', 'dwarf', 'halfling', 'tiefling', 'dragonborn', 'goliath', 'gnome', 'goblin'];
+const races = ['orc', 'human', 'highelf', 'woodelf', 'darkelf', 'dwarf', 'halfling', 'tiefling', 'dragonborn', 'goliath', 'gnome', 'goblin', 'aasimar'];
 const man = JSON.parse(fs.readFileSync(__dirname + '/../art/muse/manifest.json', 'utf8')).assets;
-chk(man.length === 24, 'the manifest lists 24 approved bodies');
+chk(man.length >= races.length * 2, 'the manifest lists every approved body (' + man.length + ')');
 for (const r of races) for (const sx of ['m', 'f']) {
   const k = r + '_' + sx, url = X.RC.url[k], p = __dirname + '/' + url;
   const okF = url && fs.existsSync(p), size = okF ? Buffer.from(JSON.parse(fs.readFileSync(p, 'utf8')).glb, 'base64').length : 0;
