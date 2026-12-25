@@ -46,3 +46,8 @@ colours (no tinting) and every piece is always shown. Scale still comes from the
 | aasimar_m | 120014 | 41500 | 1553 KB | 861 KB |
 
 Batch 3 opener (muse-assets 9122e00, Dec 24): aasimar pair. The fused halo lives in the hide group and is the only halo shown: attaching a real-char body hides the procedural rc_halo with the rest of the procedural body. The earlier aasimar_f sheen/eye-glow tweaks are skipped for Muse bodies (authored look). F hair shoulder-length and the absent cheek-filigree are as delivered (filigree waits for the creator markings layer).
+
+| halfelf_f | 120036 | 41948 | 1608 KB | 914 KB |
+| halfelf_m | 120010 | 40248 | 1523 KB | 832 KB |
+
+Batch 3 race 2 (muse-assets 3a68456, Dec 24): half-elf pair; temple-tracery marking waits for the creator markings layer, as delivered.

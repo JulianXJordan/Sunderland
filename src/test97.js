@@ -3,7 +3,7 @@ const { X, G, run, assert } = require('./harness.js');
 const fs = require('fs');
 X.boot();
 let ok = 0; const chk = (c, m) => { assert(c, m); ok++; if (!c) console.log('  failed:', m); };
-const races = ['orc', 'human', 'highelf', 'woodelf', 'darkelf', 'dwarf', 'halfling', 'tiefling', 'dragonborn', 'goliath', 'gnome', 'goblin', 'aasimar'];
+const races = ['orc', 'human', 'highelf', 'woodelf', 'darkelf', 'dwarf', 'halfling', 'tiefling', 'dragonborn', 'goliath', 'gnome', 'goblin', 'aasimar', 'halfelf'];
 const man = JSON.parse(fs.readFileSync(__dirname + '/../art/muse/manifest.json', 'utf8')).assets;
 chk(man.length >= races.length * 2, 'the manifest lists every approved body (' + man.length + ')');
 for (const r of races) for (const sx of ['m', 'f']) {
