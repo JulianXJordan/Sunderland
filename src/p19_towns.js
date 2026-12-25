@@ -101,7 +101,8 @@ function buildTown(t) {
   const put = (data, ang, rr) => addNpc(bd, data, t.x + Math.cos(ang) * (rr || 4.6), t.z + Math.sin(ang) * (rr || 4.6), t.x, t.z);
   const nA = t.hamlet && tier === 0 ? 1 : rng.int(1, 2);
   for (let i = 0; i < nA; i++) { const id = t.key + ':' + i; if (G.recruited.has(id)) continue; const d = genCompanion(WORLD_SEED, id, G.chapterInfo); d.role = 'companion'; put(d, 0.6 + i * 1.9 + 2.4); }
-  const inn = { id: t.key + ':inn', name: genName(rng, 'human'), innkeeper: true, role: 'innkeeper', raceId: 'human', greet: 'Warm hearth, hot stew, and no questions. What do you need?' };
+  const innNm = genName(rng, 'human'), innC = G.canonWorld ? null : genCitizen(t.key + ':inn', 'innkeeper', false); // new worlds draw the innkeeper from the roster like every other citizen (Addendum 14 §20)
+  const inn = { id: t.key + ':inn', name: innC ? innC.name : innNm, innkeeper: true, role: 'innkeeper', raceId: innC ? innC.raceId : 'human', greet: 'Warm hearth, hot stew, and no questions. What do you need?' };
   put(inn, 4.4);
   if (!(t.hamlet && tier === 0)) putEnvoys(put, t, 1, [1.45], 9);
   const nC = [1, 2, 3][tier];

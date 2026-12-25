@@ -5,7 +5,7 @@ const PHASE_N = ['The Gate', 'The Streets', 'The Keep', 'The Throne'];
 function kgdm() {
   const X = ext(); if (X.kgdm) return X.kgdm;
   X.kgdm = {}; const P = fx2().fpow;
-  for (const seat of Object.keys(KINGDOM)) { const p = P[seat] || 50; X.kgdm[seat] = { controller: seat, governor: null, defence: p >= 60 ? 3 : p >= 40 ? 2 : 1, fortified: 0, fate: null, season: -1, muster: null }; }
+  for (const seat of Object.keys(KINGDOM)) { const p = P[seat] || 50; X.kgdm[seat] = { controller: seat, governor: null, defence: p >= 70 ? 3 : p >= 40 ? 2 : 1, fortified: 0, fate: null, season: -1, muster: null }; }
   return X.kgdm;
 }
 function kRec(seat) { return kgdm()[seat]; }
@@ -149,7 +149,7 @@ function kRebuild(seat) {
         R.fortified++; R.season = G.chapter;
         if (!((ext().bounty[c] || 0) > 0)) postBounty(c, 600 + G.P.ch.level * 30);
         (ext().kLog = ext().kLog || []).push({ ch: G.chapter, t: 'The assault on ' + kName(pk.seat) + ' was thrown back from ' + PHASE_N[G.dgRoom || 0].toLowerCase() + '.' });
-        G.timers.push({ t: 3, fn: () => toast('You wake outside the walls of ' + kName(pk.seat) + '. They are already mending the breach.') });
+        toast('Thrown back from the walls of ' + kName(pk.seat) + '. They are already mending the breach.');
       }
     } catch (e) {}
     return df.apply(this, arguments);
@@ -173,7 +173,7 @@ function kChapterTurn() {
 function kMusterResolve(seat) {
   const R = kRec(seat), M = R.muster; R.muster = null; if (!M) return;
   if (M.broken) { try { newsAdd('The muster against ' + kName(seat) + ' broke on its walls.'); } catch (e) {} return; }
-  const hold = clamp(0.45 + 0.12 * (R.defence + R.fortified), 0.25, 0.9), r = new RNG(WORLD_SEED + '|muster|' + seat + '|' + G.chapter).next();
+  const hold = clamp(60 + 10 * (R.defence + R.fortified - 2), 20, 90), r = new RNG(WORLD_SEED + '|muster|' + seat + '|' + G.chapter).int(0, 99); // OC-11
   if (r < hold) { R.fortified = Math.min(4, R.fortified + 1); try { newsAdd(kName(seat) + ' held. ' + FAC[M.by].short + ' pulls back from the walls.'); } catch (e) {} return; }
   const was = R.controller, gov = R.governor; R.controller = M.by; R.governor = M.by === seat ? null : { name: genName(new RNG(WORLD_SEED + '|gov2|' + seat + G.chapter), RACES[0].style), title: GOV_RANK[M.by], fid: M.by };
   R.fate = { who: gov ? gov.name : kView(seat).ruler, fate: 'fled', ch: G.chapter, from: was };
