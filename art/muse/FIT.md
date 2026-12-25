@@ -51,3 +51,8 @@ Batch 3 opener (muse-assets 9122e00, Dec 24): aasimar pair. The fused halo lives
 | halfelf_m | 120010 | 40248 | 1523 KB | 832 KB |
 
 Batch 3 race 2 (muse-assets 3a68456, Dec 24): half-elf pair; temple-tracery marking waits for the creator markings layer, as delivered.
+
+| halforc_f | 120002 | 40018 | 1401 KB | 750 KB |
+| halforc_m | 120000 | 40004 | 1420 KB | 762 KB |
+
+Batch 3 race 3 (muse-assets 0569b52, Dec 25): half-orc pair; the left-cheek war-paint stripe waits for the creator markings layer, as delivered.
