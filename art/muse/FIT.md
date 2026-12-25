@@ -56,3 +56,8 @@ Batch 3 race 2 (muse-assets 3a68456, Dec 24): half-elf pair; temple-tracery mark
 | halforc_m | 120000 | 40004 | 1420 KB | 762 KB |
 
 Batch 3 race 3 (muse-assets 0569b52, Dec 25): half-orc pair; the left-cheek war-paint stripe waits for the creator markings layer, as delivered.
+
+| duergar_f | 120004 | 40002 | 1390 KB | 722 KB |
+| duergar_m | 120000 | 40040 | 1344 KB | 711 KB |
+
+Batch 3 race 4 (muse-assets 7137403, Dec 25): duergar pair; the feminine left-upper-arm tattoo waits for the creator markings layer. Noted for Muse: the male's documented thin inner-forearm membrane at the extreme double-arm raise is the exact pose the skill-cinematic *gather* plays (both arms raised ~2.8 rad) and the combo wind-up reuses; it ships as delivered.
