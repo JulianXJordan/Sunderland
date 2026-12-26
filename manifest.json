@@ -777,6 +777,42 @@
         "hide"
       ],
       "note": "Silvery temple scale patch absent from both Meshy textures, so it waits for the creator markings layer. Fins ride in skin as body anatomy. Feminine belt wrap stays in shirt (painted linen-family in the source); only the front knot is hide. Skin carries a satin wet sheen via roughness scaled x0.70 in the derived maps."
+    },
+    {
+      "race": "shardborn",
+      "sex": "m",
+      "file": "shardborn/shardborn_m.glb",
+      "bytes": 1578596,
+      "triangles": 120002,
+      "height_m": 1.857,
+      "approved": "2026-12-26",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Glowing vein tracery and the feminine throat glow absent from both Meshy textures, so they wait for the creator markings layer. Crest rides in hair, hard crystal growths in hide; armour hiding the hide slot hides the growths. Crystal roughness set deliberately (texels x0.55) for the gem read; glow is texture-only. Scale 1.05 already correct in p2_data, no change owed."
+    },
+    {
+      "race": "shardborn",
+      "sex": "f",
+      "file": "shardborn/shardborn_f.glb",
+      "bytes": 1512252,
+      "triangles": 120000,
+      "height_m": 1.746,
+      "approved": "2026-12-26",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "Glowing vein tracery and the feminine throat glow absent from both Meshy textures, so they wait for the creator markings layer. Crest rides in hair, hard crystal growths in hide; armour hiding the hide slot hides the growths. Crystal roughness set deliberately (texels x0.55) for the gem read; glow is texture-only. Scale 1.05 already correct in p2_data, no change owed."
     }
   ]
 }
