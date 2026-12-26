@@ -66,3 +66,26 @@ Batch 3 race 4 (muse-assets 7137403, Dec 25): duergar pair; the feminine left-up
 | firbolg_m | 120004 | 40002 | 1550 KB | 849 KB |
 
 Batch 3 complete (muse-assets 9f06fff, Dec 25): firbolg pair; the brow-arc and nose-dot marking waits for the creator markings layer. Noted for Muse: the documented armpit folding-web at the extreme double-arm raise is again the skill-cinematic gather pose (and the combo wind-up) — ships as delivered.
+
+Batch 4 + batch 5 opener (muse-assets bcd7972 … 4381b36, Dec 25–26): fey, dhampir, revenant, emberkin, undine, shardborn and beastkin pairs — 24 races / 48 bodies now in game. All 14 validate OK (bones, 5–6 material groups, anchors).
+
+| fey_f | 120012 | 40034 | 1552 KB | 817 KB |
+| fey_m | 120010 | 40056 | 1605 KB | 850 KB |
+| dhampir_f | 120037 | 40641 | 1628 KB | 919 KB |
+| dhampir_m | 120008 | 39994 | 1486 KB | 815 KB |
+| revenant_f | 120046 | 40682 | 1606 KB | 838 KB |
+| revenant_m | 120020 | 41944 | 1500 KB | 808 KB |
+| emberkin_f | 120006 | 40882 | 1572 KB | 863 KB |
+| emberkin_m | 120000 | 41612 | 1583 KB | 865 KB |
+| undine_f | 120022 | 40078 | 1658 KB | 893 KB |
+| undine_m | 120036 | 40210 | 1659 KB | 900 KB |
+| shardborn_f | 120000 | 40010 | 1476 KB | 782 KB |
+| shardborn_m | 120002 | 39994 | 1541 KB | 835 KB |
+| beastkin_f | 120000 | 40026 | 1624 KB | 812 KB |
+| beastkin_m | 120000 | 40242 | 1626 KB | 813 KB |
+
+- Fey: built at scale 0.68 on Julian's ruling; p2_data Fey scale 0.84 → 0.68. Runtime: the body hovers (~0.17 m, slow bob) and the hide-group wings beat on a spine hinge in the vertex shader, in bind space before skinning (no wing bones in the contract). Gold filigree waits for the creator markings layer.
+- Dhampir and Emberkin replace the older pre-Muse dhampir_m / emberkin_f bodies. The legacy self-lit "fire" look no longer applies to the approved Emberkin art (its crack glow is texture-only, as delivered); an emissive crack slot stays available if Julian wants it.
+- Revenant male is the reference-likeness build (the skeleton variant stays with Muse, as noted). Shardborn scale 1.05 unchanged. Beastkin has no hair group (fused pelt), so the creator hair slot has nothing to swap.
+- Aasimar halo dedupe confirmed for both sexes: attaching an approved body hides the procedural rc_halo with the rest of the procedural body, so only the fused halo shows.
+- Markings owed to the creator markings layer: fey filigree, dhampir neck bite, revenant blue veins, undine temple scales, shardborn vein tracery and throat glow.
