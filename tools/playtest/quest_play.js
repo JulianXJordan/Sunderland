@@ -1,5 +1,5 @@
 // harness playthrough: a new world's first town — every quest taken, every companion asked, each quest walked to its end
-const { X, G, run, els } = require('/home/claude/sunderland/src/harness.js');
+const { X, G, run, els } = require('../../src/harness.js');
 const seed = process.argv[2] || 'seedA', out = [];
 const L = (s) => { out.push(s); };
 X.boot(); X.startNewGame({ name: 'Tess Arden', raceI: +(process.argv[3] || 0), clsI: +(process.argv[4] || 0), seed }); run(0.5);

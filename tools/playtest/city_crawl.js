@@ -1,4 +1,4 @@
-const { X, G, run, els } = require('/home/claude/sunderland/src/harness.js');
+const { X, G, run, els } = require('../../src/harness.js');
 X.boot(); X.startNewGame({ name: 'Tess Arden', raceI: +(process.argv[3] || 0), clsI: 1, seed: process.argv[2] || 'seedA' }); run(0.5); G.canonWorld = false; G.cutsOff = true; G.gold = 20000; G.P.ch.level = 12; X.refreshPlayer(true);
 const out = []; const L = (s) => out.push(s); const errs = []; console.error = (...a) => errs.push(a.join(' ').slice(0, 200));
 const ds = () => ({ text: els.dtx.textContent, opts: [...els.dopts.innerHTML.matchAll(/data-d="([^"]+)"[^>]*>([^<]*)/g)].map((m) => [m[2], m[1]]) });
