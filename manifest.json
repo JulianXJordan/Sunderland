@@ -915,6 +915,42 @@
         "hide"
       ],
       "note": "No hair group: a fused scaly body; horns, crest, frill, dorsal ridge and belt ride in hide. The pale snout dots are absent from both Meshy textures, so they wait for the creator markings layer. The game also spawns an rc_frill part for kobold; the frills are fused into hide here, so dedupe on integration (the Aasimar halo precedent). Armour hiding hide also hides horns, frill, ridge and belt. Tail is hips-weighted, hip motion only."
+    },
+    {
+      "race": "minotaur",
+      "sex": "m",
+      "file": "minotaur/minotaur_m.glb",
+      "bytes": 1631416,
+      "triangles": 120000,
+      "height_m": 2.123,
+      "approved": "2026-12-26",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "The masculine model has no tail: the Meshy source lacks one though the reference shows a thin tufted tail; shipped as approved Dec 26. Ochre muzzle stripes absent from both Meshy textures, so they wait for the creator markings layer. Hide carries horns, nose ring and the belt assembly. p101 deletes the spawned muzzle/ring for minotaur but horns remain in RFEAT, so dedupe rc horns if spawned. The feminine front braid with red ties is in the source and ships with the base model; her rope-belt hide claim is partial."
+    },
+    {
+      "race": "minotaur",
+      "sex": "f",
+      "file": "minotaur/minotaur_f.glb",
+      "bytes": 1656784,
+      "triangles": 120000,
+      "height_m": 1.996,
+      "approved": "2026-12-26",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "The masculine model has no tail: the Meshy source lacks one though the reference shows a thin tufted tail; shipped as approved Dec 26. Ochre muzzle stripes absent from both Meshy textures, so they wait for the creator markings layer. Hide carries horns, nose ring and the belt assembly. p101 deletes the spawned muzzle/ring for minotaur but horns remain in RFEAT, so dedupe rc horns if spawned. The feminine front braid with red ties is in the source and ships with the base model; her rope-belt hide claim is partial."
     }
   ]
 }
