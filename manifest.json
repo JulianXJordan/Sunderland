@@ -705,6 +705,42 @@
         "hide"
       ],
       "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build \u2014 a full-skeleton variant was built, reviewed and set aside on Julian's call."
+    },
+    {
+      "race": "emberkin",
+      "sex": "m",
+      "file": "emberkin/emberkin_m.glb",
+      "bytes": 1621272,
+      "triangles": 120000,
+      "height_m": 1.769,
+      "approved": "2026-12-25",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "The lava-crack tracery is in the Meshy textures (about 52 percent of skin verts on both sexes), so nothing is owed to the markings layer. Crack and eye glow is texture-only; the export carries no emissive material, so an emissive slot is Claude's side if wanted. Wrist cords sit in skin."
+    },
+    {
+      "race": "emberkin",
+      "sex": "f",
+      "file": "emberkin/emberkin_f.glb",
+      "bytes": 1610360,
+      "triangles": 120006,
+      "height_m": 1.663,
+      "approved": "2026-12-25",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "hair",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "The lava-crack tracery is in the Meshy textures (about 52 percent of skin verts on both sexes), so nothing is owed to the markings layer. Crack and eye glow is texture-only; the export carries no emissive material, so an emissive slot is Claude's side if wanted. Wrist cords sit in skin."
     }
   ]
 }
