@@ -28,4 +28,16 @@ G.qn[board.data.id] = 0; chk(!compl, 'the notice board never greets you like a p
 const q = { id: 'tq', type: 'fetch', got: true, ready: false, loc: { x: 1, z: 1 }, tx: 50, tz: 60, story: { camp: 'qs:tq:3:0', beat: 3, cl: { label: 'The Real Owner\'s Men' } } };
 G.camps.set('qs:tq:3:0', { id: 'qs:tq:3:0', x: 50, z: 60 }); const tg = X.questTarget(q); chk(tg && tg.x === 50 && tg.z === 60, 'a fetch quest\'s climax camp leads the marker');
 chk(/real owner/i.test(X.progressText(q)), 'and the quest says what waits there: ' + X.progressText(q)); G.camps.delete('qs:tq:3:0');
+
+// 6. one of each quest per town: ask everyone in the city, take everything, then check the town's open quests and offers
+{ G.quests.length = 0; const kinds = [], titles = [];
+  for (const n of cb.npcs) { if (n.gone || n.data.fid || ['guild', 'companion'].includes(n.data.role)) continue; G.P.pos.set(n.x + 1, 0, n.z + 1); X.openDialog(n);
+    if (/data-d="qoffer"/.test(els.dopts.innerHTML)) { X.dialogClick({ target: { closest: () => ({ dataset: { d: 'qoffer' } }) } }); if (/data-d="qaccept"/.test(els.dopts.innerHTML)) X.dialogClick({ target: { closest: () => ({ dataset: { d: 'qaccept' } }) } }); }
+    try { X.closeDialog(); } catch (e) {} }
+  for (const q of G.quests) if (!q.fid && q.role !== 'guild' && q.role !== 'companion') { kinds.push(q.type === 'slay' ? 'slay:' + q.famIdx : q.type); titles.push(q.title); }
+  const dup = kinds.filter((k, i) => kinds.indexOf(k) !== i);
+  chk(kinds.length >= 6 && !dup.length, 'a city hands out ' + kinds.length + ' quests and none repeats: ' + titles.join(' · ') + (dup.length ? ' — DUPES ' + dup.join(',') : ''));
+  if (process.env.SHOWQ) console.log(titles.join(' · '));
+  const hold = titles.filter((t) => /Farmstead/.test(t)).length; chk(hold <= 1, 'at most one Hold the Farmstead (' + hold + ')');
+}
 console.log('TEST111', ok, 'checks', process.exitCode ? 'FAIL' : 'ALL OK');

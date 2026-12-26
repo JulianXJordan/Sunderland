@@ -28,3 +28,39 @@
     return an.apply(this, arguments);
   };
 }
+// 3. One of each quest per town (Julian, Dec 25): a town never has two of the same quest out at once — none of the four-farmsteads
+//    pile-ups. "Same" is the quest type (slay counts per monster family). What a town holds = the quests already taken from its people
+//    plus what its other people are offering right now; an offer that would repeat one is re-rolled to something the town lacks.
+//    Faction, guild and companion chains are fixed sequences and keep their order.
+function qKind(q) { return q ? (q.type === 'slay' ? 'slay:' + q.famIdx : q.type) : null; }
+function qExempt(d) { return !d || d.fid || d.role === 'guild' || d.role === 'companion' || !d.loc || !d.loc.tkey || d.loc.kind !== 'town'; }
+let _QO = null; // memo of current offers, reset whenever the quest log or chapter changes
+function qOfferMemo() { const sig = G.chapter + '|' + G.quests.map((q) => q.id).join(','); if (!_QO || _QO.sig !== sig) _QO = { sig, m: new Map(), busy: new Set() }; return _QO; }
+function townHeld(tkey, beforeId) {
+  const held = new Set();
+  for (const q of G.quests) { if (q.tkey === tkey || (q.loc && findNpcById(q.giverId) && (findNpcById(q.giverId).data.loc || {}).tkey === tkey)) held.add(qKind(q)); }
+  const b = [...TOWNS.values()].find((x) => x.t && x.t.key === tkey); if (!b) return held;
+  for (const n of b.npcs) {
+    const d = n.data; if (n.gone || d.id === beforeId) { if (d.id === beforeId) break; continue; }
+    if (qExempt(d) || G.quests.some((q) => q.giverId === d.id)) continue;
+    const k = G.qn[d.id] || 0; if (k >= qmaxFor(d)) continue;
+    const o = offerFor(d, k); if (o) held.add(qKind(o));
+  }
+  return held;
+}
+function offerFor(d, n) { const M = qOfferMemo(), key = d.id + '|' + n; if (M.m.has(key)) return M.m.get(key); if (M.busy.has(key)) return null; M.busy.add(key); let q = null; try { q = genQuest(d, n); } catch (e) {} M.busy.delete(key); M.m.set(key, q); return q; }
+{
+  const gq = genQuest;
+  genQuest = function (d, n) {
+    const q = gq.apply(this, arguments);
+    if (G.canonWorld || qExempt(d) || !q) return q;
+    try {
+      const held = townHeld(d.loc.tkey, d.id); if (!held.has(qKind(q))) return q;
+      for (let k = 1; k <= 10; k++) {
+        const alt = gq.call(this, Object.assign({}, d, { id: d.id + '~' + k }), n);
+        if (alt && !held.has(qKind(alt))) { alt.id = d.id + '#' + n; alt.giverId = d.id; alt.giver = d.name; alt.role = d.role; return alt; }
+      }
+    } catch (e) { if (G.dbg) console.log(e); }
+    return q;
+  };
+}
