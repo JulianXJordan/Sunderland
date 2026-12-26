@@ -847,6 +847,40 @@
         "hide"
       ],
       "note": "No hair group: a single fused wolf pelt (the Goblin/Dragonborn precedent), so the creator hair slot has nothing to swap. The signature tear stripes are in both Meshy textures, nothing owed to the markings layer. Tail is hips-weighted, hip motion only. Belt dark core sits in hide, so armour hiding hide leaves a sliver of belt edge at the waist."
+    },
+    {
+      "race": "felinari",
+      "sex": "m",
+      "file": "felinari/felinari_m.glb",
+      "bytes": 1616136,
+      "triangles": 120002,
+      "height_m": 1.769,
+      "approved": "2026-12-26",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "No hair group: a single fused pelt (the Goblin/Dragonborn/Beastkin precedent); ears, tufts, muzzle, whisker stubs, tail and claws ride in skin. The tabby striping is in both Meshy textures, nothing owed to the markings layer. Tail is hips-weighted, hip motion only. The masculine mane and feminine back braid are creator hairstyles, not part of the base models."
+    },
+    {
+      "race": "felinari",
+      "sex": "f",
+      "file": "felinari/felinari_f.glb",
+      "bytes": 1577088,
+      "triangles": 120002,
+      "height_m": 1.663,
+      "approved": "2026-12-26",
+      "material_groups": [
+        "skin",
+        "eyes",
+        "shirt",
+        "pants",
+        "hide"
+      ],
+      "note": "No hair group: a single fused pelt (the Goblin/Dragonborn/Beastkin precedent); ears, tufts, muzzle, whisker stubs, tail and claws ride in skin. The tabby striping is in both Meshy textures, nothing owed to the markings layer. Tail is hips-weighted, hip motion only. The masculine mane and feminine back braid are creator hairstyles, not part of the base models."
     }
   ]
 }
