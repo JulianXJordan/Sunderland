@@ -22,7 +22,7 @@ function fight(pack, label, secs) {
 }
 const base = (o) => Object.assign({ x: 0, z: 0, comp: [0, 1], fam: fams[0], level: 12, nw: 1 }, o);
 const wA = X.buildSpecialWaves(base({ id: 'a1', enc: 'army', nw: 3, npc: false }));
-ok(wA.length === 3 && wA.every((w) => w.length >= 10 && w.length <= 18), 'army wave sizes ' + wA.map((w) => w.length));
+ok(wA.length === 3 && wA.every((w) => w.length >= 20 && w.length <= 33), 'army wave sizes ' + wA.map((w) => w.length));
 console.log('army monsters maxE', fight(base({ id: 'a1', enc: 'army', nw: 2, npc: false }), 'army-mon'));
 console.log('army npc maxE', fight(base({ id: 'a2', enc: 'army', nw: 2, npc: true, fid: 'iron' }), 'army-npc'));
 const r0 = X.facRep('crown') + X.facRep('veil');

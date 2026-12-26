@@ -135,7 +135,8 @@ function glbCreature(name, fam, mul) {
   if (vi) root.traverse((o) => { const vg = o.isMesh && L.vgeo[o.name]; if (vg && vg[vi]) o.geometry = vg[vi]; });
   const lod = []; root.traverse((o) => { if (o.isMesh) { o.material = glbTintMat(o.material, tint, A.lum / (A.bright || 1)); mats.push(o.material); lod.push(o); } });
   // level of detail: <name>_lod (<= 1.2k tris, no hair cards) far from the camera
-  const lo = lod.find((o) => /_lod$/.test(o.name)), hi = lod.filter((o) => o !== lo); if (lo) lo.visible = false;
+  const isLo = (o) => /_lod$/.test(o.name) || !!(o.parent && /_lod$/.test(o.parent.name)); // the LOD mesh may sit under a '<name>_lod' node
+  const lo = lod.find(isLo), hi = lod.filter((o) => o !== lo); if (lo) lo.visible = false;
   const g = new THREE.Group(), body = new THREE.Group(), tilt = new THREE.Group(); body.scale.setScalar(sc); g.add(body); body.add(tilt); tilt.add(root);
   const bone = {}; root.traverse((o) => { if (o.isBone || o.type === 'Bone') bone[o.name] = o; });
   g.updateMatrixWorld(true);
