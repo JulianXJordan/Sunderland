@@ -66,7 +66,7 @@ function minionShoot(a, t) {
 function enemySummonFam(e) {
   const k = (SUMMON_BY_EL[e.fam.el] || SUMMON_BY_EL.shadow)[0], S = MSTAT[k.shape];
   if (k.shape === e.fam.shape) return e.fam;
-  return Object.assign({}, e.fam, { id: 'thr', shape: k.shape, name: k.n, plural: k.n + 's', hp: S.hp, dmg: S.dmg, spd: S.spd, sc: S.sc * 0.85, abil: 'none', seed: hashStr(k.n + e.fam.seed) });
+  return Object.assign({}, e.fam, { id: 'thr', shape: k.shape, name: k.n, plural: engPlural(k.n), hp: S.hp, dmg: S.dmg, spd: S.spd, sc: S.sc * 0.85, abil: 'none', seed: hashStr(k.n + e.fam.seed) });
 }
 
 // ----- telegraphed strikes (used by colossi and by army artillery) -----

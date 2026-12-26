@@ -335,7 +335,7 @@ const UQ = {
 const CAL_OF = { hollow: 'hollow', ashen: 'ash', blight: 'blight', drowned: 'drown', brass: 'brass', star: 'sunder', winter: 'frost', crimson: 'blood' };
 const UQ_BY_CAL = {}, HERALD_UQ = {};
 for (const id in UQ) { const u = UQ[id]; u.id = id; const cid = CAL_OF[u.cal] || u.cal; if (u.herald) HERALD_UQ[cid] = id; else (UQ_BY_CAL[cid] = UQ_BY_CAL[cid] || []).push(id); }
-const UQ_PLURAL = (n) => (/s$/.test(n) ? n : /Swarm|School|Chorus|Tide$/.test(n) ? n : n.replace(/^The /, '') + 's');
+const UQ_PLURAL = (n) => (/Swarm|School|Chorus|Tide$/.test(n) || (/s$/.test(n) && !/(ss|us)$/.test(n)) ? n : engPlural(n.replace(/^The /, '')));
 
 function uqFam(id, base) {
   const u = UQ[id], S = MSTAT[u.shape] || MSTAT.humanoid;

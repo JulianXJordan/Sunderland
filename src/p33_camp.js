@@ -4,6 +4,7 @@ function cdata(ch) {
   const e = ext(); e.cmp = e.cmp || {};
   const id = ch.comp ? ch.comp.id : ch.name;
   const d = e.cmp[id] || (e.cmp[id] = { gear: {}, weapon: null, bond: 0, cq: 0, prog: 0, done: [], talked: -1 });
+  if (!d.done || !d.gear || d.bond === undefined) { for (const [k, v] of [['gear', {}], ['weapon', null], ['bond', 0], ['cq', 0], ['prog', 0], ['done', []], ['talked', -1]]) if (d[k] === undefined) d[k] = v; } // heal records written without defaults (pre-v101 recruits)
   return d;
 }
 function syncParty() { for (const c of G.party) { const d = cdata(c); c.gear = d.gear; if (d.weapon) c.weapon = d.weapon; } }
@@ -12,10 +13,10 @@ function syncParty() { for (const c of G.party) { const d = cdata(c); c.gear = d
   deriveStats = function (ch) {
     const d = ds(ch);
     if (ch && ch.comp && G.ext && G.ext.cmp && G.ext.cmp[ch.comp.id]) {
-      const c = G.ext.cmp[ch.comp.id], k = 1 + Math.min(10, c.bond) * 0.01 + c.done.length * 0.05;
+      const c = G.ext.cmp[ch.comp.id], k = 1 + Math.min(10, c.bond || 0) * 0.01 + (c.done || []).length * 0.05;
       d.atk *= k; d.maxHp = Math.round(d.maxHp * (k + c.done.length * 0.03)); d.def += c.done.length * 3;
     } else if (G.P && ch === G.P.ch && G.ext && G.ext.cmp) {
-      let oaths = 0; for (const k in G.ext.cmp) if (G.ext.cmp[k].done.length >= 3) oaths++;
+      let oaths = 0; for (const k in G.ext.cmp) if ((G.ext.cmp[k].done || []).length >= 3) oaths++;
       if (oaths) { d.atk *= 1 + oaths * 0.04; d.maxHp = Math.round(d.maxHp * (1 + oaths * 0.04)); }
     }
     return d;

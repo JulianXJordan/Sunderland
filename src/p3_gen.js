@@ -1,3 +1,15 @@
+// English plurals for generated names: the head noun takes the plural ('Phantasms of the Gloom', 'Velvet Dark Masses', 'Rift Wolves')
+function engPlural(n) {
+  const m = /^(.*?)( of .*| in .*)?$/.exec(String(n)), head = m[1], tail = m[2] || '';
+  const w = head.split(' '), last = w.pop(), L = last.toLowerCase();
+  const IRR = { wolf: 'wolves', elf: 'elves', thief: 'thieves', man: 'men', woman: 'women', child: 'children', mouse: 'mice', foot: 'feet', tooth: 'teeth', ox: 'oxen', sheep: 'sheep', deer: 'deer', fish: 'fish', swine: 'swine', moose: 'moose', leaf: 'leaves', wife: 'wives', knife: 'knives', calf: 'calves', half: 'halves', self: 'selves', dwarf: 'dwarves', lich: 'liches', fungus: 'fungi', cactus: 'cacti', larva: 'larvae', golem: 'golems' };
+  let pl;
+  if (IRR[L]) pl = IRR[L].charAt(0) === L.charAt(0) && last[0] !== last[0].toLowerCase() ? IRR[L][0].toUpperCase() + IRR[L].slice(1) : IRR[L];
+  else if (/(s|x|z|ch|sh)$/i.test(last)) pl = last + 'es';
+  else if (/[^aeiou]y$/i.test(last)) pl = last.slice(0, -1) + 'ies';
+  else pl = last + 's';
+  return w.concat([pl]).join(' ') + tail;
+}
 // ---------- procedural skills ----------
 const SHAPES = {
   strike: { n: list('Cleave,Slash,Rend,Strike,Reaping Blow,Cut'), cd: 4, pw: 1.9, d: 'a sweeping blow in front of you' },
@@ -242,7 +254,7 @@ function genFamilies(rng, cal) {
     const abil = rng.pick(ABILITIES[shape]);
     const S = MSTAT[shape];
     return {
-      id: 'f' + i, name, plural: name + 's', shape, abil, el: cal.el, col: rng.pick(cal.col), acc: cal.acc,
+      id: 'f' + i, name, plural: engPlural(name), shape, abil, el: cal.el, col: rng.pick(cal.col), acc: cal.acc,
       hp: S.hp, dmg: S.dmg, spd: S.spd, sc: S.sc, seed: rng.int(1, 1e9),
     };
   });

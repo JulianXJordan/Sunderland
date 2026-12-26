@@ -301,7 +301,7 @@ const GODS = [
 ];
 function godFam(god, k) {
   const [name, shape, el, col, acc] = god.fams[k % god.fams.length], S = MSTAT[shape] || MSTAT.humanoid;
-  return { id: 'god_' + god.id + '_' + k, name, plural: name + 's', shape, abil: shape === 'wisp' || shape === 'avian' ? 'ranged' : shape === 'brute' ? 'charger' : 'leaper', el, col, acc, hp: 1.1, dmg: 1, spd: S.spd, sc: 1.05, seed: hashStr(god.id + k) };
+  return { id: 'god_' + god.id + '_' + k, name, plural: engPlural(name), shape, abil: shape === 'wisp' || shape === 'avian' ? 'ranged' : shape === 'brute' ? 'charger' : 'leaper', el, col, acc, hp: 1.1, dmg: 1, spd: S.spd, sc: 1.05, seed: hashStr(god.id + k) };
 }
 function buildGod(i, form) {
   const god = GODS[i], grp = new THREE.Group(), anim = [], rng = new RNG('god|' + god.id + '|' + form);

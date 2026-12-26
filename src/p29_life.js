@@ -113,7 +113,7 @@ function biomeFams(bk) {
     const S = MSTAT[shape], el = rng.pick(NAT_EL[base] || ['shadow']), touched = ch.n >= 2 ? rng.pick(ch.cal.adj) + ' ' : '';
     const name = touched + adjs[i] + ' ' + rng.pick(NAT_NAME[shape]);
     const gc = B && B.g ? B.g[rng.int(0, 1)] : '#555555';
-    return { id: 'n' + i + ':' + bk, name, plural: name + 's', shape, abil: rng.pick(ABILITIES[shape]), el, col: mixHex(shade(gc, 0.75), EL[el].c, 0.22), acc: ch.n >= 2 ? ch.cal.acc : EL[el].c, hp: S.hp, dmg: S.dmg, spd: S.spd, sc: S.sc * rng.range(0.9, 1.15), seed: rng.int(1, 1e9), native: bk };
+    return { id: 'n' + i + ':' + bk, name, plural: engPlural(name), shape, abil: rng.pick(ABILITIES[shape]), el, col: mixHex(shade(gc, 0.75), EL[el].c, 0.22), acc: ch.n >= 2 ? ch.cal.acc : EL[el].c, hp: S.hp, dmg: S.dmg, spd: S.spd, sc: S.sc * rng.range(0.9, 1.15), seed: rng.int(1, 1e9), native: bk };
   });
   const six = ch.fams.concat(nat);
   if (BESTIARY.size > 60) BESTIARY.clear();

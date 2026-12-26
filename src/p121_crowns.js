@@ -17,7 +17,7 @@ function crownFor(seed, chapter, el, shape, impEl) {
 }
 function crownTier() { const i = calIndex(); return i >= 20 ? 'crown' : i >= 14 ? 'prelude' : null; }
 function crownObj(H, name, frac, x, z, col) {
-  const f = { id: 'crown_obj', name, plural: name + 's', shape: 'wisp', abil: 'none', el: H.fam.el, col: '#2a2a32', acc: col || '#d0c080', hp: 1, dmg: 0, spd: 0, sc: 1, seed: 991 };
+  const f = { id: 'crown_obj', name, plural: engPlural(name), shape: 'wisp', abil: 'none', el: H.fam.el, col: '#2a2a32', acc: col || '#d0c080', hp: 1, dmg: 0, spd: 0, sc: 1, seed: 991 };
   const e = makeEnemy(f, H.level, { elite: true, k: 300 + (G._crownK = (G._crownK || 0) + 1) });
   e.maxHp = Math.max(1, H.maxHp * frac); e.hp = e.maxHp; e.atk = 0; e.spd = 0; e.inert = true; e.crownObj = true;
   e.pos.set(x, 0, z); try { clampEnt(e); } catch (er) {}

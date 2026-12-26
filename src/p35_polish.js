@@ -390,8 +390,8 @@ const CQ_STORY = {
   const ds = deriveStats;
   deriveStats = function (ch) {
     const d = ds(ch);
-    if (ch && ch.comp && G.ext && G.ext.cmp && G.ext.cmp[ch.comp.id] && G.ext.cmp[ch.comp.id].done.length >= 5) { d.atk *= 1.1; d.maxHp = Math.round(d.maxHp * 1.12); d.crit = (d.crit || 0) + 0.05; }
-    else if (G.P && ch === G.P.ch && G.ext && G.ext.cmp) { let n = 0; for (const k in G.ext.cmp) if (G.ext.cmp[k].done.length >= 5) n++; if (n) d.atk *= 1 + n * 0.04; }
+    if (ch && ch.comp && G.ext && G.ext.cmp && G.ext.cmp[ch.comp.id] && (G.ext.cmp[ch.comp.id].done || []).length >= 5) { d.atk *= 1.1; d.maxHp = Math.round(d.maxHp * 1.12); d.crit = (d.crit || 0) + 0.05; }
+    else if (G.P && ch === G.P.ch && G.ext && G.ext.cmp) { let n = 0; for (const k in G.ext.cmp) if ((G.ext.cmp[k].done || []).length >= 5) n++; if (n) d.atk *= 1 + n * 0.04; }
     return d;
   };
   const cc = campfireClick;

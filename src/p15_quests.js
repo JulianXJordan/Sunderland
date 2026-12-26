@@ -355,7 +355,7 @@ function dialogClick(e) {
   }
   if (a === 'qoffer') {
     const q = questFor(d);
-    if (!q) return npcMenu(npc, '“Nothing more for now. You have done enough.”');
+    if (!q) return npcMenu(npc, G.quests.some((x) => x.giverId === d.id) ? '“One thing at a time — see to what I already asked of you first.”' : '“Nothing more for now. You have done enough.”');
     G.offer = q;
     return dlgText('“' + q.text + '”\n\nReward: ' + rewardText(q) + '. Recommended level ' + q.level + '.', [['Accept: ' + q.title, 'qaccept'], ['Not now', 'back']]);
   }

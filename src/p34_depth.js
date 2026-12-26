@@ -239,7 +239,7 @@ TALK.journey.push('{T} felt almost safe. Almost. Then I saw the boarded windows.
   const nm = npcMenu;
   npcMenu = function (npc, text) {
     const d = npc.data, arch = G.P && G.P.ch.cls.arch;
-    if (d.role !== 'companion' && d.role !== 'arenamaster' && arch && text === '“' + d.greet + '”' && new RNG(hashStr(d.id + '|cg|' + (G.qn[d.id] || 0))).chance(0.55)) text = '“' + d.greet + ' ' + new RNG(hashStr(d.id + arch)).pick(CLASS_GREET[arch]) + '”';
+    if (d.role !== 'companion' && d.role !== 'arenamaster' && d.role !== 'board' && arch && text === '“' + d.greet + '”' && new RNG(hashStr(d.id + '|cg|' + (G.qn[d.id] || 0))).chance(0.55)) text = '“' + d.greet + ' ' + new RNG(hashStr(d.id + arch)).pick(CLASS_GREET[arch]) + '”';
     return nm(npc, text);
   };
   const tl = talkLine;

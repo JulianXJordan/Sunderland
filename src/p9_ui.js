@@ -218,6 +218,7 @@ function randomHero() {
   SEL.seed = 'w' + r.int(100, 99999);
 }
 function renderCreate() {
+  try { $('raceh').textContent = 'Race (' + RACES.length + ')'; } catch (e) {}
   $('races').innerHTML = RACES.map((r, i) => '<button class="chip' + (i === SEL.race ? ' on' : '') + '" data-race="' + i + '">' + r.n + '</button>').join('');
   $('classes').innerHTML = CLASSES.map((c, i) => '<button class="chip' + (i === SEL.cls ? ' on' : '') + '" data-cls="' + i + '">' + c.n + '</button>').join('');
   $('cname').value = SEL.name; $('cseed').value = SEL.seed;

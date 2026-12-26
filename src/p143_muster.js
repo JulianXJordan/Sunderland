@@ -129,7 +129,7 @@ function joinCompanion(d, line, arc) {
   G.party.push(ch); G.recruited.add(d.id);
   const n = findNpcById(d.id); if (n) { n.gone = true; if (n.mesh && n.mesh.g) n.mesh.g.visible = false; if (n.label) n.label.visible = false; }
   const g = gates()[d.id] = Object.assign(gates()[d.id] || {}, { state: 'joined', arc: arc || (gates()[d.id] || {}).arc || 'kept' });
-  try { const C = ext().cmp = ext().cmp || {}; const r = C[d.id] = C[d.id] || {}; r.muster = d.muster; r.arc = g.arc; r.beat0 = true; } catch (e) {}
+  try { const r = cdata(ch); r.muster = d.muster; r.arc = g.arc; r.beat0 = true; } catch (e) {} // through cdata, so the record carries its defaults (bond, done, gear…)
   toast(d.name + ' joins your party!'); sfx('pick');
   if (line) try { banner(d.name + ' joins you', line, 3800); } catch (e) {}
   return true;
