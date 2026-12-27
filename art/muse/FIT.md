@@ -89,3 +89,16 @@ Batch 4 + batch 5 opener (muse-assets bcd7972 … 4381b36, Dec 25–26): fey, dh
 - Revenant male is the reference-likeness build (the skeleton variant stays with Muse, as noted). Shardborn scale 1.05 unchanged. Beastkin has no hair group (fused pelt), so the creator hair slot has nothing to swap.
 - Aasimar halo dedupe confirmed for both sexes: attaching an approved body hides the procedural rc_halo with the rest of the procedural body, so only the fused halo shows.
 - Markings owed to the creator markings layer: fey filigree, dhampir neck bite, revenant blue veins, undine temple scales, shardborn vein tracery and throat glow.
+
+Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, minotaur and saurian pairs — the base-race programme is complete, 28 races / 56 bodies in game. All 8 validate OK.
+| felinari_f | 120002 | 39988 | 1540 KB | 763 KB |
+| felinari_m | 120002 | 40454 | 1578 KB | 784 KB |
+| kobold_f | 120000 | 40030 | 1436 KB | 770 KB |
+| kobold_m | 120000 | 40658 | 1451 KB | 774 KB |
+| minotaur_f | 120000 | 40370 | 1617 KB | 896 KB |
+| minotaur_m | 120000 | 44288 | 1593 KB | 915 KB |
+| saurian_f | 120000 | 40102 | 1371 KB | 715 KB |
+| saurian_m | 120000 | 40118 | 1429 KB | 744 KB |
+
+- Felinari, Kobold and Saurian replace the older pre-Muse male bodies; the Minotaur pair replaces the single MakeHuman-era trial body (the race now routes through RC_RACE like the others). Minotaur male is tailless as approved.
+- Kobold frill and Saurian crest/sail dedupe: those are procedural kit pieces (rc_frill, rc_sail) on the procedural body, which is hidden when an approved body attaches (only the weapon and shield stay), so only the fused hide frill/crest shows. Checked in a render of all eight bodies.
