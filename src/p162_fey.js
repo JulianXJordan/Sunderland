@@ -54,3 +54,41 @@ function feyFlapMat(mt, M) {
     const t = G.time || 0; FEY.u.value = FEY.amp * (0.5 + 0.5 * Math.sin(t * FEY.rate)) + 0.04; // wings sweep back and open again
   };
 }
+
+// ======================= Aasimar: a soft glow on the fused halo (Julian, Dec 27) =======================
+// The approved bodies carry the halo inside the 'hide' group: a ring standing behind the head. Only that ring glows —
+// picked out in bind space (behind the skull, at head height) — with a faint warm light that breathes slowly.
+// Nothing else on the approved art changes.
+const HALO = { col: [1.0, 0.88, 0.62], k: 0.42, u: { value: 0.42 } };
+function haloGlowMat(mt, M) {
+  if (!mt || mt.userData.haloGlow) return;
+  mt.userData.haloGlow = true;
+  const prev = mt.onBeforeCompile;
+  mt.onBeforeCompile = function (sh, r) {
+    if (prev) prev.call(this, sh, r);
+    sh.uniforms.uHaloK = HALO.u; sh.uniforms.uHaloM = { value: M }; sh.uniforms.uHaloCol = { value: new THREE.Color(HALO.col[0], HALO.col[1], HALO.col[2]) };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform mat4 uHaloM; varying float vHalo;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n{ vec3 hP = (uHaloM * vec4(position, 1.0)).xyz; vHalo = smoothstep(0.07, 0.11, hP.z) * smoothstep(0.5, 0.6, hP.y); }');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform float uHaloK; uniform vec3 uHaloCol; varying float vHalo;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uHaloCol * (uHaloK * vHalo);');
+  };
+  const ck = mt.customProgramCacheKey ? mt.customProgramCacheKey.bind(mt) : null;
+  mt.customProgramCacheKey = () => (ck ? ck() : '') + 'haloglow';
+  mt.needsUpdate = true;
+}
+{
+  const rp = rcPrep;
+  rcPrep = function (kind, gl) {
+    const r = rp.apply(this, arguments);
+    if (/^aasimar_[mf]$/.test(kind)) try {
+      const root = gl.scene || gl.scenes[0]; root.updateMatrixWorld(true);
+      root.traverse((o) => { if (o.isMesh && rcPiece(o) === 'hide') for (const mt of (Array.isArray(o.material) ? o.material : [o.material])) haloGlowMat(mt, o.matrixWorld.clone()); });
+      HALO.ready = (HALO.ready || 0) + 1;
+    } catch (e) { if (G.dbg) console.log('halo prep', e); }
+    return r;
+  };
+  const uf = updateFx;
+  updateFx = function (dt) { uf.apply(this, arguments); HALO.u.value = HALO.k * (0.85 + 0.15 * Math.sin((G.time || 0) * 1.3)); }; // a slow breath, never off
+}

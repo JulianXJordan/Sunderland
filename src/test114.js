@@ -11,4 +11,9 @@ const sh = { uniforms: {}, vertexShader: '#include <common>\n#include <begin_ver
 chk(/uFeyFlap/.test(sh.vertexShader) && sh.uniforms.uFeyFlap === X.FEY.u && /feyflap/.test(mt.customProgramCacheKey()), 'the hide group gets the wingbeat shader with its own program key');
 G.time = 0; const vals = []; for (let i = 0; i < 20; i++) { G.time = i * 0.05; X.updateFx(0.05); vals.push(X.FEY.u.value); }
 chk(Math.max(...vals) - Math.min(...vals) > 0.3, 'the wings beat (' + Math.min(...vals).toFixed(2) + '..' + Math.max(...vals).toFixed(2) + ' rad)');
+const hm = { userData: {}, onBeforeCompile: null }; X.haloGlowMat(hm, {});
+const hs = { uniforms: {}, vertexShader: '#include <common>\n#include <begin_vertex>', fragmentShader: '#include <common>\n#include <emissivemap_fragment>' }; hm.onBeforeCompile(hs);
+chk(/vHalo/.test(hs.vertexShader) && /totalEmissiveRadiance \+= uHaloCol/.test(hs.fragmentShader) && /haloglow/.test(hm.customProgramCacheKey()), 'Aasimar hide gets the halo glow, picked out behind the head');
+const hv = []; for (let i = 0; i < 40; i++) { G.time = i * 0.25; X.updateFx(0.05); hv.push(X.HALO.u.value); }
+chk(Math.min(...hv) > 0.25 && Math.max(...hv) < 0.5, 'the glow stays soft and never goes out (' + Math.min(...hv).toFixed(2) + '..' + Math.max(...hv).toFixed(2) + ')');
 console.log('TEST114', ok, 'checks', process.exitCode ? 'FAIL' : 'ALL OK');
