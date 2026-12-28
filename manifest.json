@@ -1693,6 +1693,112 @@
         "far_b": "#b99c6e"
       },
       "note": "Concept: Glass Desert. Shore is the glass-playa pool edge from the concept."
+    },
+    {
+      "biome": "swamp",
+      "concept": "Mirewood Swamp (concept sheet: Dreaming Mire)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "swamp_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "swamp_ground_albedo.png",
+            "normal": "swamp_ground_normal.png",
+            "ormh": "swamp_ground_ormh.png"
+          }
+        },
+        {
+          "name": "swamp_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "swamp_ground2_albedo.png",
+            "normal": "swamp_ground2_normal.png",
+            "ormh": "swamp_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "swamp_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "swamp_cliff_albedo.png",
+            "normal": "swamp_cliff_normal.png",
+            "ormh": "swamp_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "swamp_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "swamp_shore_albedo.png",
+            "normal": "swamp_shore_normal.png",
+            "ormh": "swamp_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#5b5872",
+        "sky_horizon": "#ab96a5",
+        "fog": "#a89bab",
+        "sun": "#c7a3b4",
+        "ambient": "#26232b",
+        "far_a": "#5a5664",
+        "far_b": "#6e6472"
+      },
+      "note": "Shore included as core: the concept (Dreaming Mire) is a flooded mire."
+    },
+    {
+      "biome": "ash",
+      "concept": "Cinderwaste (concept sheet: Ashen Wastes)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "ash_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "ash_ground_albedo.png",
+            "normal": "ash_ground_normal.png",
+            "ormh": "ash_ground_ormh.png"
+          }
+        },
+        {
+          "name": "ash_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "ash_ground2_albedo.png",
+            "normal": "ash_ground2_normal.png",
+            "ormh": "ash_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "ash_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "ash_cliff_albedo.png",
+            "normal": "ash_cliff_normal.png",
+            "ormh": "ash_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "ash_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "ash_shore_albedo.png",
+            "normal": "ash_shore_normal.png",
+            "ormh": "ash_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#605d57",
+        "sky_horizon": "#c7b6a3",
+        "fog": "#948b80",
+        "sun": "#e2cdb4",
+        "ambient": "#28251f",
+        "far_a": "#4f4a45",
+        "far_b": "#7a7268"
+      },
+      "note": "Shore is a lava-channel edge band (the concept has no water); if the engine samples shore only at water, this surface is unused."
     }
   ],
   "water": {
