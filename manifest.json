@@ -2117,6 +2117,112 @@
         "far_b": "#8ca691"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "bloom",
+      "concept": "Moonpetal Meadows (concept sheet generated Dec 28, 2026)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "bloom_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "bloom_ground_albedo.png",
+            "normal": "bloom_ground_normal.png",
+            "ormh": "bloom_ground_ormh.png"
+          }
+        },
+        {
+          "name": "bloom_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "bloom_ground2_albedo.png",
+            "normal": "bloom_ground2_normal.png",
+            "ormh": "bloom_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "bloom_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "bloom_cliff_albedo.png",
+            "normal": "bloom_cliff_normal.png",
+            "ormh": "bloom_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "bloom_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "bloom_shore_albedo.png",
+            "normal": "bloom_shore_normal.png",
+            "ormh": "bloom_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#38485e",
+        "sky_horizon": "#93a3b8",
+        "fog": "#9aa7b4",
+        "sun": "#c3cedd",
+        "ambient": "#232e33",
+        "far_a": "#4c5a72",
+        "far_b": "#7e8b9c"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "glacier",
+      "concept": "Glimmering Icefields (concept sheet generated Dec 28, 2026)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "glacier_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "glacier_ground_albedo.png",
+            "normal": "glacier_ground_normal.png",
+            "ormh": "glacier_ground_ormh.png"
+          }
+        },
+        {
+          "name": "glacier_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "glacier_ground2_albedo.png",
+            "normal": "glacier_ground2_normal.png",
+            "ormh": "glacier_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "glacier_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "glacier_cliff_albedo.png",
+            "normal": "glacier_cliff_normal.png",
+            "ormh": "glacier_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "glacier_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "glacier_shore_albedo.png",
+            "normal": "glacier_shore_normal.png",
+            "ormh": "glacier_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#b0bacc",
+        "sky_horizon": "#e1ddd8",
+        "fog": "#bccfe2",
+        "sun": "#eef0ea",
+        "ambient": "#2e4d78",
+        "far_a": "#6f8fb4",
+        "far_b": "#a7b8cf"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ],
   "water": {
