@@ -1694,5 +1694,134 @@
       },
       "note": "Concept: Glass Desert. Shore is the glass-playa pool edge from the concept."
     }
-  ]
+  ],
+  "water": {
+    "path": "biomes/shared/water",
+    "approval_date": "2026-12-28",
+    "delivered_by": "Muse (Sunderlands asset delivery)",
+    "files": [
+      {
+        "file": "water_normal_a.png",
+        "role": "normal layer A - broad swell",
+        "strength": 2.6,
+        "size": "1024x1024",
+        "bytes": 994120
+      },
+      {
+        "file": "water_normal_b.png",
+        "role": "normal layer B - fine ripple",
+        "strength": 0.7,
+        "size": "1024x1024",
+        "bytes": 1807102
+      },
+      {
+        "file": "water_foam.png",
+        "role": "foam luminance mask",
+        "size": "1024x1024",
+        "bytes": 827546
+      },
+      {
+        "file": "water_caustics.png",
+        "role": "caustics luminance pattern",
+        "size": "1024x1024",
+        "bytes": 756414
+      }
+    ],
+    "tile": "No tile world size is baked into the maps; scale is the game's choice.",
+    "normals": "Two tiling normal layers that scroll against each other (tangent-space, OpenGL green-up). Strengths baked: A 2.6, B 0.7.",
+    "colours": [
+      {
+        "concept": "Default (open sea)",
+        "deep": "#162324",
+        "shallow": "#314e4f",
+        "foam": "#aabab9",
+        "note": "Default row; uses the Open Sundering Sea values."
+      },
+      {
+        "concept": "Open Sundering Sea",
+        "deep": "#162324",
+        "shallow": "#314e4f",
+        "foam": "#aabab9",
+        "note": "The reference sea: near-black teal depths, storm-teal lit faces, pale grey-green foam."
+      },
+      {
+        "concept": "Drowned Coast",
+        "deep": "#647473",
+        "shallow": "#637574",
+        "foam": "#738892",
+        "note": "Deep and shallow nearly converge: one uniform grey-green sea. Foam is spray over dark water, never bright white in the art."
+      },
+      {
+        "concept": "Abyssal Trench",
+        "deep": "#0a0e13",
+        "shallow": "#101d24",
+        "foam": null,
+        "note": "Underwater biome; 'shallow' is the least-dark lit water in the vent variants. No foam exists in the deep."
+      },
+      {
+        "concept": "Kelpwood Shallows",
+        "deep": "#345346",
+        "shallow": "#72622e",
+        "foam": null,
+        "note": "Shallow sampled over the kelp beds that fill the shallows (amber-brown through thin water); deep is the green channel water."
+      },
+      {
+        "concept": "Boiling Deep",
+        "deep": "#3f585c",
+        "shallow": "#405e5b",
+        "foam": null,
+        "note": "Deep approx. shallow (murky teal throughout). No foam row: the white in this concept is steam, not foam, and was not sampled as foam."
+      },
+      {
+        "concept": "Dreaming Mire",
+        "deep": "#3a4154",
+        "shallow": "#c49a8e",
+        "foam": null,
+        "note": "Shallows are mirror-pastel; the rose-tan sky reflection is this biome's shallow-water identity."
+      },
+      {
+        "concept": "Verdant Blight",
+        "deep": "#3a4e58",
+        "shallow": "#77845f",
+        "foam": null,
+        "note": "Marsh water: slate depths, pale olive shallows."
+      },
+      {
+        "concept": "Glass Desert",
+        "deep": "#b59767",
+        "shallow": "#8a7754",
+        "foam": null,
+        "note": "Mirage pools are sky-mirrors: deep is the bright amber reflection at pool centre, shallow the darker wet margin; the pair runs light and warm because that is what the concept shows."
+      },
+      {
+        "concept": "Frostglass Tundra",
+        "deep": "#435f72",
+        "shallow": "#67849c",
+        "foam": null,
+        "note": "The water is frozen: deep/shallow are the deep blue ice and pale ice of the frozen lake surface."
+      },
+      {
+        "concept": "Crimson Fells",
+        "deep": "#452624",
+        "shallow": "#66443e",
+        "foam": null,
+        "note": "The river runs red-brown, reflecting the canyon; foam flecks on the side stream were too small to sample honestly."
+      },
+      {
+        "concept": "Weeping Highlands",
+        "deep": "#1a1b16",
+        "shallow": "#575e5f",
+        "foam": null,
+        "note": "The tear lakes are black; shallow is the sky-mirror state of the same lakes."
+      }
+    ],
+    "colours_note": "Sampled from the biome concept sheets (median of 15x15 patches, 5x5 for foam, two points per class averaged; sample points verified on marked debug sheets). No row for Ashen Wastes, Brass Rustlands, Clockwork Steppe, Hollow Barrows, Voidscar: no water bodies in their concept descriptions (lava channels, dust, fog, craters).",
+    "assumptions": [
+      "Foam is a luminance mask (white = foam, black = none; PNG, no alpha). If the game wants foam in an alpha channel or packed into another map, that's a repack, not a rebuild.",
+      "Caustics is a luminance pattern (bright web on black), same reasoning.",
+      "Normal strengths are baked (A 2.6, B 0.7 at master scale). If the game exposes a strength scalar, fine; otherwise the height masters are retained by Muse and normals can be re-derived at any strength in seconds.",
+      "No tile world size is baked into the maps; scale is the game's choice."
+    ],
+    "note": "Shared water set for all biomes (Landscape Integration Spec shared folder). The shoreline blend itself is computed by the game. Seam note: shipped foam's seam-mean ratio is 1.254 vs a 1.25 test threshold (p99 and max pass; seam lines rank at the 94th-96th percentile of all line-pair means in the map - ordinary foam-dense content lines; the 3x3 sheet shows no visible seam)."
+  }
 }
