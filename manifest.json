@@ -686,7 +686,7 @@
         "pants",
         "hide"
       ],
-      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build \u2014 a full-skeleton variant was built, reviewed and set aside on Julian's call."
+      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build — a full-skeleton variant was built, reviewed and set aside on Julian's call."
     },
     {
       "race": "revenant",
@@ -704,7 +704,7 @@
         "pants",
         "hide"
       ],
-      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build \u2014 a full-skeleton variant was built, reviewed and set aside on Julian's call."
+      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build — a full-skeleton variant was built, reviewed and set aside on Julian's call."
     },
     {
       "race": "emberkin",
@@ -986,5 +986,614 @@
       ],
       "note": "No hair group: a fused scaly body; crest and dorsal ridge ride in hide, the tail in skin. The red-orange war-paint is absent from both Meshy textures, so it waits for the creator markings layer. The game spawns an rc_sail part for saurian; the crest and ridge are fused into hide here, so dedupe on integration (the Aasimar halo precedent). Armour hiding hide hides the crest/ridge (and the feminine belt) but never the tail. Signature crest variants belong to the hairstyle pass. This pair completes the 28-race base programme."
     }
-  ]
+  ],
+  "arena": {
+    "approved": "2026-12-27",
+    "delivered_by": "Muse (Sunderlands asset delivery)",
+    "note": "Arena obstacles and climbable ruins, built by Muse in Blender (no Meshy) and approved by Julian at pass 3 on 2026-12-27. The arena is 27 m radius (~54 m across). Collision circles are (x, y, radius) in metres in each piece's local frame, drafted from the build layout for Claude to validate. Vertex colours: R = local-colour recolour mask, B = calamity corruption mask, G = wind weight (0 everywhere except ob_thornbriar, grading to ~0.9 at the branch tips).",
+    "files": [
+      {
+        "file": "arena/obstacles.glb",
+        "bytes": 3279844,
+        "material": "arena_obstacles",
+        "note": "One shared material on a 1024 atlas. Objects named ob_<name> with ob_<name>_lod beside each."
+      },
+      {
+        "file": "arena/ruins.glb",
+        "bytes": 2245760,
+        "material": "arena_ruins",
+        "note": "One shared material on a 1024 atlas. Handholds are separate objects named <piece>_tell in one shared carved-step style; LODs omit tell parts. Wall pieces ship as <name>_mid (the repeating 1.2 m middle section) and <name>_end objects, per the repeat-to-length construction. Roof stairs face -Z in game space."
+      }
+    ],
+    "obstacles": [
+      {
+        "name": "ob_thornbriar",
+        "file": "arena/obstacles.glb",
+        "triangles": 2026,
+        "lod_triangles": 512,
+        "height_m": 1.72,
+        "collision_circles": [
+          [
+            -0.95,
+            0,
+            0.95
+          ],
+          [
+            0.95,
+            0,
+            0.95
+          ]
+        ],
+        "suits": [
+          "forest",
+          "swamp",
+          "autumn",
+          "bloom",
+          "overgrown"
+        ],
+        "note": "Living thorn wall with bones caught in the weave; G wind gradient on branch tips."
+      },
+      {
+        "name": "ob_pillars",
+        "file": "arena/obstacles.glb",
+        "triangles": 388,
+        "lod_triangles": 212,
+        "height_m": 1.97,
+        "collision_circles": [
+          [
+            -0.85,
+            0.1,
+            0.62
+          ],
+          [
+            0.95,
+            -0.15,
+            0.58
+          ]
+        ],
+        "suits": "any",
+        "note": "Two snapped pillar stumps plus loose drums."
+      },
+      {
+        "name": "ob_ballista",
+        "file": "arena/obstacles.glb",
+        "triangles": 334,
+        "lod_triangles": 166,
+        "height_m": 1.33,
+        "collision_circles": [
+          [
+            0,
+            0,
+            1.45
+          ]
+        ],
+        "suits": "any, esp. camps / war-torn biomes",
+        "note": "Wrecked ballista, splintered frame, bolt still loaded."
+      },
+      {
+        "name": "ob_platform",
+        "file": "arena/obstacles.glb",
+        "triangles": 460,
+        "lod_triangles": 252,
+        "height_m": 1.04,
+        "collision_circles": [
+          [
+            0,
+            0,
+            2.3
+          ]
+        ],
+        "suits": "any",
+        "note": "Raised duelling dais, three steps, broken balusters."
+      },
+      {
+        "name": "ob_portcullis",
+        "file": "arena/obstacles.glb",
+        "triangles": 556,
+        "lod_triangles": 282,
+        "height_m": 2.33,
+        "collision_circles": [
+          [
+            -0.7,
+            0,
+            0.8
+          ],
+          [
+            0.7,
+            0,
+            0.8
+          ]
+        ],
+        "suits": [
+          "crypt",
+          "tomb",
+          "any dungeon"
+        ],
+        "note": "Fallen portcullis propped on rubble as a spiked ramp/barricade."
+      },
+      {
+        "name": "ob_brazier",
+        "file": "arena/obstacles.glb",
+        "triangles": 1040,
+        "lod_triangles": 558,
+        "height_m": 1.18,
+        "collision_circles": [
+          [
+            0,
+            0,
+            2.15
+          ]
+        ],
+        "suits": "any, esp. crypt, tomb, inferno",
+        "note": "Five chained tripod braziers; the ring centre is an open fire zone, not solid. Bowls unlit - flame is game-side."
+      },
+      {
+        "name": "ob_slabramp",
+        "file": "arena/obstacles.glb",
+        "triangles": 284,
+        "lod_triangles": 156,
+        "height_m": 1.11,
+        "collision_circles": [
+          [
+            -0.6,
+            0,
+            0.95
+          ],
+          [
+            0.6,
+            0,
+            0.95
+          ]
+        ],
+        "suits": "any",
+        "note": "Heaved floor slabs as jagged broken-ground ramps."
+      },
+      {
+        "name": "ob_colossus",
+        "file": "arena/obstacles.glb",
+        "centrepiece": true,
+        "triangles": 2010,
+        "lod_triangles": 1394,
+        "height_m": 5.03,
+        "collision_circles": [
+          [
+            -5.9,
+            0.2,
+            1.9
+          ],
+          [
+            -3.4,
+            0.3,
+            2.2
+          ],
+          [
+            -1.2,
+            0,
+            2.6
+          ],
+          [
+            1.2,
+            0,
+            2.6
+          ],
+          [
+            3.2,
+            0.2,
+            2.3
+          ],
+          [
+            4.6,
+            1.6,
+            1.1
+          ],
+          [
+            5.6,
+            0.9,
+            0.9
+          ],
+          [
+            6.4,
+            0.3,
+            0.8
+          ]
+        ],
+        "collision_circle_labels": [
+          "head",
+          "shoulder",
+          "torso",
+          "torso",
+          "hip",
+          "elbow",
+          "forearm",
+          "hand"
+        ],
+        "suits": [
+          "plains",
+          "high",
+          "desert",
+          "tomb",
+          "royal/landmark sites"
+        ],
+        "note": "CENTREPIECE - toppled crowned king statue, 13.4 m long. Place off-centre near an arena edge; the arena centre (5 m radius) and the hero's arrival point stay clear.",
+        "climbing_note": "Torso top standable at ~2.6-3.4 m; route up the draped arm (forearm step ~0.9 m) to the shoulder; head top ~3.4 m reached across the neck break.",
+        "walk_through_note": "A ~0.9 m duck-through gap under the forearm, and the ground-level neck-break gap between head and shoulder (~1.2 m wide, full height)."
+      },
+      {
+        "name": "ob_ribcage",
+        "file": "arena/obstacles.glb",
+        "centrepiece": true,
+        "triangles": 2824,
+        "lod_triangles": 1386,
+        "height_m": 6.36,
+        "collision_circles": [
+          [
+            -6.8,
+            0,
+            1.6
+          ],
+          [
+            -5.1,
+            0,
+            1.9
+          ],
+          [
+            -3.4,
+            0,
+            2.1
+          ],
+          [
+            -1.7,
+            0,
+            2.2
+          ],
+          [
+            0,
+            0,
+            2.2
+          ],
+          [
+            1.7,
+            0,
+            2.1
+          ],
+          [
+            3.4,
+            0,
+            1.9
+          ],
+          [
+            7.6,
+            0.5,
+            2.2
+          ]
+        ],
+        "collision_circle_labels": [
+          "rib cluster",
+          "rib cluster",
+          "rib cluster",
+          "rib cluster",
+          "rib cluster",
+          "rib cluster",
+          "rib cluster",
+          "skull"
+        ],
+        "suits": [
+          "desert",
+          "badlands",
+          "ash",
+          "plains",
+          "blight"
+        ],
+        "note": "CENTREPIECE - giant beast ribcage with fanged skull, 16.6 m span. Place off-centre near an arena edge; the arena centre (5 m radius) and the hero's arrival point stay clear.",
+        "climbing_note": "Ribs standable along the spine at ~5.3 m, reached via the vertebra blocks; skull top ~2.4 m via the snout.",
+        "walk_through_note": "The tunnel under the ribs between the feet, ~5.3 m clearance at mid-spine."
+      },
+      {
+        "name": "ob_obelisk",
+        "file": "arena/obstacles.glb",
+        "centrepiece": true,
+        "triangles": 4266,
+        "lod_triangles": 1562,
+        "height_m": 10.89,
+        "collision_circles": [
+          [
+            0,
+            0,
+            1.9
+          ],
+          [
+            2.6,
+            2.6,
+            0.3
+          ],
+          [
+            2.6,
+            -2.6,
+            0.3
+          ],
+          [
+            -2.6,
+            2.6,
+            0.3
+          ],
+          [
+            -2.6,
+            -2.6,
+            0.3
+          ]
+        ],
+        "collision_circle_labels": [
+          "plinth",
+          "guy-chain stake",
+          "guy-chain stake",
+          "guy-chain stake",
+          "guy-chain stake"
+        ],
+        "suits": [
+          "desert",
+          "plains",
+          "tomb",
+          "crypt",
+          "high"
+        ],
+        "note": "CENTREPIECE - chained obelisk, ~10.9 m tall, chain wraps plus four ground-staked guy chains. Place off-centre near an arena edge; the arena centre (5 m radius) and the hero's arrival point stay clear. Spec deviation: its LOD is 1,562 tris vs the 1,500 centrepiece LOD budget (62 over, 4%). The ~82 chain links are small closed components at decimation's floor; fixing it means rebuilding the LOD chains with fewer segments - Claude's call whether it is worth it.",
+        "climbing_note": "None (smooth shaft, no handholds); the three plinth tiers are standable at 0.35 / 0.70 / 1.10 m.",
+        "walk_through_note": "None; the guy chains cross the approach at ~1.2-2 m height (a movement hazard - if chains must not block, the stakes can move out)."
+      }
+    ],
+    "ruins": [
+      {
+        "name": "platform_colonnade",
+        "file": "arena/ruins.glb",
+        "kind": "platform",
+        "triangles": 984,
+        "lod_triangles": 558,
+        "tell_triangles": 144,
+        "height_m": 2.02,
+        "standing_top_m": 2.02,
+        "collision_circles": [
+          [
+            0,
+            0,
+            2.05
+          ],
+          [
+            2.75,
+            0.3,
+            0.55
+          ],
+          [
+            -2.6,
+            -0.4,
+            0.75
+          ]
+        ],
+        "climbable_faces": "all sides (drum tiers)",
+        "note": "Fallen colonnade: toppled column drums stack into a diagonal staircase to a flat capital top."
+      },
+      {
+        "name": "platform_statue",
+        "file": "arena/ruins.glb",
+        "kind": "platform",
+        "triangles": 656,
+        "lod_triangles": 558,
+        "tell_triangles": 84,
+        "height_m": 2.15,
+        "standing_top_m": 2.12,
+        "collision_circles": [
+          [
+            -1.8,
+            0,
+            1.3
+          ],
+          [
+            0.2,
+            0,
+            1.5
+          ],
+          [
+            2.2,
+            0,
+            1.2
+          ]
+        ],
+        "climbable_faces": "front stair + both flanks",
+        "note": "Fallen statue stair: continuous carved stair up the robe folds (route strengthened vs the concept) to a flat chest plateau."
+      },
+      {
+        "name": "ledge_archway",
+        "file": "arena/ruins.glb",
+        "kind": "ledge",
+        "triangles": 168,
+        "lod_triangles": 76,
+        "tell_triangles": 36,
+        "height_m": 2.17,
+        "standing_top_m": 1.94,
+        "collision_circles": [
+          [
+            0.3,
+            0,
+            1.8
+          ]
+        ],
+        "climbable_faces": "front steps",
+        "note": "Shattered archway pier. The 2.17 m highest point is the arch-springer remnant at the cap's +X edge, not the standing top (cap 1.94 m, flat and clear)."
+      },
+      {
+        "name": "ledge_dome",
+        "file": "arena/ruins.glb",
+        "kind": "ledge",
+        "triangles": 506,
+        "lod_triangles": 278,
+        "tell_triangles": 24,
+        "height_m": 1.87,
+        "standing_top_m": 1.8,
+        "collision_circles": [
+          [
+            0,
+            -0.15,
+            1.65
+          ]
+        ],
+        "climbable_faces": "front fracture steps + tells",
+        "note": "Cracked dome: fracture step-blocks spiral the dome shell to a flattened oculus rim."
+      },
+      {
+        "name": "wall_breach_mid",
+        "file": "arena/ruins.glb",
+        "kind": "wall",
+        "triangles": 132,
+        "lod_triangles": 60,
+        "tell_triangles": 72,
+        "height_m": 2.5,
+        "collision_circles": [
+          [
+            0,
+            0,
+            0.62
+          ]
+        ],
+        "climbable_faces": "both long faces (breach steps front, ledge blocks back)",
+        "note": "Breached curtain wall, repeating 1.2 m middle section; breach rubble forms a stepped ramp to the wall-walk."
+      },
+      {
+        "name": "wall_breach_end",
+        "file": "arena/ruins.glb",
+        "kind": "wall",
+        "triangles": 156,
+        "lod_triangles": 70,
+        "tell_triangles": 48,
+        "height_m": 2.5,
+        "collision_circles": [
+          [
+            0,
+            0,
+            0.65
+          ]
+        ],
+        "climbable_faces": "both long faces (breach steps front, ledge blocks back)",
+        "note": "Breached curtain wall, end piece."
+      },
+      {
+        "name": "wall_slab_mid",
+        "file": "arena/ruins.glb",
+        "kind": "wall",
+        "triangles": 192,
+        "lod_triangles": 93,
+        "tell_triangles": 84,
+        "height_m": 2.64,
+        "standing_top_m": 2.55,
+        "collision_circles": [
+          [
+            0,
+            0,
+            0.66
+          ]
+        ],
+        "climbable_faces": "both long faces (stepped blocks front, ledges back)",
+        "note": "Leaning Slab wall, repeating 1.2 m middle section. The concept's lean was dropped: climb rules require near-vertical sides, no overhangs, and the model filling its collision circles; the stepped-block climb face is kept."
+      },
+      {
+        "name": "wall_slab_end",
+        "file": "arena/ruins.glb",
+        "kind": "wall",
+        "triangles": 144,
+        "lod_triangles": 62,
+        "tell_triangles": 24,
+        "height_m": 2.65,
+        "standing_top_m": 2.55,
+        "collision_circles": [
+          [
+            0,
+            0,
+            0.65
+          ]
+        ],
+        "climbable_faces": "both long faces (stepped blocks front, ledges back)",
+        "note": "Leaning Slab wall, end piece."
+      },
+      {
+        "name": "roof_belltower",
+        "file": "arena/ruins.glb",
+        "kind": "roof",
+        "triangles": 260,
+        "lod_triangles": 129,
+        "tell_triangles": 36,
+        "height_m": 4.18,
+        "standing_top_m": 1.98,
+        "collision_circles": [
+          [
+            0,
+            0.3,
+            2.9
+          ]
+        ],
+        "climbable_faces": "stair (faces -Z in game space) + one climb face (+X, tells)",
+        "note": "Ruined bell tower top section: external stair to a terrace at 1.98 m, belfry with cracked bell above (roof above the terrace)."
+      },
+      {
+        "name": "roof_stairtower",
+        "file": "arena/ruins.glb",
+        "kind": "roof",
+        "triangles": 408,
+        "lod_triangles": 202,
+        "tell_triangles": 72,
+        "height_m": 4.12,
+        "standing_top_m": 3.78,
+        "collision_circles": [
+          [
+            0,
+            0,
+            2.3
+          ]
+        ],
+        "climbable_faces": "spiral stair + one climb face (-X, tells)",
+        "note": "Crumbled stair tower: exposed spiral stair wraps the tower to a flat cap at 3.78 m (rim blocks 4.12 m)."
+      },
+      {
+        "name": "pillars_obelisk",
+        "file": "arena/ruins.glb",
+        "kind": "pillars",
+        "triangles": 570,
+        "lod_triangles": 312,
+        "height_m": 4.93,
+        "collision_circles": [
+          [
+            0,
+            0,
+            0.85
+          ],
+          [
+            2.7,
+            0.5,
+            0.85
+          ]
+        ],
+        "climbable_faces": "none - cover only, no tells",
+        "note": "Two standing obelisk pillars with a sagging chain between them."
+      },
+      {
+        "name": "pillars_aqueduct",
+        "file": "arena/ruins.glb",
+        "kind": "pillars",
+        "triangles": 176,
+        "lod_triangles": 84,
+        "height_m": 4.56,
+        "collision_circles": [
+          [
+            -1.9,
+            0,
+            0.95
+          ],
+          [
+            1.9,
+            0,
+            0.95
+          ]
+        ],
+        "climbable_faces": "none - cover only, no tells",
+        "note": "Ruined aqueduct: two masonry piers with broken arch springers."
+      }
+    ]
+  }
 }
