@@ -686,7 +686,7 @@
         "pants",
         "hide"
       ],
-      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build — a full-skeleton variant was built, reviewed and set aside on Julian's call."
+      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build \u2014 a full-skeleton variant was built, reviewed and set aside on Julian's call."
     },
     {
       "race": "revenant",
@@ -704,7 +704,7 @@
         "pants",
         "hide"
       ],
-      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build — a full-skeleton variant was built, reviewed and set aside on Julian's call."
+      "note": "The stitch seams are in the Meshy textures (neck ring on both sexes, forehead stitch on the feminine); the blue vein tracery is absent from both, so it waits for the creator markings layer. The masculine is the reference-likeness build \u2014 a full-skeleton variant was built, reviewed and set aside on Julian's call."
     },
     {
       "race": "emberkin",
@@ -1595,5 +1595,104 @@
         "note": "Ruined aqueduct: two masonry piers with broken arch springers."
       }
     ]
-  }
+  },
+  "biomes": [
+    {
+      "biome": "plains",
+      "concept": "Windswept Plains (concept sheet: Clockwork Steppe)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "plains_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "plains_ground_albedo.png",
+            "normal": "plains_ground_normal.png",
+            "ormh": "plains_ground_ormh.png"
+          }
+        },
+        {
+          "name": "plains_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "plains_ground2_albedo.png",
+            "normal": "plains_ground2_normal.png",
+            "ormh": "plains_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "plains_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "plains_cliff_albedo.png",
+            "normal": "plains_cliff_normal.png",
+            "ormh": "plains_cliff_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#5d6968",
+        "sky_horizon": "#aaa597",
+        "fog": "#9aa294",
+        "sun": "#d9caa6",
+        "ambient": "#2f3226",
+        "far_a": "#565a44",
+        "far_b": "#7d8069"
+      },
+      "note": "Shore omitted: the concept (Clockwork Steppe) shows no water edge."
+    },
+    {
+      "biome": "desert",
+      "concept": "Scorched Dunes (concept sheet: Glass Desert)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "desert_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "desert_ground_albedo.png",
+            "normal": "desert_ground_normal.png",
+            "ormh": "desert_ground_ormh.png"
+          }
+        },
+        {
+          "name": "desert_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "desert_ground2_albedo.png",
+            "normal": "desert_ground2_normal.png",
+            "ormh": "desert_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "desert_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "desert_cliff_albedo.png",
+            "normal": "desert_cliff_normal.png",
+            "ormh": "desert_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "desert_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "desert_shore_albedo.png",
+            "normal": "desert_shore_normal.png",
+            "ormh": "desert_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#4d4738",
+        "sky_horizon": "#ab9169",
+        "fog": "#9c825e",
+        "sun": "#e8cc96",
+        "ambient": "#3a2f1e",
+        "far_a": "#6e532f",
+        "far_b": "#b99c6e"
+      },
+      "note": "Concept: Glass Desert. Shore is the glass-playa pool edge from the concept."
+    }
+  ]
 }
