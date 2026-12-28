@@ -2406,5 +2406,104 @@
       "No tile world size is baked into the maps; scale is the game's choice."
     ],
     "note": "Shared water set for all biomes (Landscape Integration Spec shared folder). The shoreline blend itself is computed by the game. Seam note: shipped foam's seam-mean ratio is 1.254 vs a 1.25 test threshold (p99 and max pass; seam lines rank at the 94th-96th percentile of all line-pair means in the map - ordinary foam-dense content lines; the 3x3 sheet shows no visible seam)."
-  }
+  },
+  "dungeons": [
+    {
+      "dungeon": "crypt",
+      "concept": "Crypt",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "crypt_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crypt_floor_albedo.png",
+            "normal": "crypt_floor_normal.png",
+            "ormh": "crypt_floor_ormh.png"
+          }
+        },
+        {
+          "name": "crypt_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crypt_patches_albedo.png",
+            "normal": "crypt_patches_normal.png",
+            "ormh": "crypt_patches_ormh.png"
+          }
+        },
+        {
+          "name": "crypt_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "crypt_wall_albedo.png",
+            "normal": "crypt_wall_normal.png",
+            "ormh": "crypt_wall_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#1d1e1b",
+        "sky_horizon": "#454a4a",
+        "fog": "#6e7270",
+        "sun": "#d99a58",
+        "ambient": "#23211d",
+        "far_a": "#3c4246",
+        "far_b": "#5c5a52"
+      },
+      "note": "Pool omitted: the concept shows no distinct pool surface. Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
+    },
+    {
+      "dungeon": "frozen",
+      "concept": "Frozen",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "frozen_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "frozen_floor_albedo.png",
+            "normal": "frozen_floor_normal.png",
+            "ormh": "frozen_floor_ormh.png"
+          }
+        },
+        {
+          "name": "frozen_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "frozen_patches_albedo.png",
+            "normal": "frozen_patches_normal.png",
+            "ormh": "frozen_patches_ormh.png"
+          }
+        },
+        {
+          "name": "frozen_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "frozen_wall_albedo.png",
+            "normal": "frozen_wall_normal.png",
+            "ormh": "frozen_wall_ormh.png"
+          }
+        },
+        {
+          "name": "frozen_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "frozen_pool_albedo.png",
+            "normal": "frozen_pool_normal.png",
+            "ormh": "frozen_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#2c3032",
+        "sky_horizon": "#647a90",
+        "fog": "#556573",
+        "sun": "#9fb0bd",
+        "ambient": "#1e2328",
+        "far_a": "#52606c",
+        "far_b": "#6b7f92"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
+    }
+  ]
 }
