@@ -2504,6 +2504,112 @@
         "far_b": "#6b7f92"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
+    },
+    {
+      "dungeon": "overgrown",
+      "concept": "Overgrown",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "overgrown_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "overgrown_floor_albedo.png",
+            "normal": "overgrown_floor_normal.png",
+            "ormh": "overgrown_floor_ormh.png"
+          }
+        },
+        {
+          "name": "overgrown_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "overgrown_patches_albedo.png",
+            "normal": "overgrown_patches_normal.png",
+            "ormh": "overgrown_patches_ormh.png"
+          }
+        },
+        {
+          "name": "overgrown_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "overgrown_wall_albedo.png",
+            "normal": "overgrown_wall_normal.png",
+            "ormh": "overgrown_wall_ormh.png"
+          }
+        },
+        {
+          "name": "overgrown_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "overgrown_pool_albedo.png",
+            "normal": "overgrown_pool_normal.png",
+            "ormh": "overgrown_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#172118",
+        "sky_horizon": "#3d4f3e",
+        "fog": "#57684e",
+        "sun": "#aec2a9",
+        "ambient": "#1c241a",
+        "far_a": "#202b1d",
+        "far_b": "#46543f"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "hive",
+      "concept": "Hive",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "hive_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "hive_floor_albedo.png",
+            "normal": "hive_floor_normal.png",
+            "ormh": "hive_floor_ormh.png"
+          }
+        },
+        {
+          "name": "hive_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "hive_patches_albedo.png",
+            "normal": "hive_patches_normal.png",
+            "ormh": "hive_patches_ormh.png"
+          }
+        },
+        {
+          "name": "hive_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "hive_wall_albedo.png",
+            "normal": "hive_wall_normal.png",
+            "ormh": "hive_wall_ormh.png"
+          }
+        },
+        {
+          "name": "hive_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "hive_pool_albedo.png",
+            "normal": "hive_pool_normal.png",
+            "ormh": "hive_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#241e16",
+        "sky_horizon": "#4d4231",
+        "fog": "#685741",
+        "sun": "#ac8652",
+        "ambient": "#20180f",
+        "far_a": "#21190f",
+        "far_b": "#4a3d2b"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
