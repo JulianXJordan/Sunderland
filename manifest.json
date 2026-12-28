@@ -2011,6 +2011,112 @@
         "far_b": "#83afa0"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "forest",
+      "concept": "Whisperwood Forest (concept sheet generated Dec 28, 2026)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "forest_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "forest_ground_albedo.png",
+            "normal": "forest_ground_normal.png",
+            "ormh": "forest_ground_ormh.png"
+          }
+        },
+        {
+          "name": "forest_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "forest_ground2_albedo.png",
+            "normal": "forest_ground2_normal.png",
+            "ormh": "forest_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "forest_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "forest_cliff_albedo.png",
+            "normal": "forest_cliff_normal.png",
+            "ormh": "forest_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "forest_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "forest_shore_albedo.png",
+            "normal": "forest_shore_normal.png",
+            "ormh": "forest_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#6a7268",
+        "sky_horizon": "#7d867c",
+        "fog": "#8b948a",
+        "sun": "#a8ada4",
+        "ambient": "#22281f",
+        "far_a": "#373e37",
+        "far_b": "#5a6d78"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "jungle",
+      "concept": "Emerald Jungle (concept sheet generated Dec 28, 2026)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "jungle_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "jungle_ground_albedo.png",
+            "normal": "jungle_ground_normal.png",
+            "ormh": "jungle_ground_ormh.png"
+          }
+        },
+        {
+          "name": "jungle_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "jungle_ground2_albedo.png",
+            "normal": "jungle_ground2_normal.png",
+            "ormh": "jungle_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "jungle_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "jungle_cliff_albedo.png",
+            "normal": "jungle_cliff_normal.png",
+            "ormh": "jungle_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "jungle_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "jungle_shore_albedo.png",
+            "normal": "jungle_shore_normal.png",
+            "ormh": "jungle_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#446765",
+        "sky_horizon": "#9ebb9e",
+        "fog": "#a8c4ae",
+        "sun": "#cfe0bc",
+        "ambient": "#16281a",
+        "far_a": "#587a68",
+        "far_b": "#8ca691"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ],
   "water": {
