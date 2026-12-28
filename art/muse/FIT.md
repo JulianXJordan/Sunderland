@@ -102,3 +102,10 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 
 - Felinari, Kobold and Saurian replace the older pre-Muse male bodies; the Minotaur pair replaces the single MakeHuman-era trial body (the race now routes through RC_RACE like the others). Minotaur male is tailless as approved.
 - Kobold frill and Saurian crest/sail dedupe: those are procedural kit pieces (rc_frill, rc_sail) on the procedural body, which is hidden when an approved body attaches (only the weapon and shield stay), so only the fused hide frill/crest shows. Checked in a render of all eight bodies.
+
+## Arena set — obstacles + climbable ruins (e9be86a, Julian pass 3 Dec 27) — merged in v109
+- Validated: one material per file, LODs for every piece, `_tell` parts on climbable ruins, wall `_mid`/`_end`, masks R/G/B present (COLOR_0); no rigs. Triangle counts as the manifest. The obelisk centrepiece LOD (1,562 vs 1,500 working budget) is accepted as delivered.
+- Collision circles: the manifest's (x, y) is Blender's ground plane; the game reads it as (x, z = -y) (checked against vertex footprints). Coverage of the footprint is loose on the centrepieces (ribcage about a third, colossus and obelisk about two thirds) and on pillars_aqueduct; these are playable as drafted, and a tighter set from Muse would improve them.
+- Fit: textures re-encoded to WebP (1024), no geometry change: obstacles 3.3 MB → 0.88 MB, ruins 2.2 MB → 0.45 MB (src/assets/arena/*.glb.json).
+- Game side (p164_arena.js): 2–4 obstacles per arena from those that suit the biome or dungeon, a centrepiece near the edge in about a third of large arenas; every climbing piece dressed with a ruin of its kind (walls repeat the 1.2 m module with end pieces, roofs and fronts face the arena centre); the colliders follow the models; handholds brighten within reach; R mask takes the local colour, G sways, B carries the calamity's colour. Centrepiece climbing and walk-through gaps are not wired yet (they stand as solid cover).
+- Biome surface sets and the water set are merged here as files only; their game integration follows.
