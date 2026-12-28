@@ -2223,6 +2223,59 @@
         "far_b": "#a7b8cf"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "crystal",
+      "concept": "Shardglass Barrens (concept sheet generated Dec 28, 2026)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "crystal_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crystal_ground_albedo.png",
+            "normal": "crystal_ground_normal.png",
+            "ormh": "crystal_ground_ormh.png"
+          }
+        },
+        {
+          "name": "crystal_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crystal_ground2_albedo.png",
+            "normal": "crystal_ground2_normal.png",
+            "ormh": "crystal_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "crystal_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "crystal_cliff_albedo.png",
+            "normal": "crystal_cliff_normal.png",
+            "ormh": "crystal_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "crystal_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crystal_shore_albedo.png",
+            "normal": "crystal_shore_normal.png",
+            "ormh": "crystal_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#45434a",
+        "sky_horizon": "#a299a1",
+        "fog": "#8a838d",
+        "sun": "#d8c9c6",
+        "ambient": "#282426",
+        "far_a": "#68636e",
+        "far_b": "#817c84"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ],
   "water": {
