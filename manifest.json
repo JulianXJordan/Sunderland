@@ -1905,6 +1905,112 @@
         "far_b": "#b6a4a0"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "badlands",
+      "concept": "Redrock Badlands (concept sheet: Brass Rustlands)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "badlands_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "badlands_ground_albedo.png",
+            "normal": "badlands_ground_normal.png",
+            "ormh": "badlands_ground_ormh.png"
+          }
+        },
+        {
+          "name": "badlands_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "badlands_ground2_albedo.png",
+            "normal": "badlands_ground2_normal.png",
+            "ormh": "badlands_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "badlands_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "badlands_cliff_albedo.png",
+            "normal": "badlands_cliff_normal.png",
+            "ormh": "badlands_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "badlands_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "badlands_shore_albedo.png",
+            "normal": "badlands_shore_normal.png",
+            "ormh": "badlands_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#494a3f",
+        "sky_horizon": "#a7906b",
+        "fog": "#b6996e",
+        "sun": "#d9c59e",
+        "ambient": "#321b11",
+        "far_a": "#603b26",
+        "far_b": "#ab9168"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "blight",
+      "concept": "Rotmoor (concept sheet: Verdant Blight)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "blight_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "blight_ground_albedo.png",
+            "normal": "blight_ground_normal.png",
+            "ormh": "blight_ground_ormh.png"
+          }
+        },
+        {
+          "name": "blight_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "blight_ground2_albedo.png",
+            "normal": "blight_ground2_normal.png",
+            "ormh": "blight_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "blight_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "blight_cliff_albedo.png",
+            "normal": "blight_cliff_normal.png",
+            "ormh": "blight_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "blight_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "blight_shore_albedo.png",
+            "normal": "blight_shore_normal.png",
+            "ormh": "blight_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#4d7066",
+        "sky_horizon": "#7aa493",
+        "fog": "#93b3a2",
+        "sun": "#9dc0ab",
+        "ambient": "#252f29",
+        "far_a": "#46604f",
+        "far_b": "#83afa0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ],
   "water": {
