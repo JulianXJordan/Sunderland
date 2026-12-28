@@ -1799,6 +1799,112 @@
         "far_b": "#7a7268"
       },
       "note": "Shore is a lava-channel edge band (the concept has no water); if the engine samples shore only at water, this surface is unused."
+    },
+    {
+      "biome": "tundra",
+      "concept": "Frostmantle Tundra (concept sheet: Frostglass Tundra)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "tundra_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tundra_ground_albedo.png",
+            "normal": "tundra_ground_normal.png",
+            "ormh": "tundra_ground_ormh.png"
+          }
+        },
+        {
+          "name": "tundra_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tundra_ground2_albedo.png",
+            "normal": "tundra_ground2_normal.png",
+            "ormh": "tundra_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "tundra_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "tundra_cliff_albedo.png",
+            "normal": "tundra_cliff_normal.png",
+            "ormh": "tundra_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "tundra_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tundra_shore_albedo.png",
+            "normal": "tundra_shore_normal.png",
+            "ormh": "tundra_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#415a72",
+        "sky_horizon": "#93aec2",
+        "fog": "#8ba3b8",
+        "sun": "#c3d5e0",
+        "ambient": "#2e3438",
+        "far_a": "#4d6d88",
+        "far_b": "#8299ad"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "autumn",
+      "concept": "Emberleaf Woods (concept sheet: Crimson Fells)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "autumn_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "autumn_ground_albedo.png",
+            "normal": "autumn_ground_normal.png",
+            "ormh": "autumn_ground_ormh.png"
+          }
+        },
+        {
+          "name": "autumn_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "autumn_ground2_albedo.png",
+            "normal": "autumn_ground2_normal.png",
+            "ormh": "autumn_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "autumn_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "autumn_cliff_albedo.png",
+            "normal": "autumn_cliff_normal.png",
+            "ormh": "autumn_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "autumn_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "autumn_shore_albedo.png",
+            "normal": "autumn_shore_normal.png",
+            "ormh": "autumn_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#55504e",
+        "sky_horizon": "#c7a794",
+        "fog": "#c0aca6",
+        "sun": "#d9bda7",
+        "ambient": "#2a1210",
+        "far_a": "#633c3b",
+        "far_b": "#b6a4a0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ],
   "water": {
