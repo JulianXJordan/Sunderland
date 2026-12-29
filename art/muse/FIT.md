@@ -116,3 +116,13 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 - Game side (p165_surfaces.js): true-colour ground (ground and ground2 blended by noise and the ormh height; cliff projected from the sides on slopes; shore just above the water), normal and roughness from the maps, AO from ormh; the biome vertex colour stays as a tint so borders blend and a calamity's grading shows; snow above 34 m. Medium and High only; Low keeps the old ground. At most four sets are held; the rest are released as the hero moves on.
 - To keep texture units in budget on phones, ground2 and shore use their albedo (ground2 also its ormh) but borrow the ground normal; cliff ormh is not sampled.
 - Palette: sky top, sky horizon and fog applied (under calamity grading). Sun, ambient and the far-ground tints are recorded but not applied yet: the game's light is global rather than per biome.
+
+## Shared water set (e9adab2, pass 3 Dec 28) — integrated in v111
+- Four 1024 maps validated (two RGB normal layers, foam and caustics greyscale). Fit to WebP: 4.4 MB → 0.99 MB (src/assets/water/).
+- Game side (p166_water.js): the two normal layers scroll against each other across the sea (swell at 26 m, ripple at 7 m); the open-sea colours (deep #162324, shallow #314e4f, foam #aabab9) replace the flat blue, shading between deep and shallow by view angle; foam gathers on the crests and thickens in storms and stormy seas; a calamity's water colour still takes over; caustics play on the ground just under the waterline (in the surface shader). Medium and High only; Low and the canon world keep the old sea.
+- Not yet used: the per-concept water colour rows (Drowned Coast, Abyssal Trench, Kelpwood Shallows …) wait for a mapping of concept to biome or region; shore foam needs water depth, which the flat sea plane doesn't have.
+
+## Crystal biome set (c9cd387) and the eight dungeon surface sets (b2f854f, 2a1490f, 66bf7cc, d3e2567; pass 3 Dec 28) — integrated in v111
+- Crystal: 12 maps as the other biomes. Dungeons: floor, patches and wall for all eight, plus pools for the four that have one; 102 maps validated, fit to WebP 25.2 MB (assets/biomes/<key>/, dungeon slots stored as ground, ground2 and cliff).
+- Game side: dungeon arena floors use floor and patches, with wall on the rim bank and slopes; the set loads when the first arena of that dungeon is built and the floor switches as soon as it arrives. Dungeon palettes (sky, fog) applied as with biomes.
+- Pools are converted but not used yet: arena pools are still flat decals.

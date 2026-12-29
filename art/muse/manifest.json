@@ -2223,6 +2223,59 @@
         "far_b": "#a7b8cf"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "crystal",
+      "concept": "Shardglass Barrens (concept sheet generated Dec 28, 2026)",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "crystal_ground",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crystal_ground_albedo.png",
+            "normal": "crystal_ground_normal.png",
+            "ormh": "crystal_ground_ormh.png"
+          }
+        },
+        {
+          "name": "crystal_ground2",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crystal_ground2_albedo.png",
+            "normal": "crystal_ground2_normal.png",
+            "ormh": "crystal_ground2_ormh.png"
+          }
+        },
+        {
+          "name": "crystal_cliff",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "crystal_cliff_albedo.png",
+            "normal": "crystal_cliff_normal.png",
+            "ormh": "crystal_cliff_ormh.png"
+          }
+        },
+        {
+          "name": "crystal_shore",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crystal_shore_albedo.png",
+            "normal": "crystal_shore_normal.png",
+            "ormh": "crystal_shore_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#45434a",
+        "sky_horizon": "#a299a1",
+        "fog": "#8a838d",
+        "sun": "#d8c9c6",
+        "ambient": "#282426",
+        "far_a": "#68636e",
+        "far_b": "#817c84"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ],
   "water": {
@@ -2353,5 +2406,624 @@
       "No tile world size is baked into the maps; scale is the game's choice."
     ],
     "note": "Shared water set for all biomes (Landscape Integration Spec shared folder). The shoreline blend itself is computed by the game. Seam note: shipped foam's seam-mean ratio is 1.254 vs a 1.25 test threshold (p99 and max pass; seam lines rank at the 94th-96th percentile of all line-pair means in the map - ordinary foam-dense content lines; the 3x3 sheet shows no visible seam)."
-  }
+  },
+  "dungeons": [
+    {
+      "dungeon": "crypt",
+      "concept": "Crypt",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "crypt_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crypt_floor_albedo.png",
+            "normal": "crypt_floor_normal.png",
+            "ormh": "crypt_floor_ormh.png"
+          }
+        },
+        {
+          "name": "crypt_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "crypt_patches_albedo.png",
+            "normal": "crypt_patches_normal.png",
+            "ormh": "crypt_patches_ormh.png"
+          }
+        },
+        {
+          "name": "crypt_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "crypt_wall_albedo.png",
+            "normal": "crypt_wall_normal.png",
+            "ormh": "crypt_wall_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#1d1e1b",
+        "sky_horizon": "#454a4a",
+        "fog": "#6e7270",
+        "sun": "#d99a58",
+        "ambient": "#23211d",
+        "far_a": "#3c4246",
+        "far_b": "#5c5a52"
+      },
+      "note": "Pool omitted: the concept shows no distinct pool surface. Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
+    },
+    {
+      "dungeon": "frozen",
+      "concept": "Frozen",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "frozen_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "frozen_floor_albedo.png",
+            "normal": "frozen_floor_normal.png",
+            "ormh": "frozen_floor_ormh.png"
+          }
+        },
+        {
+          "name": "frozen_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "frozen_patches_albedo.png",
+            "normal": "frozen_patches_normal.png",
+            "ormh": "frozen_patches_ormh.png"
+          }
+        },
+        {
+          "name": "frozen_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "frozen_wall_albedo.png",
+            "normal": "frozen_wall_normal.png",
+            "ormh": "frozen_wall_ormh.png"
+          }
+        },
+        {
+          "name": "frozen_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "frozen_pool_albedo.png",
+            "normal": "frozen_pool_normal.png",
+            "ormh": "frozen_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#2c3032",
+        "sky_horizon": "#647a90",
+        "fog": "#556573",
+        "sun": "#9fb0bd",
+        "ambient": "#1e2328",
+        "far_a": "#52606c",
+        "far_b": "#6b7f92"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
+    },
+    {
+      "dungeon": "overgrown",
+      "concept": "Overgrown",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "overgrown_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "overgrown_floor_albedo.png",
+            "normal": "overgrown_floor_normal.png",
+            "ormh": "overgrown_floor_ormh.png"
+          }
+        },
+        {
+          "name": "overgrown_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "overgrown_patches_albedo.png",
+            "normal": "overgrown_patches_normal.png",
+            "ormh": "overgrown_patches_ormh.png"
+          }
+        },
+        {
+          "name": "overgrown_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "overgrown_wall_albedo.png",
+            "normal": "overgrown_wall_normal.png",
+            "ormh": "overgrown_wall_ormh.png"
+          }
+        },
+        {
+          "name": "overgrown_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "overgrown_pool_albedo.png",
+            "normal": "overgrown_pool_normal.png",
+            "ormh": "overgrown_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#172118",
+        "sky_horizon": "#3d4f3e",
+        "fog": "#57684e",
+        "sun": "#aec2a9",
+        "ambient": "#1c241a",
+        "far_a": "#202b1d",
+        "far_b": "#46543f"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "hive",
+      "concept": "Hive",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "hive_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "hive_floor_albedo.png",
+            "normal": "hive_floor_normal.png",
+            "ormh": "hive_floor_ormh.png"
+          }
+        },
+        {
+          "name": "hive_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "hive_patches_albedo.png",
+            "normal": "hive_patches_normal.png",
+            "ormh": "hive_patches_ormh.png"
+          }
+        },
+        {
+          "name": "hive_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "hive_wall_albedo.png",
+            "normal": "hive_wall_normal.png",
+            "ormh": "hive_wall_ormh.png"
+          }
+        },
+        {
+          "name": "hive_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "hive_pool_albedo.png",
+            "normal": "hive_pool_normal.png",
+            "ormh": "hive_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#241e16",
+        "sky_horizon": "#4d4231",
+        "fog": "#685741",
+        "sun": "#ac8652",
+        "ambient": "#20180f",
+        "far_a": "#21190f",
+        "far_b": "#4a3d2b"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "inferno",
+      "concept": "Boiling Deep",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "inferno_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "inferno_floor_albedo.png",
+            "normal": "inferno_floor_normal.png",
+            "ormh": "inferno_floor_ormh.png"
+          }
+        },
+        {
+          "name": "inferno_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "inferno_patches_albedo.png",
+            "normal": "inferno_patches_normal.png",
+            "ormh": "inferno_patches_ormh.png"
+          }
+        },
+        {
+          "name": "inferno_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "inferno_wall_albedo.png",
+            "normal": "inferno_wall_normal.png",
+            "ormh": "inferno_wall_ormh.png"
+          }
+        },
+        {
+          "name": "inferno_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "inferno_pool_albedo.png",
+            "normal": "inferno_pool_normal.png",
+            "ormh": "inferno_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#101617",
+        "sky_horizon": "#2b3d40",
+        "fog": "#5f736e",
+        "sun": "#d97a3a",
+        "ambient": "#1c1a17",
+        "far_a": "#232f31",
+        "far_b": "#3a4442"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "sunken",
+      "concept": "Abyssal Trench / Drowned Coast",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "sunken_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "sunken_floor_albedo.png",
+            "normal": "sunken_floor_normal.png",
+            "ormh": "sunken_floor_ormh.png"
+          }
+        },
+        {
+          "name": "sunken_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "sunken_patches_albedo.png",
+            "normal": "sunken_patches_normal.png",
+            "ormh": "sunken_patches_ormh.png"
+          }
+        },
+        {
+          "name": "sunken_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "sunken_wall_albedo.png",
+            "normal": "sunken_wall_normal.png",
+            "ormh": "sunken_wall_ormh.png"
+          }
+        },
+        {
+          "name": "sunken_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "sunken_pool_albedo.png",
+            "normal": "sunken_pool_normal.png",
+            "ormh": "sunken_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#0c1114",
+        "sky_horizon": "#33413e",
+        "fog": "#4a5a52",
+        "sun": "#93a79e",
+        "ambient": "#161c19",
+        "far_a": "#1d2422",
+        "far_b": "#2f3a36"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "void",
+      "concept": "Voidscar",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "void_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "void_floor_albedo.png",
+            "normal": "void_floor_normal.png",
+            "ormh": "void_floor_ormh.png"
+          }
+        },
+        {
+          "name": "void_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "void_patches_albedo.png",
+            "normal": "void_patches_normal.png",
+            "ormh": "void_patches_ormh.png"
+          }
+        },
+        {
+          "name": "void_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "void_wall_albedo.png",
+            "normal": "void_wall_normal.png",
+            "ormh": "void_wall_ormh.png"
+          }
+        },
+        {
+          "name": "void_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "void_pool_albedo.png",
+            "normal": "void_pool_normal.png",
+            "ormh": "void_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#14131c",
+        "sky_horizon": "#2f384c",
+        "fog": "#3a3f57",
+        "sun": "#7a68b8",
+        "ambient": "#1b1a24",
+        "far_a": "#22222c",
+        "far_b": "#37373d"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "tomb",
+      "concept": "Hollow Barrows",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "tomb_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tomb_floor_albedo.png",
+            "normal": "tomb_floor_normal.png",
+            "ormh": "tomb_floor_ormh.png"
+          }
+        },
+        {
+          "name": "tomb_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tomb_patches_albedo.png",
+            "normal": "tomb_patches_normal.png",
+            "ormh": "tomb_patches_ormh.png"
+          }
+        },
+        {
+          "name": "tomb_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "tomb_wall_albedo.png",
+            "normal": "tomb_wall_normal.png",
+            "ormh": "tomb_wall_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#23241f",
+        "sky_horizon": "#484f4f",
+        "fog": "#6d7068",
+        "sun": "#a8a493",
+        "ambient": "#2a2c24",
+        "far_a": "#474b48",
+        "far_b": "#4e4e44"
+      },
+      "note": "Pool omitted: the concept supports no pool surface. Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
+    }
+  ],
+  "skies": [
+    {
+      "biome": "plains",
+      "concept": "Clockwork Steppe",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "plains_sky_night.png (256x1024)",
+        "sky_dawn": "plains_sky_dawn.png (256x1024)",
+        "sky_day": "plains_sky_day.png (256x1024)",
+        "sky_dusk": "plains_sky_dusk.png (256x1024)",
+        "sky_storm": "plains_sky_storm.png (256x1024)",
+        "clouds": "plains_clouds.png (1024)",
+        "clouds_storm": "plains_clouds_storm.png (1024)",
+        "horizon": "plains_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#5d6968",
+        "sky_horizon": "#aaa597",
+        "fog": "#9aa294",
+        "sun": "#d9caa6",
+        "ambient": "#2f3226",
+        "far_a": "#565a44",
+        "far_b": "#7d8069"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "desert",
+      "concept": "Glass Desert (Scorched Dunes)",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "desert_sky_night.png (256x1024)",
+        "sky_dawn": "desert_sky_dawn.png (256x1024)",
+        "sky_day": "desert_sky_day.png (256x1024)",
+        "sky_dusk": "desert_sky_dusk.png (256x1024)",
+        "sky_storm": "desert_sky_storm.png (256x1024)",
+        "clouds": "desert_clouds.png (1024)",
+        "clouds_storm": "desert_clouds_storm.png (1024)",
+        "horizon": "desert_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#4d4738",
+        "sky_horizon": "#ab9169",
+        "fog": "#9c825e",
+        "sun": "#e8cc96",
+        "ambient": "#3a2f1e",
+        "far_a": "#6e532f",
+        "far_b": "#b99c6e"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "swamp",
+      "concept": "Dreaming Mire (Mirewood Swamp)",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "swamp_sky_night.png (256x1024)",
+        "sky_dawn": "swamp_sky_dawn.png (256x1024)",
+        "sky_day": "swamp_sky_day.png (256x1024)",
+        "sky_dusk": "swamp_sky_dusk.png (256x1024)",
+        "sky_storm": "swamp_sky_storm.png (256x1024)",
+        "clouds": "swamp_clouds.png (1024)",
+        "clouds_storm": "swamp_clouds_storm.png (1024)",
+        "horizon": "swamp_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#5b5872",
+        "sky_horizon": "#ab96a5",
+        "fog": "#a89bab",
+        "sun": "#c7a3b4",
+        "ambient": "#26232b",
+        "far_a": "#5a5664",
+        "far_b": "#6e6472"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "ash",
+      "concept": "Ashen Wastes (Cinderwaste)",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "ash_sky_night.png (256x1024)",
+        "sky_dawn": "ash_sky_dawn.png (256x1024)",
+        "sky_day": "ash_sky_day.png (256x1024)",
+        "sky_dusk": "ash_sky_dusk.png (256x1024)",
+        "sky_storm": "ash_sky_storm.png (256x1024)",
+        "clouds": "ash_clouds.png (1024)",
+        "clouds_storm": "ash_clouds_storm.png (1024)",
+        "horizon": "ash_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#605d57",
+        "sky_horizon": "#c7b6a3",
+        "fog": "#948b80",
+        "sun": "#e2cdb4",
+        "ambient": "#28251f",
+        "far_a": "#4f4a45",
+        "far_b": "#7a7268"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "shared",
+      "approval_date": "2026-12-28",
+      "files": {
+        "lightshaft": "shared_lightshaft.png (512x1024 RGBA)",
+        "mist": "shared_mist.png (1024x512 RGBA)"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "tundra",
+      "concept": "Frostglass Tundra",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "tundra_sky_night.png (256x1024)",
+        "sky_dawn": "tundra_sky_dawn.png (256x1024)",
+        "sky_day": "tundra_sky_day.png (256x1024)",
+        "sky_dusk": "tundra_sky_dusk.png (256x1024)",
+        "sky_storm": "tundra_sky_storm.png (256x1024)",
+        "clouds": "tundra_clouds.png (1024)",
+        "clouds_storm": "tundra_clouds_storm.png (1024)",
+        "horizon": "tundra_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#415a72",
+        "sky_horizon": "#93aec2",
+        "fog": "#8ba3b8",
+        "sun": "#c3d5e0",
+        "ambient": "#2e3438",
+        "far_a": "#4d6d88",
+        "far_b": "#8299ad"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "autumn",
+      "concept": "Crimson Fells",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "autumn_sky_night.png (256x1024)",
+        "sky_dawn": "autumn_sky_dawn.png (256x1024)",
+        "sky_day": "autumn_sky_day.png (256x1024)",
+        "sky_dusk": "autumn_sky_dusk.png (256x1024)",
+        "sky_storm": "autumn_sky_storm.png (256x1024)",
+        "clouds": "autumn_clouds.png (1024)",
+        "clouds_storm": "autumn_clouds_storm.png (1024)",
+        "horizon": "autumn_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#55504e",
+        "sky_horizon": "#c7a794",
+        "fog": "#c0aca6",
+        "sun": "#d9bda7",
+        "ambient": "#2a1210",
+        "far_a": "#633c3b",
+        "far_b": "#b6a4a0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "badlands",
+      "concept": "Brass Rustlands",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "badlands_sky_night.png (256x1024)",
+        "sky_dawn": "badlands_sky_dawn.png (256x1024)",
+        "sky_day": "badlands_sky_day.png (256x1024)",
+        "sky_dusk": "badlands_sky_dusk.png (256x1024)",
+        "sky_storm": "badlands_sky_storm.png (256x1024)",
+        "clouds": "badlands_clouds.png (1024)",
+        "clouds_storm": "badlands_clouds_storm.png (1024)",
+        "horizon": "badlands_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#494a3f",
+        "sky_horizon": "#a7906b",
+        "fog": "#b6996e",
+        "sun": "#d9c59e",
+        "ambient": "#321b11",
+        "far_a": "#603b26",
+        "far_b": "#ab9168"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "blight",
+      "concept": "Verdant Blight",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "blight_sky_night.png (256x1024)",
+        "sky_dawn": "blight_sky_dawn.png (256x1024)",
+        "sky_day": "blight_sky_day.png (256x1024)",
+        "sky_dusk": "blight_sky_dusk.png (256x1024)",
+        "sky_storm": "blight_sky_storm.png (256x1024)",
+        "clouds": "blight_clouds.png (1024)",
+        "clouds_storm": "blight_clouds_storm.png (1024)",
+        "horizon": "blight_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#4d7066",
+        "sky_horizon": "#7aa493",
+        "fog": "#93b3a2",
+        "sun": "#9dc0ab",
+        "ambient": "#252f29",
+        "far_a": "#46604f",
+        "far_b": "#83afa0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    }
+  ]
 }

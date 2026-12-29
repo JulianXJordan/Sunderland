@@ -6,7 +6,7 @@ const T = X.THREE, loads = [];
 chk(typeof T.MeshStandardMaterial === 'function', 'the harness has a standard material to build with');
 T.TextureLoader = class { load(url, ok) { loads.push(url); ok({ dispose() { this.gone = 1; }, url }); } };
 G.canonWorld = false; G.gfx = 2; X.startNewGame({ name: 'S', raceI: 0, clsI: 0, seed: 'surf1' }); run(1); G.cutsOff = true; G.gfx = 2;
-chk(Object.keys(X.SURF_DEF).length === 12, 'twelve biome sets are known (' + Object.keys(X.SURF_DEF).join(',') + ')');
+chk(Object.keys(X.SURF_DEF).length === 21, 'thirteen biome and eight dungeon sets are known (' + Object.keys(X.SURF_DEF).join(',') + ')');
 // palette: the delivered sky and fog reach the biomes outside the canon world
 X.surfPalette();
 chk(X.BIOME_ORIG.desert.sky[0] === X.SURF_DEF.desert.pal.sky_top && X.BIOME_ORIG.desert.fog === X.SURF_DEF.desert.pal.fog, 'the desert takes its concept sky and fog, under any calamity grading');

@@ -15,6 +15,15 @@ const SURF_DEF = {
   jungle: { tile: {"ground": 4, "ground2": 4, "cliff": 8, "shore": 4}, pal: {"sky_top": "#446765", "sky_horizon": "#9ebb9e", "fog": "#a8c4ae", "sun": "#cfe0bc", "ambient": "#16281a", "far_a": "#587a68", "far_b": "#8ca691"} },
   bloom: { tile: {"ground": 4, "ground2": 4, "cliff": 8, "shore": 4}, pal: {"sky_top": "#38485e", "sky_horizon": "#93a3b8", "fog": "#9aa7b4", "sun": "#c3cedd", "ambient": "#232e33", "far_a": "#4c5a72", "far_b": "#7e8b9c"} },
   glacier: { tile: {"ground": 4, "ground2": 4, "cliff": 8, "shore": 4}, pal: {"sky_top": "#b0bacc", "sky_horizon": "#e1ddd8", "fog": "#bccfe2", "sun": "#eef0ea", "ambient": "#2e4d78", "far_a": "#6f8fb4", "far_b": "#a7b8cf"} },
+  crystal: { tile: {"ground": 4, "ground2": 4, "cliff": 8, "shore": 4}, pal: {"sky_top": "#45434a", "sky_horizon": "#a299a1", "fog": "#8a838d", "sun": "#d8c9c6", "ambient": "#282426", "far_a": "#68636e", "far_b": "#817c84"} },
+  crypt: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#1d1e1b", "sky_horizon": "#454a4a", "fog": "#6e7270", "sun": "#d99a58", "ambient": "#23211d", "far_a": "#3c4246", "far_b": "#5c5a52"} },
+  frozen: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#2c3032", "sky_horizon": "#647a90", "fog": "#556573", "sun": "#9fb0bd", "ambient": "#1e2328", "far_a": "#52606c", "far_b": "#6b7f92"} },
+  overgrown: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#172118", "sky_horizon": "#3d4f3e", "fog": "#57684e", "sun": "#aec2a9", "ambient": "#1c241a", "far_a": "#202b1d", "far_b": "#46543f"} },
+  hive: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#241e16", "sky_horizon": "#4d4231", "fog": "#685741", "sun": "#ac8652", "ambient": "#20180f", "far_a": "#21190f", "far_b": "#4a3d2b"} },
+  inferno: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#101617", "sky_horizon": "#2b3d40", "fog": "#5f736e", "sun": "#d97a3a", "ambient": "#1c1a17", "far_a": "#232f31", "far_b": "#3a4442"} },
+  sunken: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#0c1114", "sky_horizon": "#33413e", "fog": "#4a5a52", "sun": "#93a79e", "ambient": "#161c19", "far_a": "#1d2422", "far_b": "#2f3a36"} },
+  void: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#14131c", "sky_horizon": "#2f384c", "fog": "#3a3f57", "sun": "#7a68b8", "ambient": "#1b1a24", "far_a": "#22222c", "far_b": "#37373d"} },
+  tomb: { dg: 1, tile: {"ground": 4, "ground2": 4, "cliff": 8}, pal: {"sky_top": "#23241f", "sky_horizon": "#484f4f", "fog": "#6d7068", "sun": "#a8a493", "ambient": "#2a2c24", "far_a": "#474b48", "far_b": "#4e4e44"} },
 };
 const BSURF = { st: {}, tex: {}, mat: {}, used: {}, palOn: null, err: '', max: 4, t: 0, swaps: 0 };
 const SURF_MAPS = { ground: ['albedo', 'normal', 'ormh'], ground2: ['albedo', 'ormh'], cliff: ['albedo', 'normal'], shore: ['albedo'] };
@@ -43,10 +52,12 @@ function surfMat(bk) {
   const f = (v) => (+v).toFixed(4);
   m.onBeforeCompile = (sh) => {
     for (const k in U) sh.uniforms[k] = { value: U[k] };
+    if (typeof WATER !== 'undefined') Object.assign(sh.uniforms, WATER.cu);
+    else Object.assign(sh.uniforms, { tCau: { value: null }, uCauOn: { value: 0 }, uT: { value: 0 } });
     sh.uniforms.uRef = { value: new THREE.Color(ref[0], ref[1], ref[2]) };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;\nvarying vec3 vSn;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSp = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvSn = normalize(mat3(modelMatrix) * objectNormal);');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;\nvarying vec3 vSn;\nuniform sampler2D tGA, tGN, tGO, tG2A, tG2O, tCA, tCN, tSA;\nuniform vec3 uRef;\nfloat sh31(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat svn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sh31(i),sh31(i+vec3(1,0,0)),f.x),mix(sh31(i+vec3(0,1,0)),sh31(i+vec3(1,1,0)),f.x),f.y),mix(mix(sh31(i+vec3(0,0,1)),sh31(i+vec3(1,0,1)),f.x),mix(sh31(i+vec3(0,1,1)),sh31(i+vec3(1,1,1)),f.x),f.y),f.z);}\nfloat sRough = 1.0; float sSl = 0.0; vec3 sTb = vec3(0.0);')
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vSp;\nvarying vec3 vSn;\nuniform sampler2D tGA, tGN, tGO, tG2A, tG2O, tCA, tCN, tSA;\nuniform vec3 uRef;\nuniform sampler2D tCau;\nuniform float uCauOn, uT;\nfloat sh31(vec3 p){p=fract(p*0.3183099+0.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat svn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(sh31(i),sh31(i+vec3(1,0,0)),f.x),mix(sh31(i+vec3(0,1,0)),sh31(i+vec3(1,1,0)),f.x),f.y),mix(mix(sh31(i+vec3(0,0,1)),sh31(i+vec3(1,0,1)),f.x),mix(sh31(i+vec3(0,1,1)),sh31(i+vec3(1,1,1)),f.x),f.y),f.z);}\nfloat sRough = 1.0; float sSl = 0.0; vec3 sTb = vec3(0.0);')
       .replace('#include <color_fragment>', [
         'vec3 sn = normalize(vSn); vec2 suv = vSp.xz;',
         'vec4 so1 = texture2D(tGO, suv / ' + f(D.tile.ground) + '); vec4 so2 = texture2D(tG2O, suv / ' + f(D.tile.ground2 || D.tile.ground) + ' + vec2(0.31, 0.17));',
@@ -62,6 +73,7 @@ function surfMat(bk) {
         sh0 ? 'float sshr = smoothstep(' + f(WL + 1.1) + ', ' + f(WL + 0.25) + ', vSp.y) * (1.0 - sSl); salb = mix(salb, texture2D(tSA, suv / ' + f(D.tile.shore) + ').rgb, sshr);' : '',
         'vec3 stint = clamp(vColor / uRef, vec3(0.7), vec3(1.35)); salb *= mix(vec3(1.0), stint, (1.0 - sSl) * 0.8);',
         'salb = mix(salb, vColor, smoothstep(34.0, 48.0, vSp.y));',
+        'if (uCauOn > 0.5 && vSp.y < ' + f(WL + 0.15) + ') { float cd = clamp((' + f(WL) + ' - vSp.y) / 3.0, 0.0, 1.0); float ca = texture2D(tCau, suv / 5.0 + vec2(uT * 0.02, uT * 0.013)).r * texture2D(tCau, suv / 7.3 - vec2(uT * 0.015, -uT * 0.01)).r; salb += vec3(0.55, 0.65, 0.6) * ca * 0.7 * smoothstep(0.0, 0.25, cd) * (1.0 - cd * 0.7); }',
         'diffuseColor.rgb *= salb * mix(1.0, sao, 0.6);',
       ].join('\n'))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = clamp(sRough, 0.35, 1.0);')
@@ -84,6 +96,7 @@ function surfSwap(bk, mat) {
     if (biomeAt(o.position.x + 30, o.position.z + 30) !== bk) continue;
     if (o.material !== mat) { o.material = mat; n++; }
   }
+  const A = G.arena; if (A && A._sbk === bk && A._floor && A._floor.material !== mat) { A._floor.material = mat; n++; }
   BSURF.swaps += n; return n;
 }
 function surfEvict(bk) {
@@ -112,6 +125,7 @@ function surfTick(dt) {
   surfPalette();
   BSURF.t -= dt; if (BSURF.t > 0 || !G.P || !surfOn()) return; BSURF.t = 2;
   const p = G.P.pos, want = new Set([biomeAt(p.x, p.z)]);
+  if (G.arena && G.arena._sbk) want.add(G.arena._sbk);
   for (let i = 0; i < 8; i++) { const a = i * TAU / 8; want.add(biomeAt(p.x + Math.cos(a) * 170, p.z + Math.sin(a) * 170)); }
   for (const bk of want) { BSURF.used[bk] = G.time || 0; surfLoad(bk); }
   const held = Object.keys(BSURF.st).filter((k) => BSURF.st[k] === 2);
@@ -122,6 +136,12 @@ function surfTick(dt) {
   terrMat = function (bk) {
     if (surfOn() && SURF_DEF[bk]) { if (BSURF.st[bk] === 2 && BSURF.mat[bk]) return BSURF.mat[bk]; surfLoad(bk); }
     return tm(bk);
+  };
+  const ba = buildArena;
+  buildArena = function (bk, seed, opt) {
+    const A = ba(bk, seed, opt);
+    try { if (A && A.group && SURF_DEF[bk]) { A._sbk = bk; A._floor = A.group.children.find((o) => o.geometry && o.material && (o.material.userData && (o.material.userData.terr || o.material.userData.surf))) || A.group.children[0]; } } catch (e) {}
+    return A;
   };
   const ts = tickSky;
   tickSky = function (dt) { ts(dt); try { surfTick(dt); } catch (e) { BSURF.err = 'tick: ' + (e && e.message); } };
