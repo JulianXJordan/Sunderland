@@ -2610,6 +2610,112 @@
         "far_b": "#4a3d2b"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "inferno",
+      "concept": "Boiling Deep",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "inferno_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "inferno_floor_albedo.png",
+            "normal": "inferno_floor_normal.png",
+            "ormh": "inferno_floor_ormh.png"
+          }
+        },
+        {
+          "name": "inferno_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "inferno_patches_albedo.png",
+            "normal": "inferno_patches_normal.png",
+            "ormh": "inferno_patches_ormh.png"
+          }
+        },
+        {
+          "name": "inferno_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "inferno_wall_albedo.png",
+            "normal": "inferno_wall_normal.png",
+            "ormh": "inferno_wall_ormh.png"
+          }
+        },
+        {
+          "name": "inferno_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "inferno_pool_albedo.png",
+            "normal": "inferno_pool_normal.png",
+            "ormh": "inferno_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#101617",
+        "sky_horizon": "#2b3d40",
+        "fog": "#5f736e",
+        "sun": "#d97a3a",
+        "ambient": "#1c1a17",
+        "far_a": "#232f31",
+        "far_b": "#3a4442"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "sunken",
+      "concept": "Abyssal Trench / Drowned Coast",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "sunken_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "sunken_floor_albedo.png",
+            "normal": "sunken_floor_normal.png",
+            "ormh": "sunken_floor_ormh.png"
+          }
+        },
+        {
+          "name": "sunken_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "sunken_patches_albedo.png",
+            "normal": "sunken_patches_normal.png",
+            "ormh": "sunken_patches_ormh.png"
+          }
+        },
+        {
+          "name": "sunken_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "sunken_wall_albedo.png",
+            "normal": "sunken_wall_normal.png",
+            "ormh": "sunken_wall_ormh.png"
+          }
+        },
+        {
+          "name": "sunken_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "sunken_pool_albedo.png",
+            "normal": "sunken_pool_normal.png",
+            "ormh": "sunken_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#0c1114",
+        "sky_horizon": "#33413e",
+        "fog": "#4a5a52",
+        "sun": "#93a79e",
+        "ambient": "#161c19",
+        "far_a": "#1d2422",
+        "far_b": "#2f3a36"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
