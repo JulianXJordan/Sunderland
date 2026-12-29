@@ -2716,6 +2716,103 @@
         "far_b": "#2f3a36"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "void",
+      "concept": "Voidscar",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "void_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "void_floor_albedo.png",
+            "normal": "void_floor_normal.png",
+            "ormh": "void_floor_ormh.png"
+          }
+        },
+        {
+          "name": "void_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "void_patches_albedo.png",
+            "normal": "void_patches_normal.png",
+            "ormh": "void_patches_ormh.png"
+          }
+        },
+        {
+          "name": "void_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "void_wall_albedo.png",
+            "normal": "void_wall_normal.png",
+            "ormh": "void_wall_ormh.png"
+          }
+        },
+        {
+          "name": "void_pool",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "void_pool_albedo.png",
+            "normal": "void_pool_normal.png",
+            "ormh": "void_pool_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#14131c",
+        "sky_horizon": "#2f384c",
+        "fog": "#3a3f57",
+        "sun": "#7a68b8",
+        "ambient": "#1b1a24",
+        "far_a": "#22222c",
+        "far_b": "#37373d"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "dungeon": "tomb",
+      "concept": "Hollow Barrows",
+      "approval_date": "2026-12-28",
+      "surfaces": [
+        {
+          "name": "tomb_floor",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tomb_floor_albedo.png",
+            "normal": "tomb_floor_normal.png",
+            "ormh": "tomb_floor_ormh.png"
+          }
+        },
+        {
+          "name": "tomb_patches",
+          "tile_m": 4,
+          "maps": {
+            "albedo": "tomb_patches_albedo.png",
+            "normal": "tomb_patches_normal.png",
+            "ormh": "tomb_patches_ormh.png"
+          }
+        },
+        {
+          "name": "tomb_wall",
+          "tile_m": 8,
+          "maps": {
+            "albedo": "tomb_wall_albedo.png",
+            "normal": "tomb_wall_normal.png",
+            "ormh": "tomb_wall_ormh.png"
+          }
+        }
+      ],
+      "palette": {
+        "sky_top": "#23241f",
+        "sky_horizon": "#484f4f",
+        "fog": "#6d7068",
+        "sun": "#a8a493",
+        "ambient": "#2a2c24",
+        "far_a": "#474b48",
+        "far_b": "#4e4e44"
+      },
+      "note": "Pool omitted: the concept supports no pool surface. Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
     }
   ]
 }
