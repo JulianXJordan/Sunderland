@@ -3124,6 +3124,56 @@
         "far_b": "#a7b8cf"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "high",
+      "concept": "Weeping Highlands",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "high_sky_night.png (256x1024)",
+        "sky_dawn": "high_sky_dawn.png (256x1024)",
+        "sky_day": "high_sky_day.png (256x1024)",
+        "sky_dusk": "high_sky_dusk.png (256x1024)",
+        "sky_storm": "high_sky_storm.png (256x1024)",
+        "clouds": "high_clouds.png (1024)",
+        "clouds_storm": "high_clouds_storm.png (1024)",
+        "horizon": "high_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#61686d",
+        "sky_horizon": "#808a93",
+        "fog": "#969ea6",
+        "sun": "#cdd5de",
+        "ambient": "#2c2e26",
+        "far_a": "#434644",
+        "far_b": "#686f76"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "crystal",
+      "concept": "Shardglass Barrens",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "crystal_sky_night.png (256x1024)",
+        "sky_dawn": "crystal_sky_dawn.png (256x1024)",
+        "sky_day": "crystal_sky_day.png (256x1024)",
+        "sky_dusk": "crystal_sky_dusk.png (256x1024)",
+        "sky_storm": "crystal_sky_storm.png (256x1024)",
+        "clouds": "crystal_clouds.png (1024)",
+        "clouds_storm": "crystal_clouds_storm.png (1024)",
+        "horizon": "crystal_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#45434a",
+        "sky_horizon": "#a299a1",
+        "fog": "#8a838d",
+        "sun": "#d8c9c6",
+        "ambient": "#282426",
+        "far_a": "#68636e",
+        "far_b": "#817c84"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
