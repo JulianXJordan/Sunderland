@@ -2814,5 +2814,116 @@
       },
       "note": "Pool omitted: the concept supports no pool surface. Approved by Muse at pass 3 under Julian's Dec 28 texture rule."
     }
+  ],
+  "skies": [
+    {
+      "biome": "plains",
+      "concept": "Clockwork Steppe",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "plains_sky_night.png (256x1024)",
+        "sky_dawn": "plains_sky_dawn.png (256x1024)",
+        "sky_day": "plains_sky_day.png (256x1024)",
+        "sky_dusk": "plains_sky_dusk.png (256x1024)",
+        "sky_storm": "plains_sky_storm.png (256x1024)",
+        "clouds": "plains_clouds.png (1024)",
+        "clouds_storm": "plains_clouds_storm.png (1024)",
+        "horizon": "plains_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#5d6968",
+        "sky_horizon": "#aaa597",
+        "fog": "#9aa294",
+        "sun": "#d9caa6",
+        "ambient": "#2f3226",
+        "far_a": "#565a44",
+        "far_b": "#7d8069"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "desert",
+      "concept": "Glass Desert (Scorched Dunes)",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "desert_sky_night.png (256x1024)",
+        "sky_dawn": "desert_sky_dawn.png (256x1024)",
+        "sky_day": "desert_sky_day.png (256x1024)",
+        "sky_dusk": "desert_sky_dusk.png (256x1024)",
+        "sky_storm": "desert_sky_storm.png (256x1024)",
+        "clouds": "desert_clouds.png (1024)",
+        "clouds_storm": "desert_clouds_storm.png (1024)",
+        "horizon": "desert_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#4d4738",
+        "sky_horizon": "#ab9169",
+        "fog": "#9c825e",
+        "sun": "#e8cc96",
+        "ambient": "#3a2f1e",
+        "far_a": "#6e532f",
+        "far_b": "#b99c6e"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "swamp",
+      "concept": "Dreaming Mire (Mirewood Swamp)",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "swamp_sky_night.png (256x1024)",
+        "sky_dawn": "swamp_sky_dawn.png (256x1024)",
+        "sky_day": "swamp_sky_day.png (256x1024)",
+        "sky_dusk": "swamp_sky_dusk.png (256x1024)",
+        "sky_storm": "swamp_sky_storm.png (256x1024)",
+        "clouds": "swamp_clouds.png (1024)",
+        "clouds_storm": "swamp_clouds_storm.png (1024)",
+        "horizon": "swamp_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#5b5872",
+        "sky_horizon": "#ab96a5",
+        "fog": "#a89bab",
+        "sun": "#c7a3b4",
+        "ambient": "#26232b",
+        "far_a": "#5a5664",
+        "far_b": "#6e6472"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "ash",
+      "concept": "Ashen Wastes (Cinderwaste)",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "ash_sky_night.png (256x1024)",
+        "sky_dawn": "ash_sky_dawn.png (256x1024)",
+        "sky_day": "ash_sky_day.png (256x1024)",
+        "sky_dusk": "ash_sky_dusk.png (256x1024)",
+        "sky_storm": "ash_sky_storm.png (256x1024)",
+        "clouds": "ash_clouds.png (1024)",
+        "clouds_storm": "ash_clouds_storm.png (1024)",
+        "horizon": "ash_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#605d57",
+        "sky_horizon": "#c7b6a3",
+        "fog": "#948b80",
+        "sun": "#e2cdb4",
+        "ambient": "#28251f",
+        "far_a": "#4f4a45",
+        "far_b": "#7a7268"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "shared",
+      "approval_date": "2026-12-28",
+      "files": {
+        "lightshaft": "shared_lightshaft.png (512x1024 RGBA)",
+        "mist": "shared_mist.png (1024x512 RGBA)"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    }
   ]
 }
