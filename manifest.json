@@ -2924,6 +2924,106 @@
         "mist": "shared_mist.png (1024x512 RGBA)"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "tundra",
+      "concept": "Frostglass Tundra",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "tundra_sky_night.png (256x1024)",
+        "sky_dawn": "tundra_sky_dawn.png (256x1024)",
+        "sky_day": "tundra_sky_day.png (256x1024)",
+        "sky_dusk": "tundra_sky_dusk.png (256x1024)",
+        "sky_storm": "tundra_sky_storm.png (256x1024)",
+        "clouds": "tundra_clouds.png (1024)",
+        "clouds_storm": "tundra_clouds_storm.png (1024)",
+        "horizon": "tundra_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#415a72",
+        "sky_horizon": "#93aec2",
+        "fog": "#8ba3b8",
+        "sun": "#c3d5e0",
+        "ambient": "#2e3438",
+        "far_a": "#4d6d88",
+        "far_b": "#8299ad"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "autumn",
+      "concept": "Crimson Fells",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "autumn_sky_night.png (256x1024)",
+        "sky_dawn": "autumn_sky_dawn.png (256x1024)",
+        "sky_day": "autumn_sky_day.png (256x1024)",
+        "sky_dusk": "autumn_sky_dusk.png (256x1024)",
+        "sky_storm": "autumn_sky_storm.png (256x1024)",
+        "clouds": "autumn_clouds.png (1024)",
+        "clouds_storm": "autumn_clouds_storm.png (1024)",
+        "horizon": "autumn_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#55504e",
+        "sky_horizon": "#c7a794",
+        "fog": "#c0aca6",
+        "sun": "#d9bda7",
+        "ambient": "#2a1210",
+        "far_a": "#633c3b",
+        "far_b": "#b6a4a0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "badlands",
+      "concept": "Brass Rustlands",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "badlands_sky_night.png (256x1024)",
+        "sky_dawn": "badlands_sky_dawn.png (256x1024)",
+        "sky_day": "badlands_sky_day.png (256x1024)",
+        "sky_dusk": "badlands_sky_dusk.png (256x1024)",
+        "sky_storm": "badlands_sky_storm.png (256x1024)",
+        "clouds": "badlands_clouds.png (1024)",
+        "clouds_storm": "badlands_clouds_storm.png (1024)",
+        "horizon": "badlands_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#494a3f",
+        "sky_horizon": "#a7906b",
+        "fog": "#b6996e",
+        "sun": "#d9c59e",
+        "ambient": "#321b11",
+        "far_a": "#603b26",
+        "far_b": "#ab9168"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "blight",
+      "concept": "Verdant Blight",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "blight_sky_night.png (256x1024)",
+        "sky_dawn": "blight_sky_dawn.png (256x1024)",
+        "sky_day": "blight_sky_day.png (256x1024)",
+        "sky_dusk": "blight_sky_dusk.png (256x1024)",
+        "sky_storm": "blight_sky_storm.png (256x1024)",
+        "clouds": "blight_clouds.png (1024)",
+        "clouds_storm": "blight_clouds_storm.png (1024)",
+        "horizon": "blight_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#4d7066",
+        "sky_horizon": "#7aa493",
+        "fog": "#93b3a2",
+        "sun": "#9dc0ab",
+        "ambient": "#252f29",
+        "far_a": "#46604f",
+        "far_b": "#83afa0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
