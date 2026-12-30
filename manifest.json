@@ -3344,6 +3344,52 @@
         ],
         "note": "Approved by Julian at pass 3, 2026-12-30. Colossus head and Beast Ribcage skull flagged by Julian for future Meshy sculpted versions. Correction Dec 30, 2026: Julian clarified the Beast Ribcage (the colossal skeleton) is Meshy-listed for a sculpted version; the Blender ribcage variant is provisional pending that version."
       }
+    },
+    {
+      "calamity": "gilded_rot",
+      "name": "The Gilded Rot",
+      "element": "radiant",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "gilded_rot_overlay_albedo.png",
+          "gilded_rot_overlay_normal.png",
+          "gilded_rot_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "gilded_rot_sky_ramp.png",
+        "horizon": "gilded_rot_horizon.png",
+        "sun": "gilded_rot_sun.png"
+      },
+      "arena_reskins": [
+        "gilded_rot_obstacles_albedo.png",
+        "gilded_rot_obstacles_normal.png",
+        "gilded_rot_obstacles_ormh.png",
+        "gilded_rot_ruins_albedo.png",
+        "gilded_rot_ruins_normal.png",
+        "gilded_rot_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "molten_gold",
+        "metalness": 1.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "gilded_rot_water_normal_a.png",
+          "gilded_rot_water_foam.png",
+          "gilded_rot_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#a8894f",
+        "sun": "#f2d5a3",
+        "moon": "#e6d3a3",
+        "water_deep": "#4a2f0c",
+        "water_shallow": "#d9a844",
+        "water_foam": "#f6dd9c"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
