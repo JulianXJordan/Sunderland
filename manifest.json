@@ -3211,7 +3211,139 @@
         "water_shallow": "#6d7a80",
         "water_foam": "#c4cdc9"
       },
-      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule",
+      "models": {
+        "approval_date": "2026-12-30",
+        "accents": {
+          "file": "calamities/hollow_oath/models/accents_hollow_oath.glb",
+          "size_bytes": 2432992,
+          "material": "arena_obstacles (Hollow Oath re-skin embedded)",
+          "pieces": [
+            {
+              "name": "accent_lantern",
+              "tris": 368,
+              "lod_tris": 124,
+              "size_m": [
+                0.42,
+                0.42,
+                1.98
+              ],
+              "host": "Ground-standing grave lantern (post + arm). Suits gaps in the Brazier Ring, Chained Obelisk plinth corners, the Colossus approach. Stands on the floor inside the host footprint; never on a top."
+            },
+            {
+              "name": "accent_lantern_2",
+              "tris": 464,
+              "lod_tris": 186,
+              "size_m": [
+                0.95,
+                0.55,
+                1.62
+              ],
+              "host": "Hook post on a grave slab, second lantern resting at its base. Suits the Spiked Portcullis frame side, wall bases, thornbriar ends."
+            },
+            {
+              "name": "accent_shroud",
+              "tris": 536,
+              "lod_tris": 148,
+              "size_m": [
+                1.7,
+                0.24,
+                2.11
+              ],
+              "host": "Burial shroud on a chain between two posts (cloth, G wind to 0.85). Free-standing on the floor: suits the ground between the Ribcage's rib feet, before the Obelisk plinth."
+            },
+            {
+              "name": "accent_shroud_2",
+              "tris": 124,
+              "lod_tris": 68,
+              "size_m": [
+                0.75,
+                0.3,
+                1.28
+              ],
+              "host": "Shrouded grave marker (cloth-draped stone). Suits beside the Colossus head; tomb and crypt floors."
+            },
+            {
+              "name": "accent_bonepile",
+              "tris": 582,
+              "lod_tris": 142,
+              "size_m": [
+                1.35,
+                1.05,
+                0.31
+              ],
+              "host": "Ground bone scatter (skull, rib arcs, long bones). Suits the thornbriar weave base, ribcage tunnel edges against the feet."
+            },
+            {
+              "name": "accent_bonepile_2",
+              "tris": 464,
+              "lod_tris": 118,
+              "size_m": [
+                1.15,
+                0.9,
+                0.25
+              ],
+              "host": "Second bone scatter, different arrangement. Suits the Colossus palm and general grave ground."
+            }
+          ]
+        },
+        "variants": [
+          {
+            "file": "calamities/hollow_oath/models/variant_colossus.glb",
+            "replaces": "ob_colossus",
+            "tris": 2870,
+            "lod_tris": 1394,
+            "size_bytes": 2405328,
+            "height_m": 5.03,
+            "footprint_m": [
+              13.43,
+              7.02
+            ],
+            "note": "Chest hollowed into a see-through ribcage over a flat spine beam (top 2.65 m, inside the base standable band 2.6\u20133.4 m); eye sockets emptied. Collision circles, standable band and duck-through unchanged from the base entry."
+          },
+          {
+            "file": "calamities/hollow_oath/models/variant_thornbriar.glb",
+            "replaces": "ob_thornbriar",
+            "tris": 2080,
+            "lod_tris": 558,
+            "size_bytes": 2334984,
+            "height_m": 1.73,
+            "footprint_m": [
+              4.5,
+              0.83
+            ],
+            "note": "Pale bone-lattice remodel of the same weave; bone-shard spikes; two caught skulls. Collision circles unchanged. Height and width +0.01 m vs base (thicker bone members, shoot tips)."
+          },
+          {
+            "file": "calamities/hollow_oath/models/variant_ribcage.glb",
+            "replaces": "ob_ribcage",
+            "tris": 3804,
+            "lod_tris": 1394,
+            "size_bytes": 2516708,
+            "height_m": 6.36,
+            "footprint_m": [
+              16.62,
+              9.87
+            ],
+            "note": "More fully skeletal: spine beam, spinous processes, keel plates, pelvis remnant, horns, deeper sockets. Rib circles, spine standable line and tunnel unchanged."
+          },
+          {
+            "file": "calamities/hollow_oath/models/variant_belltower.glb",
+            "replaces": "roof_belltower",
+            "tris": 568,
+            "tell_tris": 36,
+            "lod_tris": 312,
+            "size_bytes": 2265924,
+            "height_m": 4.18,
+            "footprint_m": [
+              5.91,
+              5.35
+            ],
+            "note": "Base geometry identical; grave dressing on the back face, plinth ledges and belfry only. Stair, terrace top and tell (bounds identical to base) unchanged."
+          }
+        ],
+        "note": "Approved by Julian at pass 3, 2026-12-30. Colossus head and Beast Ribcage skull flagged by Julian for future Meshy sculpted versions."
+      }
     }
   ]
 }
