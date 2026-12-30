@@ -3325,7 +3325,7 @@
               16.62,
               9.87
             ],
-            "note": "More fully skeletal: spine beam, spinous processes, keel plates, pelvis remnant, horns, deeper sockets. Rib circles, spine standable line and tunnel unchanged."
+            "note": "More fully skeletal: spine beam, spinous processes, keel plates, pelvis remnant, horns, deeper sockets. Rib circles, spine standable line and tunnel unchanged. Provisional \u2014 Meshy sculpted version queued per Julian, Dec 30, 2026."
           },
           {
             "file": "calamities/hollow_oath/models/variant_belltower.glb",
@@ -3342,7 +3342,7 @@
             "note": "Base geometry identical; grave dressing on the back face, plinth ledges and belfry only. Stair, terrace top and tell (bounds identical to base) unchanged."
           }
         ],
-        "note": "Approved by Julian at pass 3, 2026-12-30. Colossus head and Beast Ribcage skull flagged by Julian for future Meshy sculpted versions."
+        "note": "Approved by Julian at pass 3, 2026-12-30. Colossus head and Beast Ribcage skull flagged by Julian for future Meshy sculpted versions. Correction Dec 30, 2026: Julian clarified the Beast Ribcage (the colossal skeleton) is Meshy-listed for a sculpted version; the Blender ribcage variant is provisional pending that version."
       }
     }
   ]
