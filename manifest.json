@@ -3175,5 +3175,43 @@
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
+  ],
+  "calamities": [
+    {
+      "calamity": "hollow_oath",
+      "name": "The Hollow Oath",
+      "element": "shadow",
+      "approval_date": "2026-12-28",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "hollow_oath_overlay_albedo.png",
+          "hollow_oath_overlay_normal.png",
+          "hollow_oath_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "hollow_oath_sky_ramp.png",
+        "horizon": "hollow_oath_horizon.png",
+        "moon": "hollow_oath_moon.png"
+      },
+      "arena_reskins": [
+        "hollow_oath_obstacles_albedo.png",
+        "hollow_oath_obstacles_normal.png",
+        "hollow_oath_obstacles_ormh.png",
+        "hollow_oath_ruins_albedo.png",
+        "hollow_oath_ruins_normal.png",
+        "hollow_oath_ruins_ormh.png"
+      ],
+      "palette": {
+        "fog": "#939da1",
+        "sun": "#bfc9cc",
+        "moon": "#c0d8e7",
+        "water_deep": "#232a30",
+        "water_shallow": "#6d7a80",
+        "water_foam": "#c4cdc9"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    }
   ]
 }
