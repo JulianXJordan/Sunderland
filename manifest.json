@@ -3892,6 +3892,52 @@
         "water_foam": "#a68d5f"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "molten_foundry",
+      "name": "Molten Foundry",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "molten_foundry_overlay_albedo.png",
+          "molten_foundry_overlay_normal.png",
+          "molten_foundry_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "molten_foundry_sky_ramp.png",
+        "horizon": "molten_foundry_horizon.png",
+        "sun": "molten_foundry_sun.png"
+      },
+      "arena_reskins": [
+        "molten_foundry_obstacles_albedo.png",
+        "molten_foundry_obstacles_normal.png",
+        "molten_foundry_obstacles_ormh.png",
+        "molten_foundry_ruins_albedo.png",
+        "molten_foundry_ruins_normal.png",
+        "molten_foundry_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "molten_iron",
+        "metalness": 1.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "molten_foundry_water_normal_a.png",
+          "molten_foundry_water_foam.png",
+          "molten_foundry_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#6e4526",
+        "sun": "#fff6e8",
+        "moon": "#9a7a5c",
+        "water_deep": "#3d1404",
+        "water_shallow": "#e06a1c",
+        "water_foam": "#f08c30"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
