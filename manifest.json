@@ -4256,6 +4256,52 @@
         "water_foam": "#efdc9e"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "glass_storm_horizon",
+      "name": "Glass-Storm Horizon",
+      "element": "radiant",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "glass_storm_horizon_overlay_albedo.png",
+          "glass_storm_horizon_overlay_normal.png",
+          "glass_storm_horizon_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "glass_storm_horizon_sky_ramp.png",
+        "horizon": "glass_storm_horizon_horizon.png",
+        "sun": "glass_storm_horizon_sun.png"
+      },
+      "arena_reskins": [
+        "glass_storm_horizon_obstacles_albedo.png",
+        "glass_storm_horizon_obstacles_normal.png",
+        "glass_storm_horizon_obstacles_ormh.png",
+        "glass_storm_horizon_ruins_albedo.png",
+        "glass_storm_horizon_ruins_normal.png",
+        "glass_storm_horizon_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "molten_glass",
+        "metalness": 0.0,
+        "scroll_factor": 0.15,
+        "maps": [
+          "glass_storm_horizon_water_normal_a.png",
+          "glass_storm_horizon_water_foam.png",
+          "glass_storm_horizon_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#d2dee4",
+        "sun": "#faeecb",
+        "moon": "#b8c8ce",
+        "water_deep": "#7d5a20",
+        "water_shallow": "#d9b878",
+        "water_foam": "#ecdcb0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
