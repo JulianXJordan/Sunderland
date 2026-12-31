@@ -3482,6 +3482,52 @@
         "water_foam": "#989084"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "starving_sea",
+      "name": "Starving Sea",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "starving_sea_overlay_albedo.png",
+          "starving_sea_overlay_normal.png",
+          "starving_sea_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "starving_sea_sky_ramp.png",
+        "horizon": "starving_sea_horizon.png",
+        "sun": "starving_sea_sun.png"
+      },
+      "arena_reskins": [
+        "starving_sea_obstacles_albedo.png",
+        "starving_sea_obstacles_normal.png",
+        "starving_sea_obstacles_ormh.png",
+        "starving_sea_ruins_albedo.png",
+        "starving_sea_ruins_normal.png",
+        "starving_sea_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "sand",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "starving_sea_water_normal_a.png",
+          "starving_sea_water_foam.png",
+          "starving_sea_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#c9bb9c",
+        "sun": "#fdf6dd",
+        "moon": "#c7bda6",
+        "water_deep": "#b08d54",
+        "water_shallow": "#d9bd8a",
+        "water_foam": "#e8dcc0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
