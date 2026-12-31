@@ -4486,6 +4486,52 @@
         "water_foam": "#cfd4cd"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "abyssal_deep_shift",
+      "name": "Abyssal Deep-Shift",
+      "element": "tide",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "abyssal_deep_shift_overlay_albedo.png",
+          "abyssal_deep_shift_overlay_normal.png",
+          "abyssal_deep_shift_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "abyssal_deep_shift_sky_ramp.png",
+        "horizon": "abyssal_deep_shift_horizon.png",
+        "sun": "abyssal_deep_shift_sun.png"
+      },
+      "arena_reskins": [
+        "abyssal_deep_shift_obstacles_albedo.png",
+        "abyssal_deep_shift_obstacles_normal.png",
+        "abyssal_deep_shift_obstacles_ormh.png",
+        "abyssal_deep_shift_ruins_albedo.png",
+        "abyssal_deep_shift_ruins_normal.png",
+        "abyssal_deep_shift_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "abyssal_water",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "abyssal_deep_shift_water_normal_a.png",
+          "abyssal_deep_shift_water_foam.png",
+          "abyssal_deep_shift_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#0c1722",
+        "sun": "#8da6b3",
+        "moon": "#46545e",
+        "water_deep": "#060a12",
+        "water_shallow": "#1d2c3a",
+        "water_foam": "#7d99a8"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
