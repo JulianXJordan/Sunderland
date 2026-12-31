@@ -3528,6 +3528,52 @@
         "water_foam": "#e8dcc0"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "crimson_covenant",
+      "name": "Crimson Covenant",
+      "element": "blood",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "crimson_covenant_overlay_albedo.png",
+          "crimson_covenant_overlay_normal.png",
+          "crimson_covenant_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "crimson_covenant_sky_ramp.png",
+        "horizon": "crimson_covenant_horizon.png",
+        "moon": "crimson_covenant_moon.png"
+      },
+      "arena_reskins": [
+        "crimson_covenant_obstacles_albedo.png",
+        "crimson_covenant_obstacles_normal.png",
+        "crimson_covenant_obstacles_ormh.png",
+        "crimson_covenant_ruins_albedo.png",
+        "crimson_covenant_ruins_normal.png",
+        "crimson_covenant_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "blood",
+        "metalness": 0.0,
+        "scroll_factor": 1.0,
+        "maps": [
+          "crimson_covenant_water_normal_a.png",
+          "crimson_covenant_water_foam.png",
+          "crimson_covenant_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9c4438",
+        "sun": "#d98a80",
+        "moon": "#a8231a",
+        "water_deep": "#4a0d0d",
+        "water_shallow": "#8f1f1a",
+        "water_foam": "#d9a49c"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
