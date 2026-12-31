@@ -4532,6 +4532,52 @@
         "water_foam": "#7d99a8"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "hollow_echo",
+      "name": "Hollow Echo",
+      "element": "shadow",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "hollow_echo_overlay_albedo.png",
+          "hollow_echo_overlay_normal.png",
+          "hollow_echo_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "hollow_echo_sky_ramp.png",
+        "horizon": "hollow_echo_horizon.png",
+        "moon": "hollow_echo_moon.png"
+      },
+      "arena_reskins": [
+        "hollow_echo_obstacles_albedo.png",
+        "hollow_echo_obstacles_normal.png",
+        "hollow_echo_obstacles_ormh.png",
+        "hollow_echo_ruins_albedo.png",
+        "hollow_echo_ruins_normal.png",
+        "hollow_echo_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "mirror_water",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "hollow_echo_water_normal_a.png",
+          "hollow_echo_water_foam.png",
+          "hollow_echo_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#565c63",
+        "sun": "#7a818a",
+        "moon": "#d2d8dd",
+        "water_deep": "#3a4046",
+        "water_shallow": "#9aa4ab",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
