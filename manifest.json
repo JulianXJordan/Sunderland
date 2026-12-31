@@ -4661,6 +4661,185 @@
         "note": "settles prone by ~1.15 s, holds still to end; no root travel"
       }
     ],
-    "note": "Proof body is the delivered Human M (staging human/human_m.glb) with the same 7 clips embedded; rest pose verified identical to the delivered body (max rotation delta 0.04 deg). Claude validates the proof body against the library on receipt."
+    "note": "Proof body is the delivered Human M (staging human/human_m.glb) with the same 7 clips embedded; rest pose verified identical to the delivered body (max rotation delta 0.04 deg). Claude validates the proof body against the library on receipt.",
+    "attacks": {
+      "library": "anim/anim_library_attacks.glb",
+      "batch": "A3 attacks (pulled forward Dec 31, 2026)",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "Strike/release fractions measured on the shipped file (peak angular velocity of the weapon arm chain). Multi-peak clips: attack_dagger fraction is the first slash (second at 0.600); attack_fists_v2 fraction is the uppercut (lead hook at 0.350, left hand). All clips start and end at the idle pose; rotations on all 19 bones + hips height only; hips X/Z zero variation about the delivered rest offset.",
+      "clips": [
+        {
+          "name": "attack_sword",
+          "duration_s": 0.7,
+          "frames": 21,
+          "strike_fraction": 0.476,
+          "hips_y_m": [
+            0.903,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_sword_v2",
+          "duration_s": 0.7,
+          "frames": 21,
+          "strike_fraction": 0.476,
+          "hips_y_m": [
+            0.905,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_sword_heavy",
+          "duration_s": 1.1,
+          "frames": 33,
+          "strike_fraction": 0.515,
+          "hips_y_m": [
+            0.861,
+            0.947
+          ]
+        },
+        {
+          "name": "attack_axe",
+          "duration_s": 0.767,
+          "frames": 23,
+          "strike_fraction": 0.478,
+          "hips_y_m": [
+            0.892,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_axe_heavy",
+          "duration_s": 1.1,
+          "frames": 33,
+          "strike_fraction": 0.515,
+          "hips_y_m": [
+            0.849,
+            0.947
+          ]
+        },
+        {
+          "name": "attack_hammer",
+          "duration_s": 0.8,
+          "frames": 24,
+          "strike_fraction": 0.458,
+          "hips_y_m": [
+            0.899,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_hammer_heavy",
+          "duration_s": 1.167,
+          "frames": 35,
+          "strike_fraction": 0.514,
+          "hips_y_m": [
+            0.837,
+            0.95
+          ]
+        },
+        {
+          "name": "attack_dagger",
+          "duration_s": 0.5,
+          "frames": 15,
+          "strike_fraction": 0.333,
+          "hips_y_m": [
+            0.905,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_dagger_v2",
+          "duration_s": 0.567,
+          "frames": 17,
+          "strike_fraction": 0.471,
+          "hips_y_m": [
+            0.878,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_fists",
+          "duration_s": 0.6,
+          "frames": 18,
+          "strike_fraction": 0.5,
+          "hips_y_m": [
+            0.911,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_fists_v2",
+          "duration_s": 0.667,
+          "frames": 20,
+          "strike_fraction": 0.65,
+          "hips_y_m": [
+            0.886,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_fists_heavy",
+          "duration_s": 0.967,
+          "frames": 29,
+          "strike_fraction": 0.517,
+          "hips_y_m": [
+            0.892,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_bow",
+          "duration_s": 0.9,
+          "frames": 27,
+          "release_fraction": 0.556,
+          "hips_y_m": [
+            0.931,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_staff",
+          "duration_s": 0.767,
+          "frames": 23,
+          "strike_fraction": 0.478,
+          "hips_y_m": [
+            0.901,
+            0.939
+          ]
+        },
+        {
+          "name": "cast_staff",
+          "duration_s": 1.0,
+          "frames": 30,
+          "release_fraction": 0.567,
+          "hips_y_m": [
+            0.907,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_flask",
+          "duration_s": 0.6,
+          "frames": 18,
+          "release_fraction": 0.5,
+          "hips_y_m": [
+            0.907,
+            0.939
+          ]
+        },
+        {
+          "name": "cast_flask",
+          "duration_s": 1.0,
+          "frames": 30,
+          "release_fraction": 0.567,
+          "hips_y_m": [
+            0.913,
+            0.939
+          ]
+        }
+      ]
+    }
   }
 }
