@@ -3620,6 +3620,52 @@
         "water_foam": "#d8e2da"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "velvet_night",
+      "name": "Velvet Night",
+      "element": "shadow",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "velvet_night_overlay_albedo.png",
+          "velvet_night_overlay_normal.png",
+          "velvet_night_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "velvet_night_sky_ramp.png",
+        "horizon": "velvet_night_horizon.png",
+        "moon": "velvet_night_moon.png"
+      },
+      "arena_reskins": [
+        "velvet_night_obstacles_albedo.png",
+        "velvet_night_obstacles_normal.png",
+        "velvet_night_obstacles_ormh.png",
+        "velvet_night_ruins_albedo.png",
+        "velvet_night_ruins_normal.png",
+        "velvet_night_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "ink",
+        "metalness": 0.0,
+        "scroll_factor": 1.0,
+        "maps": [
+          "velvet_night_water_normal_a.png",
+          "velvet_night_water_foam.png",
+          "velvet_night_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#0c0d13",
+        "sun": "#14151c",
+        "moon": "#05060a",
+        "water_deep": "#05060a",
+        "water_shallow": "#14161f",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
