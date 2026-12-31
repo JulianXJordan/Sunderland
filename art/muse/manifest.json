@@ -3024,6 +3024,1560 @@
         "far_b": "#83afa0"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "forest",
+      "concept": "Whisperwood Forest",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "forest_sky_night.png (256x1024)",
+        "sky_dawn": "forest_sky_dawn.png (256x1024)",
+        "sky_day": "forest_sky_day.png (256x1024)",
+        "sky_dusk": "forest_sky_dusk.png (256x1024)",
+        "sky_storm": "forest_sky_storm.png (256x1024)",
+        "clouds": "forest_clouds.png (1024)",
+        "clouds_storm": "forest_clouds_storm.png (1024)",
+        "horizon": "forest_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#6a7268",
+        "sky_horizon": "#7d867c",
+        "fog": "#8b948a",
+        "sun": "#a8ada4",
+        "ambient": "#22281f",
+        "far_a": "#373e37",
+        "far_b": "#5a6d78"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "jungle",
+      "concept": "Emerald Jungle",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "jungle_sky_night.png (256x1024)",
+        "sky_dawn": "jungle_sky_dawn.png (256x1024)",
+        "sky_day": "jungle_sky_day.png (256x1024)",
+        "sky_dusk": "jungle_sky_dusk.png (256x1024)",
+        "sky_storm": "jungle_sky_storm.png (256x1024)",
+        "clouds": "jungle_clouds.png (1024)",
+        "clouds_storm": "jungle_clouds_storm.png (1024)",
+        "horizon": "jungle_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#446765",
+        "sky_horizon": "#9ebb9e",
+        "fog": "#a8c4ae",
+        "sun": "#cfe0bc",
+        "ambient": "#16281a",
+        "far_a": "#587a68",
+        "far_b": "#8ca691"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "bloom",
+      "concept": "Moonpetal Meadows",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "bloom_sky_night.png (256x1024)",
+        "sky_dawn": "bloom_sky_dawn.png (256x1024)",
+        "sky_day": "bloom_sky_day.png (256x1024)",
+        "sky_dusk": "bloom_sky_dusk.png (256x1024)",
+        "sky_storm": "bloom_sky_storm.png (256x1024)",
+        "clouds": "bloom_clouds.png (1024)",
+        "clouds_storm": "bloom_clouds_storm.png (1024)",
+        "horizon": "bloom_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#38485e",
+        "sky_horizon": "#93a3b8",
+        "fog": "#9aa7b4",
+        "sun": "#c3cedd",
+        "ambient": "#232e33",
+        "far_a": "#4c5a72",
+        "far_b": "#7e8b9c"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "glacier",
+      "concept": "Glimmering Icefields",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "glacier_sky_night.png (256x1024)",
+        "sky_dawn": "glacier_sky_dawn.png (256x1024)",
+        "sky_day": "glacier_sky_day.png (256x1024)",
+        "sky_dusk": "glacier_sky_dusk.png (256x1024)",
+        "sky_storm": "glacier_sky_storm.png (256x1024)",
+        "clouds": "glacier_clouds.png (1024)",
+        "clouds_storm": "glacier_clouds_storm.png (1024)",
+        "horizon": "glacier_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#b0bacc",
+        "sky_horizon": "#e1ddd8",
+        "fog": "#bccfe2",
+        "sun": "#eef0ea",
+        "ambient": "#2e4d78",
+        "far_a": "#6f8fb4",
+        "far_b": "#a7b8cf"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "high",
+      "concept": "Weeping Highlands",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "high_sky_night.png (256x1024)",
+        "sky_dawn": "high_sky_dawn.png (256x1024)",
+        "sky_day": "high_sky_day.png (256x1024)",
+        "sky_dusk": "high_sky_dusk.png (256x1024)",
+        "sky_storm": "high_sky_storm.png (256x1024)",
+        "clouds": "high_clouds.png (1024)",
+        "clouds_storm": "high_clouds_storm.png (1024)",
+        "horizon": "high_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#61686d",
+        "sky_horizon": "#808a93",
+        "fog": "#969ea6",
+        "sun": "#cdd5de",
+        "ambient": "#2c2e26",
+        "far_a": "#434644",
+        "far_b": "#686f76"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "biome": "crystal",
+      "concept": "Shardglass Barrens",
+      "approval_date": "2026-12-28",
+      "files": {
+        "sky_night": "crystal_sky_night.png (256x1024)",
+        "sky_dawn": "crystal_sky_dawn.png (256x1024)",
+        "sky_day": "crystal_sky_day.png (256x1024)",
+        "sky_dusk": "crystal_sky_dusk.png (256x1024)",
+        "sky_storm": "crystal_sky_storm.png (256x1024)",
+        "clouds": "crystal_clouds.png (1024)",
+        "clouds_storm": "crystal_clouds_storm.png (1024)",
+        "horizon": "crystal_horizon.png (2048x512 RGBA)"
+      },
+      "palette": {
+        "sky_top": "#45434a",
+        "sky_horizon": "#a299a1",
+        "fog": "#8a838d",
+        "sun": "#d8c9c6",
+        "ambient": "#282426",
+        "far_a": "#68636e",
+        "far_b": "#817c84"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    }
+  ],
+  "calamities": [
+    {
+      "calamity": "hollow_oath",
+      "name": "The Hollow Oath",
+      "element": "shadow",
+      "approval_date": "2026-12-28",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "hollow_oath_overlay_albedo.png",
+          "hollow_oath_overlay_normal.png",
+          "hollow_oath_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "hollow_oath_sky_ramp.png",
+        "horizon": "hollow_oath_horizon.png",
+        "moon": "hollow_oath_moon.png"
+      },
+      "arena_reskins": [
+        "hollow_oath_obstacles_albedo.png",
+        "hollow_oath_obstacles_normal.png",
+        "hollow_oath_obstacles_ormh.png",
+        "hollow_oath_ruins_albedo.png",
+        "hollow_oath_ruins_normal.png",
+        "hollow_oath_ruins_ormh.png"
+      ],
+      "palette": {
+        "fog": "#939da1",
+        "sun": "#bfc9cc",
+        "moon": "#c0d8e7",
+        "water_deep": "#232a30",
+        "water_shallow": "#6d7a80",
+        "water_foam": "#c4cdc9"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule",
+      "models": {
+        "approval_date": "2026-12-30",
+        "accents": {
+          "file": "calamities/hollow_oath/models/accents_hollow_oath.glb",
+          "size_bytes": 2432992,
+          "material": "arena_obstacles (Hollow Oath re-skin embedded)",
+          "pieces": [
+            {
+              "name": "accent_lantern",
+              "tris": 368,
+              "lod_tris": 124,
+              "size_m": [
+                0.42,
+                0.42,
+                1.98
+              ],
+              "host": "Ground-standing grave lantern (post + arm). Suits gaps in the Brazier Ring, Chained Obelisk plinth corners, the Colossus approach. Stands on the floor inside the host footprint; never on a top."
+            },
+            {
+              "name": "accent_lantern_2",
+              "tris": 464,
+              "lod_tris": 186,
+              "size_m": [
+                0.95,
+                0.55,
+                1.62
+              ],
+              "host": "Hook post on a grave slab, second lantern resting at its base. Suits the Spiked Portcullis frame side, wall bases, thornbriar ends."
+            },
+            {
+              "name": "accent_shroud",
+              "tris": 536,
+              "lod_tris": 148,
+              "size_m": [
+                1.7,
+                0.24,
+                2.11
+              ],
+              "host": "Burial shroud on a chain between two posts (cloth, G wind to 0.85). Free-standing on the floor: suits the ground between the Ribcage's rib feet, before the Obelisk plinth."
+            },
+            {
+              "name": "accent_shroud_2",
+              "tris": 124,
+              "lod_tris": 68,
+              "size_m": [
+                0.75,
+                0.3,
+                1.28
+              ],
+              "host": "Shrouded grave marker (cloth-draped stone). Suits beside the Colossus head; tomb and crypt floors."
+            },
+            {
+              "name": "accent_bonepile",
+              "tris": 582,
+              "lod_tris": 142,
+              "size_m": [
+                1.35,
+                1.05,
+                0.31
+              ],
+              "host": "Ground bone scatter (skull, rib arcs, long bones). Suits the thornbriar weave base, ribcage tunnel edges against the feet."
+            },
+            {
+              "name": "accent_bonepile_2",
+              "tris": 464,
+              "lod_tris": 118,
+              "size_m": [
+                1.15,
+                0.9,
+                0.25
+              ],
+              "host": "Second bone scatter, different arrangement. Suits the Colossus palm and general grave ground."
+            }
+          ]
+        },
+        "variants": [
+          {
+            "file": "calamities/hollow_oath/models/variant_colossus.glb",
+            "replaces": "ob_colossus",
+            "tris": 2870,
+            "lod_tris": 1394,
+            "size_bytes": 2405328,
+            "height_m": 5.03,
+            "footprint_m": [
+              13.43,
+              7.02
+            ],
+            "note": "Chest hollowed into a see-through ribcage over a flat spine beam (top 2.65 m, inside the base standable band 2.6\u20133.4 m); eye sockets emptied. Collision circles, standable band and duck-through unchanged from the base entry."
+          },
+          {
+            "file": "calamities/hollow_oath/models/variant_thornbriar.glb",
+            "replaces": "ob_thornbriar",
+            "tris": 2080,
+            "lod_tris": 558,
+            "size_bytes": 2334984,
+            "height_m": 1.73,
+            "footprint_m": [
+              4.5,
+              0.83
+            ],
+            "note": "Pale bone-lattice remodel of the same weave; bone-shard spikes; two caught skulls. Collision circles unchanged. Height and width +0.01 m vs base (thicker bone members, shoot tips)."
+          },
+          {
+            "file": "calamities/hollow_oath/models/variant_ribcage.glb",
+            "replaces": "ob_ribcage",
+            "tris": 3804,
+            "lod_tris": 1394,
+            "size_bytes": 2516708,
+            "height_m": 6.36,
+            "footprint_m": [
+              16.62,
+              9.87
+            ],
+            "note": "More fully skeletal: spine beam, spinous processes, keel plates, pelvis remnant, horns, deeper sockets. Rib circles, spine standable line and tunnel unchanged. Provisional \u2014 Meshy sculpted version queued per Julian, Dec 30, 2026."
+          },
+          {
+            "file": "calamities/hollow_oath/models/variant_belltower.glb",
+            "replaces": "roof_belltower",
+            "tris": 568,
+            "tell_tris": 36,
+            "lod_tris": 312,
+            "size_bytes": 2265924,
+            "height_m": 4.18,
+            "footprint_m": [
+              5.91,
+              5.35
+            ],
+            "note": "Base geometry identical; grave dressing on the back face, plinth ledges and belfry only. Stair, terrace top and tell (bounds identical to base) unchanged."
+          }
+        ],
+        "note": "Approved by Julian at pass 3, 2026-12-30. Colossus head and Beast Ribcage skull flagged by Julian for future Meshy sculpted versions. Correction Dec 30, 2026: Julian clarified the Beast Ribcage (the colossal skeleton) is Meshy-listed for a sculpted version; the Blender ribcage variant is provisional pending that version."
+      }
+    },
+    {
+      "calamity": "gilded_rot",
+      "name": "The Gilded Rot",
+      "element": "radiant",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "gilded_rot_overlay_albedo.png",
+          "gilded_rot_overlay_normal.png",
+          "gilded_rot_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "gilded_rot_sky_ramp.png",
+        "horizon": "gilded_rot_horizon.png",
+        "sun": "gilded_rot_sun.png"
+      },
+      "arena_reskins": [
+        "gilded_rot_obstacles_albedo.png",
+        "gilded_rot_obstacles_normal.png",
+        "gilded_rot_obstacles_ormh.png",
+        "gilded_rot_ruins_albedo.png",
+        "gilded_rot_ruins_normal.png",
+        "gilded_rot_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "molten_gold",
+        "metalness": 1.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "gilded_rot_water_normal_a.png",
+          "gilded_rot_water_foam.png",
+          "gilded_rot_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#a8894f",
+        "sun": "#f2d5a3",
+        "moon": "#e6d3a3",
+        "water_deep": "#4a2f0c",
+        "water_shallow": "#d9a844",
+        "water_foam": "#f6dd9c"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "endless_winter",
+      "name": "Endless Winter",
+      "element": "frost",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "endless_winter_overlay_albedo.png",
+          "endless_winter_overlay_normal.png",
+          "endless_winter_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "endless_winter_sky_ramp.png",
+        "horizon": "endless_winter_horizon.png",
+        "sun": "endless_winter_sun.png"
+      },
+      "arena_reskins": [
+        "endless_winter_obstacles_albedo.png",
+        "endless_winter_obstacles_normal.png",
+        "endless_winter_obstacles_ormh.png",
+        "endless_winter_ruins_albedo.png",
+        "endless_winter_ruins_normal.png",
+        "endless_winter_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "frozen_ice_sheet",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "endless_winter_water_normal_a.png",
+          "endless_winter_water_foam.png",
+          "endless_winter_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#c3d5df",
+        "sun": "#eef5fa",
+        "moon": "#a9bfd0",
+        "water_deep": "#2c4a66",
+        "water_shallow": "#b9cdd8",
+        "water_foam": "#e8f0f2"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "ashen_crown",
+      "name": "Ashen Crown",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "ashen_crown_overlay_albedo.png",
+          "ashen_crown_overlay_normal.png",
+          "ashen_crown_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "ashen_crown_sky_ramp.png",
+        "horizon": "ashen_crown_horizon.png",
+        "sun": "ashen_crown_sun.png"
+      },
+      "arena_reskins": [
+        "ashen_crown_obstacles_albedo.png",
+        "ashen_crown_obstacles_normal.png",
+        "ashen_crown_obstacles_ormh.png",
+        "ashen_crown_ruins_albedo.png",
+        "ashen_crown_ruins_normal.png",
+        "ashen_crown_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "ash_slurry",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "ashen_crown_water_normal_a.png",
+          "ashen_crown_water_foam.png",
+          "ashen_crown_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#5d483b",
+        "sun": "#c97a44",
+        "moon": "#7d5a48",
+        "water_deep": "#1f1c1a",
+        "water_shallow": "#6e675f",
+        "water_foam": "#989084"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "starving_sea",
+      "name": "Starving Sea",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "starving_sea_overlay_albedo.png",
+          "starving_sea_overlay_normal.png",
+          "starving_sea_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "starving_sea_sky_ramp.png",
+        "horizon": "starving_sea_horizon.png",
+        "sun": "starving_sea_sun.png"
+      },
+      "arena_reskins": [
+        "starving_sea_obstacles_albedo.png",
+        "starving_sea_obstacles_normal.png",
+        "starving_sea_obstacles_ormh.png",
+        "starving_sea_ruins_albedo.png",
+        "starving_sea_ruins_normal.png",
+        "starving_sea_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "sand",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "starving_sea_water_normal_a.png",
+          "starving_sea_water_foam.png",
+          "starving_sea_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#c9bb9c",
+        "sun": "#fdf6dd",
+        "moon": "#c7bda6",
+        "water_deep": "#b08d54",
+        "water_shallow": "#d9bd8a",
+        "water_foam": "#e8dcc0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "crimson_covenant",
+      "name": "Crimson Covenant",
+      "element": "blood",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "crimson_covenant_overlay_albedo.png",
+          "crimson_covenant_overlay_normal.png",
+          "crimson_covenant_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "crimson_covenant_sky_ramp.png",
+        "horizon": "crimson_covenant_horizon.png",
+        "moon": "crimson_covenant_moon.png"
+      },
+      "arena_reskins": [
+        "crimson_covenant_obstacles_albedo.png",
+        "crimson_covenant_obstacles_normal.png",
+        "crimson_covenant_obstacles_ormh.png",
+        "crimson_covenant_ruins_albedo.png",
+        "crimson_covenant_ruins_normal.png",
+        "crimson_covenant_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "blood",
+        "metalness": 0.0,
+        "scroll_factor": 1.0,
+        "maps": [
+          "crimson_covenant_water_normal_a.png",
+          "crimson_covenant_water_foam.png",
+          "crimson_covenant_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9c4438",
+        "sun": "#d98a80",
+        "moon": "#a8231a",
+        "water_deep": "#4a0d0d",
+        "water_shallow": "#8f1f1a",
+        "water_foam": "#d9a49c"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "drowned_tide",
+      "name": "Drowned Tide",
+      "element": "tide",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "drowned_tide_overlay_albedo.png",
+          "drowned_tide_overlay_normal.png",
+          "drowned_tide_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "drowned_tide_sky_ramp.png",
+        "horizon": "drowned_tide_horizon.png",
+        "moon": "drowned_tide_moon.png"
+      },
+      "arena_reskins": [
+        "drowned_tide_obstacles_albedo.png",
+        "drowned_tide_obstacles_normal.png",
+        "drowned_tide_obstacles_ormh.png",
+        "drowned_tide_ruins_albedo.png",
+        "drowned_tide_ruins_normal.png",
+        "drowned_tide_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "the_surge",
+        "metalness": 0.0,
+        "scroll_factor": 1.0,
+        "maps": [
+          "drowned_tide_water_normal_a.png",
+          "drowned_tide_water_foam.png",
+          "drowned_tide_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#7ea28f",
+        "sun": "#b8ccbf",
+        "moon": "#a8bcb0",
+        "water_deep": "#14333a",
+        "water_shallow": "#4d7a72",
+        "water_foam": "#d8e2da"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "velvet_night",
+      "name": "Velvet Night",
+      "element": "shadow",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "velvet_night_overlay_albedo.png",
+          "velvet_night_overlay_normal.png",
+          "velvet_night_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "velvet_night_sky_ramp.png",
+        "horizon": "velvet_night_horizon.png",
+        "moon": "velvet_night_moon.png"
+      },
+      "arena_reskins": [
+        "velvet_night_obstacles_albedo.png",
+        "velvet_night_obstacles_normal.png",
+        "velvet_night_obstacles_ormh.png",
+        "velvet_night_ruins_albedo.png",
+        "velvet_night_ruins_normal.png",
+        "velvet_night_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "ink",
+        "metalness": 0.0,
+        "scroll_factor": 1.0,
+        "maps": [
+          "velvet_night_water_normal_a.png",
+          "velvet_night_water_foam.png",
+          "velvet_night_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#0c0d13",
+        "sun": "#14151c",
+        "moon": "#05060a",
+        "water_deep": "#05060a",
+        "water_shallow": "#14161f",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "endless_dust_veil",
+      "name": "Endless Dust Veil",
+      "element": "earth",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "endless_dust_veil_overlay_albedo.png",
+          "endless_dust_veil_overlay_normal.png",
+          "endless_dust_veil_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "endless_dust_veil_sky_ramp.png",
+        "horizon": "endless_dust_veil_horizon.png",
+        "sun": "endless_dust_veil_sun.png"
+      },
+      "arena_reskins": [
+        "endless_dust_veil_obstacles_albedo.png",
+        "endless_dust_veil_obstacles_normal.png",
+        "endless_dust_veil_obstacles_ormh.png",
+        "endless_dust_veil_ruins_albedo.png",
+        "endless_dust_veil_ruins_normal.png",
+        "endless_dust_veil_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "the_drying",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "endless_dust_veil_water_normal_a.png",
+          "endless_dust_veil_water_foam.png",
+          "endless_dust_veil_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#b3a37f",
+        "sun": "#f2e3bb",
+        "moon": "#c9b992",
+        "water_deep": "#4d3d28",
+        "water_shallow": "#a98f61",
+        "water_foam": "#d8c9a4"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "somber_quake",
+      "name": "Somber Quake",
+      "element": "earth",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "somber_quake_overlay_albedo.png",
+          "somber_quake_overlay_normal.png",
+          "somber_quake_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "somber_quake_sky_ramp.png",
+        "horizon": "somber_quake_horizon.png"
+      },
+      "arena_reskins": [
+        "somber_quake_obstacles_albedo.png",
+        "somber_quake_obstacles_normal.png",
+        "somber_quake_obstacles_ormh.png",
+        "somber_quake_ruins_albedo.png",
+        "somber_quake_ruins_normal.png",
+        "somber_quake_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "black_tears",
+        "metalness": 0.0,
+        "scroll_factor": 0.15,
+        "maps": [
+          "somber_quake_water_normal_a.png",
+          "somber_quake_water_foam.png",
+          "somber_quake_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#948d78",
+        "sun": "#b0a88f",
+        "moon": "#8f8f86",
+        "water_deep": "#0e0e10",
+        "water_shallow": "#33322e",
+        "water_foam": "#7a7668"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "whispering_blight",
+      "name": "Whispering Blight",
+      "element": "venom",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "whispering_blight_overlay_albedo.png",
+          "whispering_blight_overlay_normal.png",
+          "whispering_blight_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "whispering_blight_sky_ramp.png",
+        "horizon": "whispering_blight_horizon.png"
+      },
+      "arena_reskins": [
+        "whispering_blight_obstacles_albedo.png",
+        "whispering_blight_obstacles_normal.png",
+        "whispering_blight_obstacles_ormh.png",
+        "whispering_blight_ruins_albedo.png",
+        "whispering_blight_ruins_normal.png",
+        "whispering_blight_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "spore_soup",
+        "metalness": 0.0,
+        "scroll_factor": 0.4,
+        "maps": [
+          "whispering_blight_water_normal_a.png",
+          "whispering_blight_water_foam.png",
+          "whispering_blight_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9fa66e",
+        "sun": "#e3e8bb",
+        "moon": "#7d855c",
+        "water_deep": "#26331c",
+        "water_shallow": "#7a8f4a",
+        "water_foam": "#ccd27e"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "parasitic_bloom",
+      "name": "Parasitic Bloom",
+      "element": "venom",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "parasitic_bloom_overlay_albedo.png",
+          "parasitic_bloom_overlay_normal.png",
+          "parasitic_bloom_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "parasitic_bloom_sky_ramp.png",
+        "horizon": "parasitic_bloom_horizon.png"
+      },
+      "arena_reskins": [
+        "parasitic_bloom_obstacles_albedo.png",
+        "parasitic_bloom_obstacles_normal.png",
+        "parasitic_bloom_obstacles_ormh.png",
+        "parasitic_bloom_ruins_albedo.png",
+        "parasitic_bloom_ruins_normal.png",
+        "parasitic_bloom_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "spore_milk",
+        "metalness": 0.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "parasitic_bloom_water_normal_a.png",
+          "parasitic_bloom_water_foam.png",
+          "parasitic_bloom_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#a7b198",
+        "sun": "#eef2dc",
+        "moon": "#8f9a84",
+        "water_deep": "#44503a",
+        "water_shallow": "#b9c4a4",
+        "water_foam": "#d8dec4"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "bog_of_forgotten_names",
+      "name": "Bog of Forgotten Names",
+      "element": "venom",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "bog_of_forgotten_names_overlay_albedo.png",
+          "bog_of_forgotten_names_overlay_normal.png",
+          "bog_of_forgotten_names_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "bog_of_forgotten_names_sky_ramp.png",
+        "horizon": "bog_of_forgotten_names_horizon.png"
+      },
+      "arena_reskins": [
+        "bog_of_forgotten_names_obstacles_albedo.png",
+        "bog_of_forgotten_names_obstacles_normal.png",
+        "bog_of_forgotten_names_obstacles_ormh.png",
+        "bog_of_forgotten_names_ruins_albedo.png",
+        "bog_of_forgotten_names_ruins_normal.png",
+        "bog_of_forgotten_names_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "bog_water",
+        "metalness": 0.0,
+        "scroll_factor": 0.15,
+        "maps": [
+          "bog_of_forgotten_names_water_normal_a.png",
+          "bog_of_forgotten_names_water_foam.png",
+          "bog_of_forgotten_names_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9a8c66",
+        "sun": "#ded2ac",
+        "moon": "#83806c",
+        "water_deep": "#2c2113",
+        "water_shallow": "#6b5636",
+        "water_foam": "#a68d5f"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "molten_foundry",
+      "name": "Molten Foundry",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "molten_foundry_overlay_albedo.png",
+          "molten_foundry_overlay_normal.png",
+          "molten_foundry_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "molten_foundry_sky_ramp.png",
+        "horizon": "molten_foundry_horizon.png",
+        "sun": "molten_foundry_sun.png"
+      },
+      "arena_reskins": [
+        "molten_foundry_obstacles_albedo.png",
+        "molten_foundry_obstacles_normal.png",
+        "molten_foundry_obstacles_ormh.png",
+        "molten_foundry_ruins_albedo.png",
+        "molten_foundry_ruins_normal.png",
+        "molten_foundry_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "molten_iron",
+        "metalness": 1.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "molten_foundry_water_normal_a.png",
+          "molten_foundry_water_foam.png",
+          "molten_foundry_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#6e4526",
+        "sun": "#fff6e8",
+        "moon": "#9a7a5c",
+        "water_deep": "#3d1404",
+        "water_shallow": "#e06a1c",
+        "water_foam": "#f08c30"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "sunken_pyre",
+      "name": "Sunken Pyre",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "sunken_pyre_overlay_albedo.png",
+          "sunken_pyre_overlay_normal.png",
+          "sunken_pyre_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "sunken_pyre_sky_ramp.png",
+        "horizon": "sunken_pyre_horizon.png"
+      },
+      "arena_reskins": [
+        "sunken_pyre_obstacles_albedo.png",
+        "sunken_pyre_obstacles_normal.png",
+        "sunken_pyre_obstacles_ormh.png",
+        "sunken_pyre_ruins_albedo.png",
+        "sunken_pyre_ruins_normal.png",
+        "sunken_pyre_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "the_boil",
+        "metalness": 0.0,
+        "scroll_factor": 1.5,
+        "maps": [
+          "sunken_pyre_water_normal_a.png",
+          "sunken_pyre_water_foam.png",
+          "sunken_pyre_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#93aca0",
+        "sun": "#eef2e4",
+        "moon": "#6f8378",
+        "water_deep": "#12282a",
+        "water_shallow": "#8fae9f",
+        "water_foam": "#e8ece4"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "brass_famine",
+      "name": "Brass Famine",
+      "element": "steel",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "brass_famine_overlay_albedo.png",
+          "brass_famine_overlay_normal.png",
+          "brass_famine_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "brass_famine_sky_ramp.png",
+        "horizon": "brass_famine_horizon.png"
+      },
+      "arena_reskins": [
+        "brass_famine_obstacles_albedo.png",
+        "brass_famine_obstacles_normal.png",
+        "brass_famine_obstacles_ormh.png",
+        "brass_famine_ruins_albedo.png",
+        "brass_famine_ruins_normal.png",
+        "brass_famine_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "machine_oil",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "brass_famine_water_normal_a.png",
+          "brass_famine_water_foam.png",
+          "brass_famine_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9c8659",
+        "sun": "#e8d9ae",
+        "moon": "#8a7a58",
+        "water_deep": "#14120e",
+        "water_shallow": "#3a3128",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "rust_rot_epiphany",
+      "name": "Rust-Rot Epiphany",
+      "element": "steel",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "rust_rot_epiphany_overlay_albedo.png",
+          "rust_rot_epiphany_overlay_normal.png",
+          "rust_rot_epiphany_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "rust_rot_epiphany_sky_ramp.png",
+        "horizon": "rust_rot_epiphany_horizon.png"
+      },
+      "arena_reskins": [
+        "rust_rot_epiphany_obstacles_albedo.png",
+        "rust_rot_epiphany_obstacles_normal.png",
+        "rust_rot_epiphany_obstacles_ormh.png",
+        "rust_rot_epiphany_ruins_albedo.png",
+        "rust_rot_epiphany_ruins_normal.png",
+        "rust_rot_epiphany_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "rust_slurry",
+        "metalness": 0.0,
+        "scroll_factor": 0.4,
+        "maps": [
+          "rust_rot_epiphany_water_normal_a.png",
+          "rust_rot_epiphany_water_foam.png",
+          "rust_rot_epiphany_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#a97c46",
+        "sun": "#e6b47c",
+        "moon": "#8a6a4c",
+        "water_deep": "#3d2415",
+        "water_shallow": "#9c5a24",
+        "water_foam": "#c07a38"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "star_sundering",
+      "name": "Star-Sundering",
+      "element": "void",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "star_sundering_overlay_albedo.png",
+          "star_sundering_overlay_normal.png",
+          "star_sundering_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "star_sundering_sky_ramp.png",
+        "horizon": "star_sundering_horizon.png",
+        "sun": "star_sundering_sun.png"
+      },
+      "arena_reskins": [
+        "star_sundering_obstacles_albedo.png",
+        "star_sundering_obstacles_normal.png",
+        "star_sundering_obstacles_ormh.png",
+        "star_sundering_ruins_albedo.png",
+        "star_sundering_ruins_normal.png",
+        "star_sundering_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "liquid_night",
+        "metalness": 0.0,
+        "scroll_factor": 0.1,
+        "maps": [
+          "star_sundering_water_normal_a.png",
+          "star_sundering_water_foam.png",
+          "star_sundering_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#1d1730",
+        "sun": "#ebe5f9",
+        "moon": "#55506e",
+        "water_deep": "#0b0d18",
+        "water_shallow": "#232a44",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "void_weed_inundation",
+      "name": "Void-Weed Inundation",
+      "element": "void",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "void_weed_inundation_overlay_albedo.png",
+          "void_weed_inundation_overlay_normal.png",
+          "void_weed_inundation_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "void_weed_inundation_sky_ramp.png",
+        "horizon": "void_weed_inundation_horizon.png"
+      },
+      "arena_reskins": [
+        "void_weed_inundation_obstacles_albedo.png",
+        "void_weed_inundation_obstacles_normal.png",
+        "void_weed_inundation_obstacles_ormh.png",
+        "void_weed_inundation_ruins_albedo.png",
+        "void_weed_inundation_ruins_normal.png",
+        "void_weed_inundation_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "weed_choked_nebula",
+        "metalness": 0.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "void_weed_inundation_water_normal_a.png",
+          "void_weed_inundation_water_foam.png",
+          "void_weed_inundation_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#4d4463",
+        "sun": "#8d84ad",
+        "moon": "#6a7a68",
+        "water_deep": "#1c1426",
+        "water_shallow": "#4a5c3a",
+        "water_foam": "#b9c69b"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "frost_glass_regolith",
+      "name": "Frost-Glass Regolith",
+      "element": "frost",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "frost_glass_regolith_overlay_albedo.png",
+          "frost_glass_regolith_overlay_normal.png",
+          "frost_glass_regolith_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "frost_glass_regolith_sky_ramp.png",
+        "horizon": "frost_glass_regolith_horizon.png",
+        "sun": "frost_glass_regolith_sun.png"
+      },
+      "arena_reskins": [
+        "frost_glass_regolith_obstacles_albedo.png",
+        "frost_glass_regolith_obstacles_normal.png",
+        "frost_glass_regolith_obstacles_ormh.png",
+        "frost_glass_regolith_ruins_albedo.png",
+        "frost_glass_regolith_ruins_normal.png",
+        "frost_glass_regolith_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "glass",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "frost_glass_regolith_water_normal_a.png",
+          "frost_glass_regolith_water_foam.png",
+          "frost_glass_regolith_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#89aecd",
+        "sun": "#ffffff",
+        "moon": "#b9c9d4",
+        "water_deep": "#7d99a0",
+        "water_shallow": "#cfdedd",
+        "water_foam": "#eef4f1"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "star_fall_cataclysm",
+      "name": "Star-Fall Cataclysm",
+      "element": "radiant",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "star_fall_cataclysm_overlay_albedo.png",
+          "star_fall_cataclysm_overlay_normal.png",
+          "star_fall_cataclysm_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "star_fall_cataclysm_sky_ramp.png",
+        "horizon": "star_fall_cataclysm_horizon.png",
+        "sun": "star_fall_cataclysm_sun.png"
+      },
+      "arena_reskins": [
+        "star_fall_cataclysm_obstacles_albedo.png",
+        "star_fall_cataclysm_obstacles_normal.png",
+        "star_fall_cataclysm_obstacles_ormh.png",
+        "star_fall_cataclysm_ruins_albedo.png",
+        "star_fall_cataclysm_ruins_normal.png",
+        "star_fall_cataclysm_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "star_melt",
+        "metalness": 0.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "star_fall_cataclysm_water_normal_a.png",
+          "star_fall_cataclysm_water_foam.png",
+          "star_fall_cataclysm_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#584331",
+        "sun": "#eed49d",
+        "moon": "#7a6248",
+        "water_deep": "#6e4d1c",
+        "water_shallow": "#d9a94e",
+        "water_foam": "#efdc9e"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "glass_storm_horizon",
+      "name": "Glass-Storm Horizon",
+      "element": "radiant",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "glass_storm_horizon_overlay_albedo.png",
+          "glass_storm_horizon_overlay_normal.png",
+          "glass_storm_horizon_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "glass_storm_horizon_sky_ramp.png",
+        "horizon": "glass_storm_horizon_horizon.png",
+        "sun": "glass_storm_horizon_sun.png"
+      },
+      "arena_reskins": [
+        "glass_storm_horizon_obstacles_albedo.png",
+        "glass_storm_horizon_obstacles_normal.png",
+        "glass_storm_horizon_obstacles_ormh.png",
+        "glass_storm_horizon_ruins_albedo.png",
+        "glass_storm_horizon_ruins_normal.png",
+        "glass_storm_horizon_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "molten_glass",
+        "metalness": 0.0,
+        "scroll_factor": 0.15,
+        "maps": [
+          "glass_storm_horizon_water_normal_a.png",
+          "glass_storm_horizon_water_foam.png",
+          "glass_storm_horizon_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#d2dee4",
+        "sun": "#faeecb",
+        "moon": "#b8c8ce",
+        "water_deep": "#7d5a20",
+        "water_shallow": "#d9b878",
+        "water_foam": "#ecdcb0"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "eclipse_of_veins",
+      "name": "Eclipse of Veins",
+      "element": "blood",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "eclipse_of_veins_overlay_albedo.png",
+          "eclipse_of_veins_overlay_normal.png",
+          "eclipse_of_veins_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "eclipse_of_veins_sky_ramp.png",
+        "horizon": "eclipse_of_veins_horizon.png",
+        "sun": "eclipse_of_veins_sun.png"
+      },
+      "arena_reskins": [
+        "eclipse_of_veins_obstacles_albedo.png",
+        "eclipse_of_veins_obstacles_normal.png",
+        "eclipse_of_veins_obstacles_ormh.png",
+        "eclipse_of_veins_ruins_albedo.png",
+        "eclipse_of_veins_ruins_normal.png",
+        "eclipse_of_veins_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "dark_blood",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "eclipse_of_veins_water_normal_a.png",
+          "eclipse_of_veins_water_foam.png",
+          "eclipse_of_veins_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#400b11",
+        "sun": "#b63423",
+        "moon": "#401016",
+        "water_deep": "#26060a",
+        "water_shallow": "#5c1216",
+        "water_foam": "#4a1218"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "clockwork_famine",
+      "name": "Clockwork Famine",
+      "element": "storm",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "clockwork_famine_overlay_albedo.png",
+          "clockwork_famine_overlay_normal.png",
+          "clockwork_famine_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "clockwork_famine_sky_ramp.png",
+        "horizon": "clockwork_famine_horizon.png",
+        "sun": "clockwork_famine_sun.png"
+      },
+      "arena_reskins": [
+        "clockwork_famine_obstacles_albedo.png",
+        "clockwork_famine_obstacles_normal.png",
+        "clockwork_famine_obstacles_ormh.png",
+        "clockwork_famine_ruins_albedo.png",
+        "clockwork_famine_ruins_normal.png",
+        "clockwork_famine_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "storm_mercury",
+        "metalness": 0.0,
+        "scroll_factor": 1.3,
+        "maps": [
+          "clockwork_famine_water_normal_a.png",
+          "clockwork_famine_water_foam.png",
+          "clockwork_famine_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#6c614a",
+        "sun": "#746b5a",
+        "moon": "#6f6a5e",
+        "water_deep": "#2c3033",
+        "water_shallow": "#7d858a",
+        "water_foam": "#dde2e2"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "sonic_shatter",
+      "name": "Sonic Shatter",
+      "element": "storm",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "sonic_shatter_overlay_albedo.png",
+          "sonic_shatter_overlay_normal.png",
+          "sonic_shatter_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "sonic_shatter_sky_ramp.png",
+        "horizon": "sonic_shatter_horizon.png",
+        "sun": "sonic_shatter_sun.png"
+      },
+      "arena_reskins": [
+        "sonic_shatter_obstacles_albedo.png",
+        "sonic_shatter_obstacles_normal.png",
+        "sonic_shatter_obstacles_ormh.png",
+        "sonic_shatter_ruins_albedo.png",
+        "sonic_shatter_ruins_normal.png",
+        "sonic_shatter_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "shattered_water",
+        "metalness": 0.0,
+        "scroll_factor": 1.5,
+        "maps": [
+          "sonic_shatter_water_normal_a.png",
+          "sonic_shatter_water_foam.png",
+          "sonic_shatter_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9cb2c0",
+        "sun": "#d1dce1",
+        "moon": "#6f7f8c",
+        "water_deep": "#2e3d46",
+        "water_shallow": "#8ba0ab",
+        "water_foam": "#e6ecec"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "eclipse_of_feathers",
+      "name": "Eclipse of Feathers",
+      "element": "storm",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "eclipse_of_feathers_overlay_albedo.png",
+          "eclipse_of_feathers_overlay_normal.png",
+          "eclipse_of_feathers_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "eclipse_of_feathers_sky_ramp.png",
+        "horizon": "eclipse_of_feathers_horizon.png",
+        "sun": "eclipse_of_feathers_sun.png"
+      },
+      "arena_reskins": [
+        "eclipse_of_feathers_obstacles_albedo.png",
+        "eclipse_of_feathers_obstacles_normal.png",
+        "eclipse_of_feathers_obstacles_ormh.png",
+        "eclipse_of_feathers_ruins_albedo.png",
+        "eclipse_of_feathers_ruins_normal.png",
+        "eclipse_of_feathers_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "feather_water",
+        "metalness": 0.0,
+        "scroll_factor": 1.1,
+        "maps": [
+          "eclipse_of_feathers_water_normal_a.png",
+          "eclipse_of_feathers_water_foam.png",
+          "eclipse_of_feathers_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#657378",
+        "sun": "#6e7676",
+        "moon": "#6a7680",
+        "water_deep": "#232b31",
+        "water_shallow": "#5c6a70",
+        "water_foam": "#cfd4cd"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "abyssal_deep_shift",
+      "name": "Abyssal Deep-Shift",
+      "element": "tide",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "abyssal_deep_shift_overlay_albedo.png",
+          "abyssal_deep_shift_overlay_normal.png",
+          "abyssal_deep_shift_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "abyssal_deep_shift_sky_ramp.png",
+        "horizon": "abyssal_deep_shift_horizon.png",
+        "sun": "abyssal_deep_shift_sun.png"
+      },
+      "arena_reskins": [
+        "abyssal_deep_shift_obstacles_albedo.png",
+        "abyssal_deep_shift_obstacles_normal.png",
+        "abyssal_deep_shift_obstacles_ormh.png",
+        "abyssal_deep_shift_ruins_albedo.png",
+        "abyssal_deep_shift_ruins_normal.png",
+        "abyssal_deep_shift_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "abyssal_water",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "abyssal_deep_shift_water_normal_a.png",
+          "abyssal_deep_shift_water_foam.png",
+          "abyssal_deep_shift_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#0c1722",
+        "sun": "#8da6b3",
+        "moon": "#46545e",
+        "water_deep": "#060a12",
+        "water_shallow": "#1d2c3a",
+        "water_foam": "#7d99a8"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "hollow_echo",
+      "name": "Hollow Echo",
+      "element": "shadow",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "hollow_echo_overlay_albedo.png",
+          "hollow_echo_overlay_normal.png",
+          "hollow_echo_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "hollow_echo_sky_ramp.png",
+        "horizon": "hollow_echo_horizon.png",
+        "moon": "hollow_echo_moon.png"
+      },
+      "arena_reskins": [
+        "hollow_echo_obstacles_albedo.png",
+        "hollow_echo_obstacles_normal.png",
+        "hollow_echo_obstacles_ormh.png",
+        "hollow_echo_ruins_albedo.png",
+        "hollow_echo_ruins_normal.png",
+        "hollow_echo_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "mirror_water",
+        "metalness": 0.0,
+        "scroll_factor": 0.0,
+        "maps": [
+          "hollow_echo_water_normal_a.png",
+          "hollow_echo_water_foam.png",
+          "hollow_echo_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#565c63",
+        "sun": "#7a818a",
+        "moon": "#d2d8dd",
+        "water_deep": "#3a4046",
+        "water_shallow": "#9aa4ab",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }

@@ -133,3 +133,10 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 - Light: every biome's palette sun and ambient (all 13 biomes and the 8 dungeons that carry them) now tint the sunlight by day and the light bounced from the ground. Far-ground tints are still not applied.
 - Not yet used: the shared light-shaft and mist images (converted; the shaft and mist effects are the next sky item). Biomes without a delivered sky (forest, jungle, bloom, glacier, crystal, high) keep the procedural sky with their palette colours.
 - For Muse, not blocking: the band reads tall at 90°; the flat dark ground strip at its foot can sit above the game's own far ridges at some spots. If the band were authored with the ground strip thinner, or for a 45–60° height, it would seat better.
+
+## Sky batches 15–16: forest, jungle, bloom, glacier, high, crystal (pass 3 Dec 28) — integrated in v113
+- Same layout as batches 13–14, validated (gradients 256 × 1024, band 2048 × 512); packed and converted the same way. Every overworld biome now has a delivered sky.
+- The highlands have a sky but no surface set yet, so their sky and fog palette (and sun and ambient on the light) come from the sky manifest; the other biomes keep the surface-set palette.
+
+## Calamity texture packages, batches 17–45 (pass 3, Dec 29–30) — merged as files only in v113
+- 29 packages, merged into art/muse so they're held in main. Their game wiring (overlay surfaces, calamity skies, arena re-skins, the Calamity programme in the Landscape spec) is the calamity-programme build, which starts against The Hollow Oath's package.

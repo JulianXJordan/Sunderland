@@ -1,10 +1,26 @@
 // =============================== Merge gate: Muse's sky sets (batches 13–14, pass 3 Dec 28) ===============================
-// For the eight biomes with a delivered sky: the concept's gradient for each hour (night, dawn, day, dusk, storm) replaces the two
+// For the fourteen biomes with a delivered sky (all overworld biomes): the concept's gradient for each hour (night, dawn, day, dusk, storm) replaces the two
 // palette colours, the painted cloud sheets replace the noise clouds (the storm sheet fades in with the weather), and the horizon band
 // rings the sky with far peaks and cloud banks, lit by the hour. A calamity still grades the sky, and fog follows the delivered
 // horizon so the land meets the sky without a seam. Every biome's palette sun and ambient now tint the light. Skies cross-fade between
 // biomes; the canon world, Low graphics and underground places keep the old sky.
-const SKY_SETS = ['ash', 'autumn', 'badlands', 'blight', 'desert', 'plains', 'swamp', 'tundra'];
+const SKY_SETS = ['ash', 'autumn', 'badlands', 'blight', 'desert', 'plains', 'swamp', 'tundra', 'forest', 'jungle', 'bloom', 'glacier', 'high', 'crystal'];
+const SKY_PAL = {
+  plains: {"sky_top": "#5d6968", "sky_horizon": "#aaa597", "fog": "#9aa294", "sun": "#d9caa6", "ambient": "#2f3226", "far_a": "#565a44", "far_b": "#7d8069"},
+  desert: {"sky_top": "#4d4738", "sky_horizon": "#ab9169", "fog": "#9c825e", "sun": "#e8cc96", "ambient": "#3a2f1e", "far_a": "#6e532f", "far_b": "#b99c6e"},
+  swamp: {"sky_top": "#5b5872", "sky_horizon": "#ab96a5", "fog": "#a89bab", "sun": "#c7a3b4", "ambient": "#26232b", "far_a": "#5a5664", "far_b": "#6e6472"},
+  ash: {"sky_top": "#605d57", "sky_horizon": "#c7b6a3", "fog": "#948b80", "sun": "#e2cdb4", "ambient": "#28251f", "far_a": "#4f4a45", "far_b": "#7a7268"},
+  tundra: {"sky_top": "#415a72", "sky_horizon": "#93aec2", "fog": "#8ba3b8", "sun": "#c3d5e0", "ambient": "#2e3438", "far_a": "#4d6d88", "far_b": "#8299ad"},
+  autumn: {"sky_top": "#55504e", "sky_horizon": "#c7a794", "fog": "#c0aca6", "sun": "#d9bda7", "ambient": "#2a1210", "far_a": "#633c3b", "far_b": "#b6a4a0"},
+  badlands: {"sky_top": "#494a3f", "sky_horizon": "#a7906b", "fog": "#b6996e", "sun": "#d9c59e", "ambient": "#321b11", "far_a": "#603b26", "far_b": "#ab9168"},
+  blight: {"sky_top": "#4d7066", "sky_horizon": "#7aa493", "fog": "#93b3a2", "sun": "#9dc0ab", "ambient": "#252f29", "far_a": "#46604f", "far_b": "#83afa0"},
+  forest: {"sky_top": "#6a7268", "sky_horizon": "#7d867c", "fog": "#8b948a", "sun": "#a8ada4", "ambient": "#22281f", "far_a": "#373e37", "far_b": "#5a6d78"},
+  jungle: {"sky_top": "#446765", "sky_horizon": "#9ebb9e", "fog": "#a8c4ae", "sun": "#cfe0bc", "ambient": "#16281a", "far_a": "#587a68", "far_b": "#8ca691"},
+  bloom: {"sky_top": "#38485e", "sky_horizon": "#93a3b8", "fog": "#9aa7b4", "sun": "#c3cedd", "ambient": "#232e33", "far_a": "#4c5a72", "far_b": "#7e8b9c"},
+  glacier: {"sky_top": "#b0bacc", "sky_horizon": "#e1ddd8", "fog": "#bccfe2", "sun": "#eef0ea", "ambient": "#2e4d78", "far_a": "#6f8fb4", "far_b": "#a7b8cf"},
+  high: {"sky_top": "#61686d", "sky_horizon": "#808a93", "fog": "#969ea6", "sun": "#cdd5de", "ambient": "#2c2e26", "far_a": "#434644", "far_b": "#686f76"},
+  crystal: {"sky_top": "#45434a", "sky_horizon": "#a299a1", "fog": "#8a838d", "sun": "#d8c9c6", "ambient": "#282426", "far_a": "#68636e", "far_b": "#817c84"},
+};
 const SKYX = {
   st: {}, set: {}, cur: null, want: null, k: 0, err: '', lk: 0, hz: [0, 0, 0],
   u: { tRamp: { value: null }, tCl: { value: null }, tClS: { value: null }, tHz: { value: null }, uSet: { value: 0 }, uW: { value: null }, uStorm: { value: 0 }, uCal: { value: null }, uDay: { value: 1 }, uFlash: { value: 0 } },
@@ -73,7 +89,7 @@ function skyxTick(dt) {
     }
   }
   // the light: each biome's palette sun and ambient tint the sunlight and the light bounced from the ground
-  const P = on && !(typeof underground === 'function' && underground()) && typeof SURF_DEF !== 'undefined' ? SURF_DEF[skyxBiome() || ''] : null, pal = P && P.pal;
+  const P = on && !(typeof underground === 'function' && underground()) && typeof SURF_DEF !== 'undefined' ? SURF_DEF[skyxBiome() || ''] : null, pal = (P && P.pal) || (on && !(typeof underground === 'function' && underground()) ? SKY_PAL[skyxBiome() || ''] : null);
   SKYX.lk = clamp(SKYX.lk + (pal ? 1 : -1) * dt * 0.5, 0, 1);
   if (pal) SKYX.pal = pal;
   if (SKYX.lk > 0 && SKYX.pal && G.sun && G.sun.color && G.hemi && G.hemi.groundColor) {
@@ -86,6 +102,18 @@ function skyxTick(dt) {
 {
   const si = skyShaderInit;
   skyShaderInit = function () { si(); try { if (G.sky && G.sky.userData.shader) skyxPatch(G.sky.userData.shader); } catch (e) { SKYX.err = 'patch: ' + (e && e.message); } };
+  // biomes with a sky but no surface set (the highlands) take their sky and fog palette here, the same way p165 does for the rest
+  const sp = surfPalette, P0 = {};
+  surfPalette = function () {
+    const was = BSURF.palOn; sp();
+    if (BSURF.palOn === was || typeof BIOME_ORIG === 'undefined') return;
+    for (const bk in SKY_PAL) {
+      if (SURF_DEF[bk] || !BIOME_ORIG[bk]) continue;
+      const O = BIOME_ORIG[bk], P = SKY_PAL[bk]; if (!P0[bk]) P0[bk] = { sky: O.sky && O.sky.slice(), fog: O.fog };
+      if (BSURF.palOn) { O.sky = [P.sky_top, P.sky_horizon]; O.fog = P.fog; } else { O.sky = P0[bk].sky && P0[bk].sky.slice(); O.fog = P0[bk].fog; }
+    }
+    try { applyThemeData(typeof THEME_ID !== 'undefined' ? THEME_ID : null); } catch (e) {}
+  };
   const as = applySky;
   applySky = function () { as.apply(this, arguments); try { if (G.scene && G.scene.fog) SKYX.fog0 = G.scene.fog.color.clone(); } catch (e) {} };
   const ts = tickSky;
