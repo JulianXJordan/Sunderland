@@ -3983,6 +3983,51 @@
         "water_foam": "#e8ece4"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "brass_famine",
+      "name": "Brass Famine",
+      "element": "steel",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "brass_famine_overlay_albedo.png",
+          "brass_famine_overlay_normal.png",
+          "brass_famine_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "brass_famine_sky_ramp.png",
+        "horizon": "brass_famine_horizon.png"
+      },
+      "arena_reskins": [
+        "brass_famine_obstacles_albedo.png",
+        "brass_famine_obstacles_normal.png",
+        "brass_famine_obstacles_ormh.png",
+        "brass_famine_ruins_albedo.png",
+        "brass_famine_ruins_normal.png",
+        "brass_famine_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "machine_oil",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "brass_famine_water_normal_a.png",
+          "brass_famine_water_foam.png",
+          "brass_famine_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9c8659",
+        "sun": "#e8d9ae",
+        "moon": "#8a7a58",
+        "water_deep": "#14120e",
+        "water_shallow": "#3a3128",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
