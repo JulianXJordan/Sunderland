@@ -4210,6 +4210,52 @@
         "water_foam": "#eef4f1"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "star_fall_cataclysm",
+      "name": "Star-Fall Cataclysm",
+      "element": "radiant",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "star_fall_cataclysm_overlay_albedo.png",
+          "star_fall_cataclysm_overlay_normal.png",
+          "star_fall_cataclysm_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "star_fall_cataclysm_sky_ramp.png",
+        "horizon": "star_fall_cataclysm_horizon.png",
+        "sun": "star_fall_cataclysm_sun.png"
+      },
+      "arena_reskins": [
+        "star_fall_cataclysm_obstacles_albedo.png",
+        "star_fall_cataclysm_obstacles_normal.png",
+        "star_fall_cataclysm_obstacles_ormh.png",
+        "star_fall_cataclysm_ruins_albedo.png",
+        "star_fall_cataclysm_ruins_normal.png",
+        "star_fall_cataclysm_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "star_melt",
+        "metalness": 0.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "star_fall_cataclysm_water_normal_a.png",
+          "star_fall_cataclysm_water_foam.png",
+          "star_fall_cataclysm_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#584331",
+        "sun": "#eed49d",
+        "moon": "#7a6248",
+        "water_deep": "#6e4d1c",
+        "water_shallow": "#d9a94e",
+        "water_foam": "#efdc9e"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
