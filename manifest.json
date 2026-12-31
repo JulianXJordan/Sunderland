@@ -5135,6 +5135,111 @@
           "style": "tired run, slumped"
         }
       ]
+    },
+    "skills_victory": {
+      "library": "anim/anim_library_skills.glb",
+      "batch": "A4 skills + victory",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "All clips play once and clamp. Victory clips may end in a held pose (noted per clip); skills and the roll end at idle. victory_minotaur is a race signature: it replaces victory for Minotaur only. dodge_roll is an in-place dive-roll (ball phase airborne by design); the game supplies forward travel. skill_v2's slam hand stops ~11-13 cm short of the floor (standing deep crouch is the readable limit on this rig).",
+      "clips": [
+        {
+          "name": "victory",
+          "duration_s": 2.2,
+          "frames": 66,
+          "end_pose": "held: weapon arm skyward",
+          "hips_y_m": [
+            0.911,
+            0.951
+          ]
+        },
+        {
+          "name": "victory_v2",
+          "duration_s": 1.8,
+          "frames": 54,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.922,
+            0.939
+          ]
+        },
+        {
+          "name": "victory_v3",
+          "duration_s": 2.4,
+          "frames": 72,
+          "end_pose": "held: both arms wide-up, head back",
+          "hips_y_m": [
+            0.887,
+            0.953
+          ]
+        },
+        {
+          "name": "victory_minotaur",
+          "duration_s": 2.4,
+          "frames": 72,
+          "end_pose": "held: bellow aftermath, chest heaving",
+          "hips_y_m": [
+            0.841,
+            0.939
+          ],
+          "style": "race signature: two ground stomps + head-back bellow, wide grounded stance"
+        },
+        {
+          "name": "skill",
+          "duration_s": 1.2,
+          "frames": 36,
+          "release_fraction": 0.611,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.894,
+            0.949
+          ]
+        },
+        {
+          "name": "skill_v2",
+          "duration_s": 1.1,
+          "frames": 33,
+          "release_fraction": 0.515,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.5,
+            0.944
+          ],
+          "style": "ground slam"
+        },
+        {
+          "name": "skill_buff",
+          "duration_s": 1.4,
+          "frames": 42,
+          "release_fraction": 0.571,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.93,
+            0.939
+          ]
+        },
+        {
+          "name": "dodge_roll",
+          "duration_s": 0.7,
+          "frames": 21,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.48,
+            0.939
+          ]
+        },
+        {
+          "name": "skill_dash_cast",
+          "duration_s": 0.9,
+          "frames": 27,
+          "release_fraction": 0.37,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.804,
+            0.939
+          ]
+        }
+      ]
     }
   }
 }
