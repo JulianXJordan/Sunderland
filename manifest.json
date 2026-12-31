@@ -4119,6 +4119,51 @@
         "water_foam": "#000000"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "void_weed_inundation",
+      "name": "Void-Weed Inundation",
+      "element": "void",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "void_weed_inundation_overlay_albedo.png",
+          "void_weed_inundation_overlay_normal.png",
+          "void_weed_inundation_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "void_weed_inundation_sky_ramp.png",
+        "horizon": "void_weed_inundation_horizon.png"
+      },
+      "arena_reskins": [
+        "void_weed_inundation_obstacles_albedo.png",
+        "void_weed_inundation_obstacles_normal.png",
+        "void_weed_inundation_obstacles_ormh.png",
+        "void_weed_inundation_ruins_albedo.png",
+        "void_weed_inundation_ruins_normal.png",
+        "void_weed_inundation_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "weed_choked_nebula",
+        "metalness": 0.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "void_weed_inundation_water_normal_a.png",
+          "void_weed_inundation_water_foam.png",
+          "void_weed_inundation_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#4d4463",
+        "sun": "#8d84ad",
+        "moon": "#6a7a68",
+        "water_deep": "#1c1426",
+        "water_shallow": "#4a5c3a",
+        "water_foam": "#b9c69b"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
