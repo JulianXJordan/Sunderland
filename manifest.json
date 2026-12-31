@@ -3847,6 +3847,51 @@
         "water_foam": "#d8dec4"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "bog_of_forgotten_names",
+      "name": "Bog of Forgotten Names",
+      "element": "venom",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "bog_of_forgotten_names_overlay_albedo.png",
+          "bog_of_forgotten_names_overlay_normal.png",
+          "bog_of_forgotten_names_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "bog_of_forgotten_names_sky_ramp.png",
+        "horizon": "bog_of_forgotten_names_horizon.png"
+      },
+      "arena_reskins": [
+        "bog_of_forgotten_names_obstacles_albedo.png",
+        "bog_of_forgotten_names_obstacles_normal.png",
+        "bog_of_forgotten_names_obstacles_ormh.png",
+        "bog_of_forgotten_names_ruins_albedo.png",
+        "bog_of_forgotten_names_ruins_normal.png",
+        "bog_of_forgotten_names_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "bog_water",
+        "metalness": 0.0,
+        "scroll_factor": 0.15,
+        "maps": [
+          "bog_of_forgotten_names_water_normal_a.png",
+          "bog_of_forgotten_names_water_foam.png",
+          "bog_of_forgotten_names_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9a8c66",
+        "sun": "#ded2ac",
+        "moon": "#83806c",
+        "water_deep": "#2c2113",
+        "water_shallow": "#6b5636",
+        "water_foam": "#a68d5f"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
