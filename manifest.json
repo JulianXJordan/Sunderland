@@ -4348,6 +4348,52 @@
         "water_foam": "#4a1218"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "clockwork_famine",
+      "name": "Clockwork Famine",
+      "element": "storm",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "clockwork_famine_overlay_albedo.png",
+          "clockwork_famine_overlay_normal.png",
+          "clockwork_famine_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "clockwork_famine_sky_ramp.png",
+        "horizon": "clockwork_famine_horizon.png",
+        "sun": "clockwork_famine_sun.png"
+      },
+      "arena_reskins": [
+        "clockwork_famine_obstacles_albedo.png",
+        "clockwork_famine_obstacles_normal.png",
+        "clockwork_famine_obstacles_ormh.png",
+        "clockwork_famine_ruins_albedo.png",
+        "clockwork_famine_ruins_normal.png",
+        "clockwork_famine_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "storm_mercury",
+        "metalness": 0.0,
+        "scroll_factor": 1.3,
+        "maps": [
+          "clockwork_famine_water_normal_a.png",
+          "clockwork_famine_water_foam.png",
+          "clockwork_famine_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#6c614a",
+        "sun": "#746b5a",
+        "moon": "#6f6a5e",
+        "water_deep": "#2c3033",
+        "water_shallow": "#7d858a",
+        "water_foam": "#dde2e2"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
