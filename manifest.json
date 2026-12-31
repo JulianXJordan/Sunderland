@@ -4028,6 +4028,51 @@
         "water_foam": "#000000"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "rust_rot_epiphany",
+      "name": "Rust-Rot Epiphany",
+      "element": "steel",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "rust_rot_epiphany_overlay_albedo.png",
+          "rust_rot_epiphany_overlay_normal.png",
+          "rust_rot_epiphany_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "rust_rot_epiphany_sky_ramp.png",
+        "horizon": "rust_rot_epiphany_horizon.png"
+      },
+      "arena_reskins": [
+        "rust_rot_epiphany_obstacles_albedo.png",
+        "rust_rot_epiphany_obstacles_normal.png",
+        "rust_rot_epiphany_obstacles_ormh.png",
+        "rust_rot_epiphany_ruins_albedo.png",
+        "rust_rot_epiphany_ruins_normal.png",
+        "rust_rot_epiphany_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "rust_slurry",
+        "metalness": 0.0,
+        "scroll_factor": 0.4,
+        "maps": [
+          "rust_rot_epiphany_water_normal_a.png",
+          "rust_rot_epiphany_water_foam.png",
+          "rust_rot_epiphany_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#a97c46",
+        "sun": "#e6b47c",
+        "moon": "#8a6a4c",
+        "water_deep": "#3d2415",
+        "water_shallow": "#9c5a24",
+        "water_foam": "#c07a38"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
