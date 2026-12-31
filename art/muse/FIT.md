@@ -140,3 +140,9 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 
 ## Calamity texture packages, batches 17–45 (pass 3, Dec 29–30) — merged as files only in v113
 - 29 packages, merged into art/muse so they're held in main. Their game wiring (overlay surfaces, calamity skies, arena re-skins, the Calamity programme in the Landscape spec) is the calamity-programme build, which starts against The Hollow Oath's package.
+
+## Animation batch A1 — shared 19-bone clip library + Human M proof body (e58a5f7, Muse pass 3, Dec 30) — integrated in v114
+- Validated: seven clips (idle 4.0 s, idle2 3.0 s, idle_v2 4.0 s, walk 1.0 s, run 0.73 s, hit 0.4 s, death 1.4 s), rotations on all 19 contract bones plus hips position; hips stay in place (x 0, z −0.007 throughout), only height moves; the proof body's skeleton matches the library exactly.
+- Finding: the race bodies' rest poses differ from Human M by up to 22–48° on some bones (Minotaur forearm, Fey spine, Kobold hand), so raw clips would twist them. Handled game-side: each clip is baked once per body kind, carrying each bone's turn in world space from the library rest onto that body's rest; hips height is scaled to the body. Checked across all 32 bodies in the browser: every bone's world turn matches the library within 3° (resampling). No delivery change needed; the shared library stays the route.
+- Game side (p168_anim.js): townsfolk and companions outside fights play idle (or idle_v2, kept per character), an occasional idle2, walk and run, blended by speed, 0.25 s blend in and out; fights, attacks, the dead, Low graphics and the canon world keep the procedural pose. About 0.7–1.6 ms a frame for the bodies in view on the test machine.
+- Not yet used: hit and death (fights stay procedural until the attack and cast batches arrive).
