@@ -4579,5 +4579,88 @@
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
-  ]
+  ],
+  "animations": {
+    "library": "anim/anim_library_pilot.glb",
+    "proof_body": "anim/human_m_clips_proof.glb",
+    "batch": "A1 pilot",
+    "approval_date": "2026-12-30",
+    "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+    "rig": "shared 19-bone race rig; tracks are rotations on all 19 bones plus hips height (Y) only; hips X/Z have zero variation about the delivered rest offset (X 0.0, Z -0.006744 m) \u2014 flagged for Claude: zero means zero variation, not zeroed values",
+    "clips": [
+      {
+        "name": "idle",
+        "loop": "loop",
+        "duration_s": 4.0,
+        "frames": 120,
+        "hips_y_m": [
+          0.935,
+          0.943
+        ]
+      },
+      {
+        "name": "idle2",
+        "loop": "once",
+        "duration_s": 3.0,
+        "frames": 90,
+        "hips_y_m": [
+          0.938,
+          0.943
+        ]
+      },
+      {
+        "name": "idle_v2",
+        "loop": "loop",
+        "duration_s": 4.0,
+        "frames": 120,
+        "hips_y_m": [
+          0.935,
+          0.943
+        ]
+      },
+      {
+        "name": "walk",
+        "loop": "loop",
+        "duration_s": 1.0,
+        "frames": 30,
+        "hips_y_m": [
+          0.901,
+          0.937
+        ]
+      },
+      {
+        "name": "run",
+        "loop": "loop",
+        "duration_s": 0.733,
+        "frames": 22,
+        "hips_y_m": [
+          0.875,
+          0.942
+        ]
+      },
+      {
+        "name": "hit",
+        "loop": "once",
+        "duration_s": 0.4,
+        "frames": 12,
+        "hips_y_m": [
+          0.917,
+          0.939
+        ],
+        "note": "reaction peaks at 0.16 s (40%)"
+      },
+      {
+        "name": "death",
+        "loop": "once",
+        "duration_s": 1.4,
+        "frames": 42,
+        "hips_y_m": [
+          0.139,
+          0.939
+        ],
+        "note": "settles prone by ~1.15 s, holds still to end; no root travel"
+      }
+    ],
+    "note": "Proof body is the delivered Human M (staging human/human_m.glb) with the same 7 clips embedded; rest pose verified identical to the delivered body (max rotation delta 0.04 deg). Claude validates the proof body against the library on receipt."
+  }
 }
