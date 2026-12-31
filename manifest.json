@@ -4302,6 +4302,52 @@
         "water_foam": "#ecdcb0"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "eclipse_of_veins",
+      "name": "Eclipse of Veins",
+      "element": "blood",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "eclipse_of_veins_overlay_albedo.png",
+          "eclipse_of_veins_overlay_normal.png",
+          "eclipse_of_veins_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "eclipse_of_veins_sky_ramp.png",
+        "horizon": "eclipse_of_veins_horizon.png",
+        "sun": "eclipse_of_veins_sun.png"
+      },
+      "arena_reskins": [
+        "eclipse_of_veins_obstacles_albedo.png",
+        "eclipse_of_veins_obstacles_normal.png",
+        "eclipse_of_veins_obstacles_ormh.png",
+        "eclipse_of_veins_ruins_albedo.png",
+        "eclipse_of_veins_ruins_normal.png",
+        "eclipse_of_veins_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "dark_blood",
+        "metalness": 0.0,
+        "scroll_factor": 0.3,
+        "maps": [
+          "eclipse_of_veins_water_normal_a.png",
+          "eclipse_of_veins_water_foam.png",
+          "eclipse_of_veins_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#400b11",
+        "sun": "#b63423",
+        "moon": "#401016",
+        "water_deep": "#26060a",
+        "water_shallow": "#5c1216",
+        "water_foam": "#4a1218"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
