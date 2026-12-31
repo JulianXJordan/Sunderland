@@ -4440,6 +4440,52 @@
         "water_foam": "#e6ecec"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "eclipse_of_feathers",
+      "name": "Eclipse of Feathers",
+      "element": "storm",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "eclipse_of_feathers_overlay_albedo.png",
+          "eclipse_of_feathers_overlay_normal.png",
+          "eclipse_of_feathers_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "eclipse_of_feathers_sky_ramp.png",
+        "horizon": "eclipse_of_feathers_horizon.png",
+        "sun": "eclipse_of_feathers_sun.png"
+      },
+      "arena_reskins": [
+        "eclipse_of_feathers_obstacles_albedo.png",
+        "eclipse_of_feathers_obstacles_normal.png",
+        "eclipse_of_feathers_obstacles_ormh.png",
+        "eclipse_of_feathers_ruins_albedo.png",
+        "eclipse_of_feathers_ruins_normal.png",
+        "eclipse_of_feathers_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "feather_water",
+        "metalness": 0.0,
+        "scroll_factor": 1.1,
+        "maps": [
+          "eclipse_of_feathers_water_normal_a.png",
+          "eclipse_of_feathers_water_foam.png",
+          "eclipse_of_feathers_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#657378",
+        "sun": "#6e7676",
+        "moon": "#6a7680",
+        "water_deep": "#232b31",
+        "water_shallow": "#5c6a70",
+        "water_foam": "#cfd4cd"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
