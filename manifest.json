@@ -4840,6 +4840,301 @@
           ]
         }
       ]
+    },
+    "variants": {
+      "library": "anim/anim_library_variants.glb",
+      "batch": "A2 variants \u2014 idles/walks/runs to 10 each",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "All clips loop. Sources: CMU Motion Capture Database (free for all uses incl. commercial products; not resalable as data \u2014 these are retargeted game clips, the permitted use), authored, or parametric variants of a named base. idle_v6 is a wary raised-hands idle, NOT arms-crossed (the rig cannot reach a chest cross without elbow interpenetration). Stride speeds are estimates; clips are in place.",
+      "clips": [
+        {
+          "name": "idle_v3",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.933,
+            0.933
+          ],
+          "source": "authored",
+          "style": "alert guard, slow head scan"
+        },
+        {
+          "name": "idle_v4",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.927,
+            0.927
+          ],
+          "source": "authored",
+          "style": "relaxed slouch"
+        },
+        {
+          "name": "idle_v5",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.926,
+            0.933
+          ],
+          "source": "authored",
+          "style": "tired sway, mid-loop nod-off dip"
+        },
+        {
+          "name": "idle_v6",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.937,
+            0.937
+          ],
+          "source": "authored",
+          "style": "wary raised hands, loosely fisted"
+        },
+        {
+          "name": "idle_v7",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.936,
+            0.942
+          ],
+          "source": "authored",
+          "style": "hand-on-weapon readiness"
+        },
+        {
+          "name": "idle_v8",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.934,
+            0.938
+          ],
+          "source": "authored",
+          "style": "nervous fidget, glances and toe tap"
+        },
+        {
+          "name": "idle_v9",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.943,
+            0.943
+          ],
+          "source": "authored",
+          "style": "proud, chest out, chin up"
+        },
+        {
+          "name": "idle_v10",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.922,
+            0.928
+          ],
+          "source": "authored",
+          "style": "weary head-bow"
+        },
+        {
+          "name": "walk_v2",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.885,
+            0.937
+          ],
+          "source": "CMU 104_19 mocap",
+          "style": "casual walk"
+        },
+        {
+          "name": "walk_v3",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.895,
+            0.947
+          ],
+          "source": "CMU 91_19 mocap",
+          "style": "formal march"
+        },
+        {
+          "name": "walk_v4",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.852,
+            0.886
+          ],
+          "source": "parametric ex CMU 104_19",
+          "style": "sneak, crouched"
+        },
+        {
+          "name": "walk_v5",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.85,
+            0.939
+          ],
+          "source": "CMU 91_33 mocap",
+          "style": "macho swagger"
+        },
+        {
+          "name": "walk_v6",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.917,
+            0.942
+          ],
+          "source": "CMU 91_14 mocap + posture fix",
+          "style": "tired trudge"
+        },
+        {
+          "name": "walk_v7",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.878,
+            0.946
+          ],
+          "source": "CMU 91_24 mocap",
+          "style": "limp, asymmetric"
+        },
+        {
+          "name": "walk_v8",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.915,
+            0.937
+          ],
+          "source": "CMU 91_21 mocap",
+          "style": "hunched achey shuffle"
+        },
+        {
+          "name": "walk_v9",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.845,
+            0.935
+          ],
+          "source": "CMU 08_07 mocap, tamed",
+          "style": "theatrical strut"
+        },
+        {
+          "name": "walk_v10",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.923,
+            0.948
+          ],
+          "source": "parametric ex CMU 91_14",
+          "style": "cautious, head scanning"
+        },
+        {
+          "name": "run_v2",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.849,
+            0.947
+          ],
+          "source": "CMU 16_35 mocap",
+          "style": "relaxed jog"
+        },
+        {
+          "name": "run_v3",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.869,
+            0.926
+          ],
+          "source": "CMU 16_55 mocap",
+          "style": "sprint"
+        },
+        {
+          "name": "run_v4",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.862,
+            0.934
+          ],
+          "source": "CMU 09_01 mocap + charge posture",
+          "style": "determined charge"
+        },
+        {
+          "name": "run_v5",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.845,
+            0.94
+          ],
+          "source": "CMU 35_17 mocap",
+          "style": "strong upright run"
+        },
+        {
+          "name": "run_v6",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.865,
+            0.95
+          ],
+          "source": "CMU 09_05 mocap",
+          "style": "powerful wide-swing run"
+        },
+        {
+          "name": "run_v7",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.853,
+            0.94
+          ],
+          "source": "CMU 35_20 mocap",
+          "style": "compact quick run"
+        },
+        {
+          "name": "run_v8",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.832,
+            0.951
+          ],
+          "source": "CMU 02_03 mocap",
+          "style": "loose relaxed run"
+        },
+        {
+          "name": "run_v9",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.873,
+            0.93
+          ],
+          "source": "parametric ex CMU 16_55",
+          "style": "panic flee, flail and glances"
+        },
+        {
+          "name": "run_v10",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.837,
+            0.935
+          ],
+          "source": "parametric ex CMU 16_35",
+          "style": "tired run, slumped"
+        }
+      ]
     }
   }
 }
