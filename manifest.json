@@ -4394,6 +4394,52 @@
         "water_foam": "#dde2e2"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "sonic_shatter",
+      "name": "Sonic Shatter",
+      "element": "storm",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "sonic_shatter_overlay_albedo.png",
+          "sonic_shatter_overlay_normal.png",
+          "sonic_shatter_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "sonic_shatter_sky_ramp.png",
+        "horizon": "sonic_shatter_horizon.png",
+        "sun": "sonic_shatter_sun.png"
+      },
+      "arena_reskins": [
+        "sonic_shatter_obstacles_albedo.png",
+        "sonic_shatter_obstacles_normal.png",
+        "sonic_shatter_obstacles_ormh.png",
+        "sonic_shatter_ruins_albedo.png",
+        "sonic_shatter_ruins_normal.png",
+        "sonic_shatter_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "shattered_water",
+        "metalness": 0.0,
+        "scroll_factor": 1.5,
+        "maps": [
+          "sonic_shatter_water_normal_a.png",
+          "sonic_shatter_water_foam.png",
+          "sonic_shatter_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9cb2c0",
+        "sun": "#d1dce1",
+        "moon": "#6f7f8c",
+        "water_deep": "#2e3d46",
+        "water_shallow": "#8ba0ab",
+        "water_foam": "#e6ecec"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
