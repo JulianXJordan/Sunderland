@@ -298,7 +298,7 @@ function updateFollowers(dt) {
     f.t += dt;
     f.m.g.position.set(f.x, Math.max(heightAt(f.x, f.z), WL - 0.5), f.z);
     f.m.g.rotation.y = f.yaw;
-    animateModel(f.m, f.t, clamp(sp / dt / 6, 0, 1.3), dt);
+    animateModel(f.m, f.t, d > 0.3 ? clamp(sp / dt / 6, 0, 1.3) : 0, dt); // at the post: true zero, so the idle takes over
   });
 }
 

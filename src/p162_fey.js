@@ -35,15 +35,19 @@ function feyFlapMat(mt, M) {
     return r;
   };
 }
+// feet off the ground and a slow bob between wingbeats; the clip driver (p168) calls this too
+function feyLift(m) {
+  try {
+    const S = m._rc; if (!S || !S.inst || !feyKind(S.kind)) return;
+    const gs = m.g.scale.y || 1, t = G.time || 0, ph = ((S.h >>> 3) % 97) * 0.13;
+    S.inst.root.position.y += (FEY.hover + Math.sin(t * 2.1 + ph) * FEY.bob) / gs;
+  } catch (e) {}
+}
 {
   const rd = rcDrive;
   rcDrive = function (m) {
     const r = rd.apply(this, arguments);
-    try {
-      const S = m._rc; if (!S || !S.inst || !feyKind(S.kind)) return r;
-      const gs = m.g.scale.y || 1, t = G.time || 0, ph = ((S.h >>> 3) % 97) * 0.13;
-      S.inst.root.position.y += (FEY.hover + Math.sin(t * 2.1 + ph) * FEY.bob) / gs; // feet off the ground, a slow bob between wingbeats
-    } catch (e) {}
+    feyLift(m);
     return r;
   };
 }

@@ -4661,6 +4661,709 @@
         "note": "settles prone by ~1.15 s, holds still to end; no root travel"
       }
     ],
-    "note": "Proof body is the delivered Human M (staging human/human_m.glb) with the same 7 clips embedded; rest pose verified identical to the delivered body (max rotation delta 0.04 deg). Claude validates the proof body against the library on receipt."
+    "note": "Proof body is the delivered Human M (staging human/human_m.glb) with the same 7 clips embedded; rest pose verified identical to the delivered body (max rotation delta 0.04 deg). Claude validates the proof body against the library on receipt.",
+    "attacks": {
+      "library": "anim/anim_library_attacks.glb",
+      "batch": "A3 attacks (pulled forward Dec 31, 2026)",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "Strike/release fractions measured on the shipped file (peak angular velocity of the weapon arm chain). Multi-peak clips: attack_dagger fraction is the first slash (second at 0.600); attack_fists_v2 fraction is the uppercut (lead hook at 0.350, left hand). All clips start and end at the idle pose; rotations on all 19 bones + hips height only; hips X/Z zero variation about the delivered rest offset.",
+      "clips": [
+        {
+          "name": "attack_sword",
+          "duration_s": 0.7,
+          "frames": 21,
+          "strike_fraction": 0.476,
+          "hips_y_m": [
+            0.903,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_sword_v2",
+          "duration_s": 0.7,
+          "frames": 21,
+          "strike_fraction": 0.476,
+          "hips_y_m": [
+            0.905,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_sword_heavy",
+          "duration_s": 1.1,
+          "frames": 33,
+          "strike_fraction": 0.515,
+          "hips_y_m": [
+            0.861,
+            0.947
+          ]
+        },
+        {
+          "name": "attack_axe",
+          "duration_s": 0.767,
+          "frames": 23,
+          "strike_fraction": 0.478,
+          "hips_y_m": [
+            0.892,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_axe_heavy",
+          "duration_s": 1.1,
+          "frames": 33,
+          "strike_fraction": 0.515,
+          "hips_y_m": [
+            0.849,
+            0.947
+          ]
+        },
+        {
+          "name": "attack_hammer",
+          "duration_s": 0.8,
+          "frames": 24,
+          "strike_fraction": 0.458,
+          "hips_y_m": [
+            0.899,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_hammer_heavy",
+          "duration_s": 1.167,
+          "frames": 35,
+          "strike_fraction": 0.514,
+          "hips_y_m": [
+            0.837,
+            0.95
+          ]
+        },
+        {
+          "name": "attack_dagger",
+          "duration_s": 0.5,
+          "frames": 15,
+          "strike_fraction": 0.333,
+          "hips_y_m": [
+            0.905,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_dagger_v2",
+          "duration_s": 0.567,
+          "frames": 17,
+          "strike_fraction": 0.471,
+          "hips_y_m": [
+            0.878,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_fists",
+          "duration_s": 0.6,
+          "frames": 18,
+          "strike_fraction": 0.5,
+          "hips_y_m": [
+            0.911,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_fists_v2",
+          "duration_s": 0.667,
+          "frames": 20,
+          "strike_fraction": 0.65,
+          "hips_y_m": [
+            0.886,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_fists_heavy",
+          "duration_s": 0.967,
+          "frames": 29,
+          "strike_fraction": 0.517,
+          "hips_y_m": [
+            0.892,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_bow",
+          "duration_s": 0.9,
+          "frames": 27,
+          "release_fraction": 0.556,
+          "hips_y_m": [
+            0.931,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_staff",
+          "duration_s": 0.767,
+          "frames": 23,
+          "strike_fraction": 0.478,
+          "hips_y_m": [
+            0.901,
+            0.939
+          ]
+        },
+        {
+          "name": "cast_staff",
+          "duration_s": 1.0,
+          "frames": 30,
+          "release_fraction": 0.567,
+          "hips_y_m": [
+            0.907,
+            0.939
+          ]
+        },
+        {
+          "name": "attack_flask",
+          "duration_s": 0.6,
+          "frames": 18,
+          "release_fraction": 0.5,
+          "hips_y_m": [
+            0.907,
+            0.939
+          ]
+        },
+        {
+          "name": "cast_flask",
+          "duration_s": 1.0,
+          "frames": 30,
+          "release_fraction": 0.567,
+          "hips_y_m": [
+            0.913,
+            0.939
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "library": "anim/anim_library_variants.glb",
+      "batch": "A2 variants \u2014 idles/walks/runs to 10 each",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "All clips loop. Sources: CMU Motion Capture Database (free for all uses incl. commercial products; not resalable as data \u2014 these are retargeted game clips, the permitted use), authored, or parametric variants of a named base. idle_v6 is a wary raised-hands idle, NOT arms-crossed (the rig cannot reach a chest cross without elbow interpenetration). Stride speeds are estimates; clips are in place.",
+      "clips": [
+        {
+          "name": "idle_v3",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.933,
+            0.933
+          ],
+          "source": "authored",
+          "style": "alert guard, slow head scan"
+        },
+        {
+          "name": "idle_v4",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.927,
+            0.927
+          ],
+          "source": "authored",
+          "style": "relaxed slouch"
+        },
+        {
+          "name": "idle_v5",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.926,
+            0.933
+          ],
+          "source": "authored",
+          "style": "tired sway, mid-loop nod-off dip"
+        },
+        {
+          "name": "idle_v6",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.937,
+            0.937
+          ],
+          "source": "authored",
+          "style": "wary raised hands, loosely fisted"
+        },
+        {
+          "name": "idle_v7",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.936,
+            0.942
+          ],
+          "source": "authored",
+          "style": "hand-on-weapon readiness"
+        },
+        {
+          "name": "idle_v8",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.934,
+            0.938
+          ],
+          "source": "authored",
+          "style": "nervous fidget, glances and toe tap"
+        },
+        {
+          "name": "idle_v9",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.943,
+            0.943
+          ],
+          "source": "authored",
+          "style": "proud, chest out, chin up"
+        },
+        {
+          "name": "idle_v10",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.922,
+            0.928
+          ],
+          "source": "authored",
+          "style": "weary head-bow"
+        },
+        {
+          "name": "walk_v2",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.885,
+            0.937
+          ],
+          "source": "CMU 104_19 mocap",
+          "style": "casual walk"
+        },
+        {
+          "name": "walk_v3",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.895,
+            0.947
+          ],
+          "source": "CMU 91_19 mocap",
+          "style": "formal march"
+        },
+        {
+          "name": "walk_v4",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.852,
+            0.886
+          ],
+          "source": "parametric ex CMU 104_19",
+          "style": "sneak, crouched"
+        },
+        {
+          "name": "walk_v5",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.85,
+            0.939
+          ],
+          "source": "CMU 91_33 mocap",
+          "style": "macho swagger"
+        },
+        {
+          "name": "walk_v6",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.917,
+            0.942
+          ],
+          "source": "CMU 91_14 mocap + posture fix",
+          "style": "tired trudge"
+        },
+        {
+          "name": "walk_v7",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.878,
+            0.946
+          ],
+          "source": "CMU 91_24 mocap",
+          "style": "limp, asymmetric"
+        },
+        {
+          "name": "walk_v8",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.915,
+            0.937
+          ],
+          "source": "CMU 91_21 mocap",
+          "style": "hunched achey shuffle"
+        },
+        {
+          "name": "walk_v9",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.845,
+            0.935
+          ],
+          "source": "CMU 08_07 mocap, tamed",
+          "style": "theatrical strut"
+        },
+        {
+          "name": "walk_v10",
+          "duration_s": 1.0,
+          "frames": 31,
+          "hips_y_m": [
+            0.923,
+            0.948
+          ],
+          "source": "parametric ex CMU 91_14",
+          "style": "cautious, head scanning"
+        },
+        {
+          "name": "run_v2",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.849,
+            0.947
+          ],
+          "source": "CMU 16_35 mocap",
+          "style": "relaxed jog"
+        },
+        {
+          "name": "run_v3",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.869,
+            0.926
+          ],
+          "source": "CMU 16_55 mocap",
+          "style": "sprint"
+        },
+        {
+          "name": "run_v4",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.862,
+            0.934
+          ],
+          "source": "CMU 09_01 mocap + charge posture",
+          "style": "determined charge"
+        },
+        {
+          "name": "run_v5",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.845,
+            0.94
+          ],
+          "source": "CMU 35_17 mocap",
+          "style": "strong upright run"
+        },
+        {
+          "name": "run_v6",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.865,
+            0.95
+          ],
+          "source": "CMU 09_05 mocap",
+          "style": "powerful wide-swing run"
+        },
+        {
+          "name": "run_v7",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.853,
+            0.94
+          ],
+          "source": "CMU 35_20 mocap",
+          "style": "compact quick run"
+        },
+        {
+          "name": "run_v8",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.832,
+            0.951
+          ],
+          "source": "CMU 02_03 mocap",
+          "style": "loose relaxed run"
+        },
+        {
+          "name": "run_v9",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.873,
+            0.93
+          ],
+          "source": "parametric ex CMU 16_55",
+          "style": "panic flee, flail and glances"
+        },
+        {
+          "name": "run_v10",
+          "duration_s": 0.7,
+          "frames": 22,
+          "hips_y_m": [
+            0.837,
+            0.935
+          ],
+          "source": "parametric ex CMU 16_35",
+          "style": "tired run, slumped"
+        }
+      ]
+    },
+    "skills_victory": {
+      "library": "anim/anim_library_skills.glb",
+      "batch": "A4 skills + victory",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "All clips play once and clamp. Victory clips may end in a held pose (noted per clip); skills and the roll end at idle. victory_minotaur is a race signature: it replaces victory for Minotaur only. dodge_roll is an in-place dive-roll (ball phase airborne by design); the game supplies forward travel. skill_v2's slam hand stops ~11-13 cm short of the floor (standing deep crouch is the readable limit on this rig).",
+      "clips": [
+        {
+          "name": "victory",
+          "duration_s": 2.2,
+          "frames": 66,
+          "end_pose": "held: weapon arm skyward",
+          "hips_y_m": [
+            0.911,
+            0.951
+          ]
+        },
+        {
+          "name": "victory_v2",
+          "duration_s": 1.8,
+          "frames": 54,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.922,
+            0.939
+          ]
+        },
+        {
+          "name": "victory_v3",
+          "duration_s": 2.4,
+          "frames": 72,
+          "end_pose": "held: both arms wide-up, head back",
+          "hips_y_m": [
+            0.887,
+            0.953
+          ]
+        },
+        {
+          "name": "victory_minotaur",
+          "duration_s": 2.4,
+          "frames": 72,
+          "end_pose": "held: bellow aftermath, chest heaving",
+          "hips_y_m": [
+            0.841,
+            0.939
+          ],
+          "style": "race signature: two ground stomps + head-back bellow, wide grounded stance"
+        },
+        {
+          "name": "skill",
+          "duration_s": 1.2,
+          "frames": 36,
+          "release_fraction": 0.611,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.894,
+            0.949
+          ]
+        },
+        {
+          "name": "skill_v2",
+          "duration_s": 1.1,
+          "frames": 33,
+          "release_fraction": 0.515,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.5,
+            0.944
+          ],
+          "style": "ground slam"
+        },
+        {
+          "name": "skill_buff",
+          "duration_s": 1.4,
+          "frames": 42,
+          "release_fraction": 0.571,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.93,
+            0.939
+          ]
+        },
+        {
+          "name": "dodge_roll",
+          "duration_s": 0.7,
+          "frames": 21,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.48,
+            0.939
+          ]
+        },
+        {
+          "name": "skill_dash_cast",
+          "duration_s": 0.9,
+          "frames": 27,
+          "release_fraction": 0.37,
+          "end_pose": "idle",
+          "hips_y_m": [
+            0.804,
+            0.939
+          ]
+        }
+      ]
+    },
+    "climbing": {
+      "library": "anim/anim_library_climbing.glb",
+      "batch": "A5 climbing",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "Arena climbing only. All four clips share one canonical hang pose: ledge_hang passes through it at its midpoint, mantle starts from it (0.056 deg max delta), and climb_up/climb_down share an identical frame-0 hold so the cycles can swap mid-climb without a pop. Mantle ends exactly at the base idle pose. Grip placement is probe-verified FK; exact hand-to-hold contact is the game's placement.",
+      "clips": [
+        {
+          "name": "climb_up",
+          "loop": "loop",
+          "duration_s": 1.2,
+          "frames": 36,
+          "hips_y_m": [
+            0.818,
+            0.877
+          ]
+        },
+        {
+          "name": "climb_down",
+          "loop": "loop",
+          "duration_s": 1.2,
+          "frames": 36,
+          "hips_y_m": [
+            0.788,
+            0.853
+          ]
+        },
+        {
+          "name": "ledge_hang",
+          "loop": "loop",
+          "duration_s": 3.0,
+          "frames": 90,
+          "hips_y_m": [
+            0.769,
+            0.781
+          ]
+        },
+        {
+          "name": "mantle",
+          "loop": "once",
+          "duration_s": 1.0,
+          "frames": 30,
+          "hips_y_m": [
+            0.779,
+            0.951
+          ]
+        }
+      ]
+    },
+    "hitdeath": {
+      "library": "anim/anim_library_hitdeath.glb",
+      "batch": "A6 hit/death expansion + knockdown/getup",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "knockdown's end pose and getup's start pose are the same prone pose (0.0 deg delta) \u2014 chain them for the spell-knockdown/ragdoll-lite path. Deaths are perfectly still for their final 0.3 s. Known weakness: death_v2/death_v3 have a transient foot sweep below floor level for 2-4 mid-fall frames (worst -0.22 m); all held poses sit clean on the floor.",
+      "clips": [
+        {
+          "name": "hit_v2",
+          "loop": "once",
+          "duration_s": 0.567,
+          "frames": 17,
+          "hips_y_m": [
+            0.905,
+            0.939
+          ],
+          "style": "heavy stagger hit, peak at 0.353"
+        },
+        {
+          "name": "hit_v3",
+          "loop": "once",
+          "duration_s": 0.5,
+          "frames": 15,
+          "hips_y_m": [
+            0.909,
+            0.939
+          ],
+          "style": "spell arc hit \u2014 full back-arch, arms flung overhead"
+        },
+        {
+          "name": "knockdown",
+          "loop": "once",
+          "duration_s": 1.0,
+          "frames": 30,
+          "hips_y_m": [
+            0.189,
+            0.984
+          ],
+          "end_pose": "prone (shared with getup start)"
+        },
+        {
+          "name": "getup",
+          "loop": "once",
+          "duration_s": 0.9,
+          "frames": 27,
+          "hips_y_m": [
+            0.189,
+            0.939
+          ],
+          "end_pose": "idle"
+        },
+        {
+          "name": "death_v2",
+          "loop": "once",
+          "duration_s": 1.4,
+          "frames": 42,
+          "hips_y_m": [
+            0.144,
+            0.939
+          ],
+          "end_pose": "face-down, held from 1.10 s"
+        },
+        {
+          "name": "death_v3",
+          "loop": "once",
+          "duration_s": 1.5,
+          "frames": 45,
+          "hips_y_m": [
+            0.204,
+            0.939
+          ],
+          "end_pose": "right side, held from 1.20 s"
+        }
+      ]
+    }
   }
 }

@@ -16,4 +16,15 @@ G.gfx = 0; chk(!X.anUse(m), 'Low graphics keeps the procedural pose'); G.gfx = 2
 G.canonWorld = true; chk(!X.anUse(m), 'the canon world keeps it'); G.canonWorld = false;
 chk(!X.anUse({ hp: 10 }), 'a body without a race model is never clip-driven');
 X.AN.st = 3; chk(!X.anUse(m), 'a failed library falls back to the procedural pose');
+// variant picks: each character keeps its own, slide-prone walks are never picked, a race signature wins
+X.AN.st = 2; const names = ['idle', 'idle_v2', 'idle_v3', 'walk', 'walk_v2', 'walk_v3', 'walk_v4', 'run', 'run_v2', 'idle_v2_duergar'];
+const saved = X.AN.clips; X.AN.clips = {}; for (const n of names) X.AN.clips[n] = { name: n };
+const picks = new Set(), walks = new Set();
+for (let h = 1; h < 400; h++) { const S = { h: h * 7919 }; picks.add(X.anPick('idle', S, 'i', 'human')); walks.add(X.anPick('walk', S, 'w', 'human')); }
+chk(picks.size >= 3, 'characters spread over the idle variants (' + [...picks].join(',') + ')');
+chk(!walks.has('walk_v2') && !walks.has('walk_v4') && walks.has('walk') && walks.has('walk_v3'), 'the two slide-prone walks are never picked (' + [...walks].join(',') + ')');
+let sig = 0, tot = 0; for (let h = 1; h < 200; h++) { const p2 = X.anPick('idle', { h: h * 7919 }, 'i', 'duergar'); tot++; if (p2 === 'idle_v2_duergar') sig++; if (p2 === 'idle_v2') sig = -999; }
+chk(sig > 0, 'a Duergar who draws idle_v2 gets the Duergar signature instead');
+const a1 = X.anPick('walk', { h: 12345 }, 'w', 'human'), a2 = X.anPick('walk', { h: 12345 }, 'w', 'human'); chk(a1 === a2, 'the same character always draws the same clip');
+X.AN.clips = saved;
 console.log('test120: ' + ok + ' checks');
