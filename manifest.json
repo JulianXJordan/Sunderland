@@ -3757,6 +3757,51 @@
         "water_foam": "#7a7668"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "whispering_blight",
+      "name": "Whispering Blight",
+      "element": "venom",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "whispering_blight_overlay_albedo.png",
+          "whispering_blight_overlay_normal.png",
+          "whispering_blight_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "whispering_blight_sky_ramp.png",
+        "horizon": "whispering_blight_horizon.png"
+      },
+      "arena_reskins": [
+        "whispering_blight_obstacles_albedo.png",
+        "whispering_blight_obstacles_normal.png",
+        "whispering_blight_obstacles_ormh.png",
+        "whispering_blight_ruins_albedo.png",
+        "whispering_blight_ruins_normal.png",
+        "whispering_blight_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "spore_soup",
+        "metalness": 0.0,
+        "scroll_factor": 0.4,
+        "maps": [
+          "whispering_blight_water_normal_a.png",
+          "whispering_blight_water_foam.png",
+          "whispering_blight_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#9fa66e",
+        "sun": "#e3e8bb",
+        "moon": "#7d855c",
+        "water_deep": "#26331c",
+        "water_shallow": "#7a8f4a",
+        "water_foam": "#ccd27e"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
