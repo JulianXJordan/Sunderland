@@ -3574,6 +3574,52 @@
         "water_foam": "#d9a49c"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "drowned_tide",
+      "name": "Drowned Tide",
+      "element": "tide",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "drowned_tide_overlay_albedo.png",
+          "drowned_tide_overlay_normal.png",
+          "drowned_tide_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "drowned_tide_sky_ramp.png",
+        "horizon": "drowned_tide_horizon.png",
+        "moon": "drowned_tide_moon.png"
+      },
+      "arena_reskins": [
+        "drowned_tide_obstacles_albedo.png",
+        "drowned_tide_obstacles_normal.png",
+        "drowned_tide_obstacles_ormh.png",
+        "drowned_tide_ruins_albedo.png",
+        "drowned_tide_ruins_normal.png",
+        "drowned_tide_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "the_surge",
+        "metalness": 0.0,
+        "scroll_factor": 1.0,
+        "maps": [
+          "drowned_tide_water_normal_a.png",
+          "drowned_tide_water_foam.png",
+          "drowned_tide_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#7ea28f",
+        "sun": "#b8ccbf",
+        "moon": "#a8bcb0",
+        "water_deep": "#14333a",
+        "water_shallow": "#4d7a72",
+        "water_foam": "#d8e2da"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
