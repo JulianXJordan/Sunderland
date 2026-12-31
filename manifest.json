@@ -3712,6 +3712,51 @@
         "water_foam": "#d8c9a4"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "somber_quake",
+      "name": "Somber Quake",
+      "element": "earth",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "somber_quake_overlay_albedo.png",
+          "somber_quake_overlay_normal.png",
+          "somber_quake_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "somber_quake_sky_ramp.png",
+        "horizon": "somber_quake_horizon.png"
+      },
+      "arena_reskins": [
+        "somber_quake_obstacles_albedo.png",
+        "somber_quake_obstacles_normal.png",
+        "somber_quake_obstacles_ormh.png",
+        "somber_quake_ruins_albedo.png",
+        "somber_quake_ruins_normal.png",
+        "somber_quake_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "black_tears",
+        "metalness": 0.0,
+        "scroll_factor": 0.15,
+        "maps": [
+          "somber_quake_water_normal_a.png",
+          "somber_quake_water_foam.png",
+          "somber_quake_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#948d78",
+        "sun": "#b0a88f",
+        "moon": "#8f8f86",
+        "water_deep": "#0e0e10",
+        "water_shallow": "#33322e",
+        "water_foam": "#7a7668"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
