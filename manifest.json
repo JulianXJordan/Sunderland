@@ -5289,6 +5289,81 @@
           ]
         }
       ]
+    },
+    "hitdeath": {
+      "library": "anim/anim_library_hitdeath.glb",
+      "batch": "A6 hit/death expansion + knockdown/getup",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "knockdown's end pose and getup's start pose are the same prone pose (0.0 deg delta) \u2014 chain them for the spell-knockdown/ragdoll-lite path. Deaths are perfectly still for their final 0.3 s. Known weakness: death_v2/death_v3 have a transient foot sweep below floor level for 2-4 mid-fall frames (worst -0.22 m); all held poses sit clean on the floor.",
+      "clips": [
+        {
+          "name": "hit_v2",
+          "loop": "once",
+          "duration_s": 0.567,
+          "frames": 17,
+          "hips_y_m": [
+            0.905,
+            0.939
+          ],
+          "style": "heavy stagger hit, peak at 0.353"
+        },
+        {
+          "name": "hit_v3",
+          "loop": "once",
+          "duration_s": 0.5,
+          "frames": 15,
+          "hips_y_m": [
+            0.909,
+            0.939
+          ],
+          "style": "spell arc hit \u2014 full back-arch, arms flung overhead"
+        },
+        {
+          "name": "knockdown",
+          "loop": "once",
+          "duration_s": 1.0,
+          "frames": 30,
+          "hips_y_m": [
+            0.189,
+            0.984
+          ],
+          "end_pose": "prone (shared with getup start)"
+        },
+        {
+          "name": "getup",
+          "loop": "once",
+          "duration_s": 0.9,
+          "frames": 27,
+          "hips_y_m": [
+            0.189,
+            0.939
+          ],
+          "end_pose": "idle"
+        },
+        {
+          "name": "death_v2",
+          "loop": "once",
+          "duration_s": 1.4,
+          "frames": 42,
+          "hips_y_m": [
+            0.144,
+            0.939
+          ],
+          "end_pose": "face-down, held from 1.10 s"
+        },
+        {
+          "name": "death_v3",
+          "loop": "once",
+          "duration_s": 1.5,
+          "frames": 45,
+          "hips_y_m": [
+            0.204,
+            0.939
+          ],
+          "end_pose": "right side, held from 1.20 s"
+        }
+      ]
     }
   }
 }
