@@ -5240,6 +5240,55 @@
           ]
         }
       ]
+    },
+    "climbing": {
+      "library": "anim/anim_library_climbing.glb",
+      "batch": "A5 climbing",
+      "approval_date": "2026-12-31",
+      "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
+      "note": "Arena climbing only. All four clips share one canonical hang pose: ledge_hang passes through it at its midpoint, mantle starts from it (0.056 deg max delta), and climb_up/climb_down share an identical frame-0 hold so the cycles can swap mid-climb without a pop. Mantle ends exactly at the base idle pose. Grip placement is probe-verified FK; exact hand-to-hold contact is the game's placement.",
+      "clips": [
+        {
+          "name": "climb_up",
+          "loop": "loop",
+          "duration_s": 1.2,
+          "frames": 36,
+          "hips_y_m": [
+            0.818,
+            0.877
+          ]
+        },
+        {
+          "name": "climb_down",
+          "loop": "loop",
+          "duration_s": 1.2,
+          "frames": 36,
+          "hips_y_m": [
+            0.788,
+            0.853
+          ]
+        },
+        {
+          "name": "ledge_hang",
+          "loop": "loop",
+          "duration_s": 3.0,
+          "frames": 90,
+          "hips_y_m": [
+            0.769,
+            0.781
+          ]
+        },
+        {
+          "name": "mantle",
+          "loop": "once",
+          "duration_s": 1.0,
+          "frames": 30,
+          "hips_y_m": [
+            0.779,
+            0.951
+          ]
+        }
+      ]
     }
   }
 }
