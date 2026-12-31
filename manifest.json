@@ -3802,6 +3802,51 @@
         "water_foam": "#ccd27e"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "parasitic_bloom",
+      "name": "Parasitic Bloom",
+      "element": "venom",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "parasitic_bloom_overlay_albedo.png",
+          "parasitic_bloom_overlay_normal.png",
+          "parasitic_bloom_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "parasitic_bloom_sky_ramp.png",
+        "horizon": "parasitic_bloom_horizon.png"
+      },
+      "arena_reskins": [
+        "parasitic_bloom_obstacles_albedo.png",
+        "parasitic_bloom_obstacles_normal.png",
+        "parasitic_bloom_obstacles_ormh.png",
+        "parasitic_bloom_ruins_albedo.png",
+        "parasitic_bloom_ruins_normal.png",
+        "parasitic_bloom_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "spore_milk",
+        "metalness": 0.0,
+        "scroll_factor": 0.35,
+        "maps": [
+          "parasitic_bloom_water_normal_a.png",
+          "parasitic_bloom_water_foam.png",
+          "parasitic_bloom_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#a7b198",
+        "sun": "#eef2dc",
+        "moon": "#8f9a84",
+        "water_deep": "#44503a",
+        "water_shallow": "#b9c4a4",
+        "water_foam": "#d8dec4"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
