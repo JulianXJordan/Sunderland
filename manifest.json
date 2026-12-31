@@ -4073,6 +4073,52 @@
         "water_foam": "#c07a38"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "star_sundering",
+      "name": "Star-Sundering",
+      "element": "void",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "star_sundering_overlay_albedo.png",
+          "star_sundering_overlay_normal.png",
+          "star_sundering_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "star_sundering_sky_ramp.png",
+        "horizon": "star_sundering_horizon.png",
+        "sun": "star_sundering_sun.png"
+      },
+      "arena_reskins": [
+        "star_sundering_obstacles_albedo.png",
+        "star_sundering_obstacles_normal.png",
+        "star_sundering_obstacles_ormh.png",
+        "star_sundering_ruins_albedo.png",
+        "star_sundering_ruins_normal.png",
+        "star_sundering_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "liquid_night",
+        "metalness": 0.0,
+        "scroll_factor": 0.1,
+        "maps": [
+          "star_sundering_water_normal_a.png",
+          "star_sundering_water_foam.png",
+          "star_sundering_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#1d1730",
+        "sun": "#ebe5f9",
+        "moon": "#55506e",
+        "water_deep": "#0b0d18",
+        "water_shallow": "#232a44",
+        "water_foam": "#000000"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
