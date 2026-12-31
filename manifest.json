@@ -3938,6 +3938,51 @@
         "water_foam": "#f08c30"
       },
       "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
+    },
+    {
+      "calamity": "sunken_pyre",
+      "name": "Sunken Pyre",
+      "element": "fire",
+      "approval_date": "2026-12-30",
+      "overlay": {
+        "tile_m": 4,
+        "maps": [
+          "sunken_pyre_overlay_albedo.png",
+          "sunken_pyre_overlay_normal.png",
+          "sunken_pyre_overlay_ormh.png"
+        ]
+      },
+      "sky": {
+        "ramp": "sunken_pyre_sky_ramp.png",
+        "horizon": "sunken_pyre_horizon.png"
+      },
+      "arena_reskins": [
+        "sunken_pyre_obstacles_albedo.png",
+        "sunken_pyre_obstacles_normal.png",
+        "sunken_pyre_obstacles_ormh.png",
+        "sunken_pyre_ruins_albedo.png",
+        "sunken_pyre_ruins_normal.png",
+        "sunken_pyre_ruins_ormh.png"
+      ],
+      "water": {
+        "state": "the_boil",
+        "metalness": 0.0,
+        "scroll_factor": 1.5,
+        "maps": [
+          "sunken_pyre_water_normal_a.png",
+          "sunken_pyre_water_foam.png",
+          "sunken_pyre_water_caustics.png"
+        ]
+      },
+      "palette": {
+        "fog": "#93aca0",
+        "sun": "#eef2e4",
+        "moon": "#6f8378",
+        "water_deep": "#12282a",
+        "water_shallow": "#8fae9f",
+        "water_foam": "#e8ece4"
+      },
+      "note": "Approved by Muse at pass 3 under Julian's Dec 28 texture rule"
     }
   ]
 }
