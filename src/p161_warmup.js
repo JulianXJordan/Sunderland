@@ -87,7 +87,7 @@ function gpuWarm(why) {
       const L = WARM.log, w = WARM.last;
       const txt = L.length ? L.slice(-5).map((h) => h.at + ' — ' + h.s + 's (' + h.st + ', ' + h.foes + ' foes' + (h.np ? ', ' + h.np + ' new shaders' : '') + ', game ' + h.work + ' ms, ' + h.calls + ' draws, ' + h.vfx + ' fx)').join('<br>') : 'None this session.';
       const row = document.createElement('div'); row.className = 'rw'; row.style.cssText = 'display:block;font-size:12px;opacity:.75;line-height:1.5';
-      row.innerHTML = '<span>Stalls</span><div>' + txt + (w ? '<br>Last fight warm-up: ' + w.np + ' shaders in ' + w.ms + ' ms' : '') + '</div>';
+      const B = window.SUNDER_BUILD; row.innerHTML = (B ? '<span>Build</span><div>' + B.git + ' · source ' + B.src + ' · ' + B.at + '</div>' : '') + '<span>Stalls</span><div>' + txt + (w ? '<br>Last fight warm-up: ' + w.np + ' shaders in ' + w.ms + ' ms' : '') + '</div>';
       done.parentNode.parentNode.insertBefore(row, done.parentNode);
     } catch (e) {}
   };

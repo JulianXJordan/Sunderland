@@ -7,10 +7,10 @@ function stanceFor(seed, role) { const l = ROLE_STANCE[role] || STANCES; return 
 function stanceHands(m, st, t) {
   const H = m.hand, sx = H.sxR;
   switch (st) {
-    case 'crossed': return [[-sx * 0.15, 1.25, -0.3], [sx * 0.15, 1.19, -0.27]];
+    case 'crossed': return [[-sx * 0.15, 1.08, -0.2], [sx * 0.15, 1.04, -0.18]]; // folded, not reaching (audit Dec 31)
     case 'hips': return [[sx * 0.82, 0.98, 0.03], [-sx * 0.82, 0.98, 0.03]];
     case 'back': return [[sx * 0.15, 0.98, 0.3], [-sx * 0.15, 0.98, 0.3]];
-    case 'clasp': return [[0.05, 1.02, -0.3], [-0.05, 1.02, -0.3]];
+    case 'clasp': return [[0.05, 0.94, -0.2], [-0.05, 0.94, -0.2]];
     case 'chin': return [[0.04, 1.86 + Math.sin(t * 0.7) * 0.01, -0.24], [sx * 0.32, 1.24, -0.28]];
     case 'wave': { const c = (t % 9) / 2.4; if (c < 1) { const up = Math.sin(Math.min(1, c * 4) * Math.PI / 2) * (c > 0.85 ? (1 - c) / 0.15 : 1); return [[lerp(sx + 0.1, sx + 0.2 + Math.sin(t * 11) * 0.16, up), lerp(0.92, 2.25, up), lerp(-0.06, -0.18, up)], null]; } return null; }
     case 'shopping': return [[sx * 0.55, 1.12, -0.3], null]; // a basket held in front
@@ -110,12 +110,18 @@ function tickWalkers(b, dt, P) {
   buildTown = function (t) { const b = bt(t); try { addWalkers(b); } catch (e) {} return b; };
   const ue = updateExplore;
   updateExplore = function (dt) {
+    // standing townsfolk are animated first, before the cutscene gate, so during a film they still enter the race-body
+    // candidacy (a body attaches only to a model animated that frame); in a cut, the camera stands in for the hero
+    const P = G.P, cut = !!G.cut, at = cut && G.camera ? G.camera.getWorldPosition(new THREE.Vector3()) : P.pos;
+    if (!G.sail) for (const [, b] of TOWNS) {
+      const near = Math.min(Math.hypot(P.pos.x - b.t.x, P.pos.z - b.t.z), Math.hypot(at.x - b.t.x, at.z - b.t.z)); if (near > (b.city ? 170 : 110)) continue;
+      if (b.riseT !== undefined && b.riseT < 2.4) continue;
+      for (const q of b.npcs) { if (q.gone || !q.mesh || Math.min(Math.hypot(P.pos.x - q.x, P.pos.z - q.z), Math.hypot(at.x - q.x, at.z - q.z)) > (cut ? 90 : 55)) continue; try { animateModel(q.mesh, G.time + (q.ph || 0), 0, dt); } catch (e) {} }
+    }
     ue(dt); if (G.cut || G.sail) return;
-    const P = G.P;
     for (const [, b] of TOWNS) {
       const d = Math.hypot(P.pos.x - b.t.x, P.pos.z - b.t.z); if (d > (b.city ? 170 : 110)) continue;
       if (b.riseT !== undefined && b.riseT < 2.4) continue;
-      for (const q of b.npcs) { if (q.gone || !q.mesh || Math.hypot(P.pos.x - q.x, P.pos.z - q.z) > 55) continue; try { animateModel(q.mesh, G.time + (q.ph || 0), 0, dt); } catch (e) {} }
       if (b.walkers) tickWalkers(b, dt, P);
     }
   };

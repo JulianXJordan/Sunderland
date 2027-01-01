@@ -258,7 +258,7 @@ function rcDrive(m) {
   };
   const solve = (s, gm, T) => {
     const Sr = Pp['uarm' + s] || (fk('uarm' + s), Pp['uarm' + s]);
-    const d = T.clone().sub(Sr), dl0 = d.length() || 1e-4, u = d.multiplyScalar(1 / dl0), dl = Math.min(Math.max(dl0, Math.abs(a - b) + 0.02), (a + b) * 0.995);
+    const d = T.clone().sub(Sr), dl0 = d.length() || 1e-4, u = d.multiplyScalar(1 / dl0), dl = Math.min(Math.max(dl0, Math.abs(a - b) + 0.02), (a + b) * (m.atk > 0 || m.fol > 0 || G.inArena ? 0.995 : 0.85)); // out of a fight an arm never locks straight
     const pole = gm.Eg.clone().sub(gm.Sg); pole.addScaledVector(u, -pole.dot(u));
     if (pole.lengthSq() < 1e-8) { pole.set(s === 'L' ? -1 : 1, -0.5, 0.3); pole.addScaledVector(u, -pole.dot(u)); }
     pole.normalize();

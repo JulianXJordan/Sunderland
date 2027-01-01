@@ -342,7 +342,7 @@ function updateViewmodel(dt) {
   else if (w.kind === 'melee' || P.bashT > 0) { rx = -sw * 1.2; rz = 0.2 - s * 0.9 * (P.swing > 0 ? 1 : 0); px -= sw * 0.3; pz -= sw * 0.12; }
   else { pz += sw * 0.2; rx = sw * 0.3; py += sw * 0.04; }
   if (G.vmW && G.vmW.userData && G.vmW.userData.setPull) G.vmW.userData.setPull(P.swing > 0 ? Math.min(0.55, s * 1.3) * (s < 0.75 ? 1 : 0) : 0.0);
-  if (wtype(P.ch) === 'fists') py += 0.12; // a monk's fists sit in view at rest
+  if (wtype(P.ch) === 'fists') { if (P.guard) { py = -0.18; rz = 0.35; } else { py += 0.24; pz += 0.08; } } // a monk's fists held up in view (audit follow-up)
   const bob = Math.sin(G.time * 9) * 0.012 * P.mv;
   if (G.vmOrbs) G.vmOrbs.forEach((o, i) => { const a = G.time * 2.2 + i * 1.6; o.position.set(Math.cos(a) * 0.2, -0.05 + Math.sin(a * 1.3) * 0.12, -0.12 + Math.sin(a) * 0.2); });
   const k = Math.min(1, dt * 18);
