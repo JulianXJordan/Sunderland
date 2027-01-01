@@ -163,3 +163,8 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 - A3–A6 live in game as assets/anim/{attacks,hitdeath,skills,climbing}.glb.json. Fighters swing on the A3 clips, with each clip's strike/release fraction placed on the game's hit moment; hit flinch, death/knockdown (death, death_v2, death_v3), climb_up + mantle on arena faces.
 - Creator follow-up: skin tone now a ratio tint on reworked bodies (default tone = authored look, townsfolk unchanged); RC bodies no longer frustum-culled (Portrait keeps the torso).
 - For Muse: on dragonborn_m the chest 'skin' piece also carries the sash/belt, so a non-default tone tints the sash too (visible at sk=1 red). The head/arms/tail skin sits in 'hide' (17,762 verts vs skin 3,923); the game tints 'hide' with the tone only where hide outweighs skin, so horn/hoof hide (minotaur) stays authored.
+
+## Jan 1 — v120 (Claude): Walker's v119 finding
+- Reproduced: a companion downed mid-swing before her grip for that weapon was taken ran the swing procedurally, so the clips were off when she fell, and the fall branch never ran (mixer frozen standing).
+- Fixed: a fallen body is always driven on the clips (outside the swing gate); the swing state is cleared on the fall. Revivable falls play `knockdown`, real deaths a death variant; a revive plays `getup` from the prone pose, on the clips to the end. A grip taken by one body of a kind now serves every body of that kind.
+- Probe (tools/playtest/down_probe.js), Walker's case: knockdown head 2.3 → 0.4–0.5 m within 0.5 s, held; get-up back to standing height in ~0.9 s.

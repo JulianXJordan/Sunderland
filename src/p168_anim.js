@@ -8,7 +8,7 @@
 // patch, against 26–71% for the other walks): left out of assignment until revised
 const AN_SKIP = new Set(['walk_v2', 'walk_v4']);
 const AN_STRIKE = {"attack_sword": 0.476, "attack_sword_v2": 0.476, "attack_sword_heavy": 0.515, "attack_axe": 0.478, "attack_axe_heavy": 0.515, "attack_hammer": 0.458, "attack_hammer_heavy": 0.514, "attack_dagger": 0.333, "attack_dagger_v2": 0.471, "attack_fists": 0.5, "attack_fists_v2": 0.65, "attack_fists_heavy": 0.517, "attack_bow": 0.556, "attack_staff": 0.478, "cast_staff": 0.567, "attack_flask": 0.5, "cast_flask": 0.567, "skill": 0.611, "skill_v2": 0.515, "skill_buff": 0.571, "skill_dash_cast": 0.37};
-const AN = { frame: 0, st: 0, err: '', urls: ['assets/anim/library.glb.json', 'assets/anim/variants.glb.json', 'assets/anim/attacks.glb.json', 'assets/anim/hitdeath.glb.json', 'assets/anim/skills.glb.json', 'assets/anim/climbing.glb.json'], src: null, clips: {}, baked: {}, spd: {}, n: 0, ms: 0 };
+const AN = { gq: {}, frame: 0, st: 0, err: '', urls: ['assets/anim/library.glb.json', 'assets/anim/variants.glb.json', 'assets/anim/attacks.glb.json', 'assets/anim/hitdeath.glb.json', 'assets/anim/skills.glb.json', 'assets/anim/climbing.glb.json'], src: null, clips: {}, baked: {}, spd: {}, n: 0, ms: 0 };
 function anOn() { return !G.canonWorld && (G.gfx === undefined || G.gfx >= 1) && typeof THREE.AnimationMixer === 'function'; }
 function anLoad() {
   if (AN.st || typeof RC === 'undefined' || RC.st !== 'ready' || typeof fetch !== 'function') return;
@@ -111,7 +111,7 @@ function anMixer(I, kind, S) {
   const mixer = new THREE.AnimationMixer(I.model), act = {};
   for (const k in pick) { if (!pick[k]) continue; const c = anBake(kind, pick[k]); if (!c) return null; const a = mixer.clipAction(c); a.setEffectiveWeight(0); a.play(); act[k] = a; }
   if (act.idle2) { act.idle2.setLoop(THREE.LoopOnce, 1); act.idle2.clampWhenFinished = true; act.idle2.timeScale = 0; }
-  I.an = { kind, mixer, act, pick, w: {}, extra: [], gq: {}, atkN: null, hitT: 9, hitN: null, dieT: -1, dieN: null, lastF: -1, clT: 0, wasCl: 0, mtT: -1, i2: 5 + ((S.h >>> 4) % 9), i2T: -1, k: 0, from: null, ph: ((S.h >>> 12) % 100) / 100, spd: 0, lp: null,
+  I.an = { kind, mixer, act, pick, w: {}, extra: [], gq: {}, atkN: null, hitT: 9, hitN: null, dieT: -1, dieN: null, guT: -1, lastF: -1, clT: 0, wasCl: 0, mtT: -1, i2: 5 + ((S.h >>> 4) % 9), i2T: -1, k: 0, from: null, ph: ((S.h >>> 12) % 100) / 100, spd: 0, lp: null,
     nW: anSpeed(pick.walk), nR: anSpeed(pick.run), hipY: (AN.baked[kind]._T || {}).hips ? AN.baked[kind]._T.hips.wp.y : 1, srcHipY: AN.src.hips.wp.y };
   for (const k in act) act[k].time = I.an.ph * act[k].getClip().duration; // townsfolk don't breathe in step
   return I.an;
@@ -138,14 +138,18 @@ function anAct(Z, kind, name, once) {
   const a = Z.mixer.clipAction(c); a.setEffectiveWeight(0); a.play(); a.timeScale = 0; if (once) { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
   Z.act[name] = a; Z.extra.push(name); return a;
 }
+// the weapon's grip against the hand for this body (or any body of its kind), once taken at idle
+function anGrip(Z, kind, wt) { return !!(Z && ((Z.gq && Z.gq[wt]) || AN.gq[kind + '|' + wt])); }
 function anUse(m) {
   if (AN.st !== 2 || !anOn() || !m || !m._rc) return false;
   if (typeof CPV !== 'undefined' && CPV.m === m) return false; // the creation preview keeps its posed stance
+  if (m._anEnt && (m._anEnt.dead || m._anEnt.down)) return true; // the fall always plays on the clips
+  if (m._rc.inst && m._rc.inst.an && m._rc.inst.an.guT >= 0) return true; // and so does standing back up
   // a swing goes on the clips only when there is a clip for it and, if a weapon is shown, its grip has been taken from the idle
   if (m.s0 > 1e-3 && (m.atk > 0 || m.fol > 0)) {
     const nm = anAtkClip(m), Z = m._rc.inst && m._rc.inst.an;
     if (!nm || !Z || !Z.on) return false;
-    if (m.parts && m.parts.wp && m.parts.wp.visible !== false && !(Z.gq && Z.gq[m.wtype || 'fists'])) return false;
+    if (m.parts && m.parts.wp && m.parts.wp.visible !== false && !anGrip(Z, m._rc.kind, m.wtype || 'fists')) return false;
   }
   return true;
 }
@@ -172,13 +176,18 @@ function anDrive(m, dt) {
   const i2 = anW(Z, 'i2', Z.i2T >= 0 ? 1 : 0, dt, 4), wS = anW(Z, 'still', still, dt, 7), wWk = anW(Z, 'walk', walk, dt, 7), wRn = anW(Z, 'run', run, dt, 7);
   // combat layers over the locomotion: death (or down), then the swing, then a hit reaction; weights always add to one
   const E = m._anEnt, dying = !!(E && (E.dead || E.down));
-  if (dying) { if (Z.dieT < 0) { Z.dieT = 0; const D = ['death', 'death_v2', 'death_v3'].filter((n) => AN.clips[n]); Z.dieN = D[(S.h >>> 5) % D.length]; } else Z.dieT += dt; }
-  else if (Z.dieT >= 0) Z.dieT = -1;
-  const dW = anW(Z, 'die', dying ? 1 : 0, dt, dying ? 18 : 4);
+  // Going down: a revivable fall (an ally or the hero down) takes the knockdown; a real death takes one of the death clips.
+  // Standing back up after a revive plays the get-up, which starts from the knockdown's prone pose.
+  if (dying) {
+    if (Z.dieT < 0) { Z.dieT = 0; Z.guT = -1; const D = ['death', 'death_v2', 'death_v3'].filter((n) => AN.clips[n]); Z.dieN = !E.dead && AN.clips.knockdown ? 'knockdown' : D[(S.h >>> 5) % D.length]; }
+    else Z.dieT += dt;
+  } else if (Z.dieT >= 0) { Z.guT = AN.clips.getup && Z.dieN === 'knockdown' ? 0 : -1; Z.dieT = -1; if (Z.guT === 0) Z.w.die = 0; }
+  if (Z.guT >= 0) { Z.guT += dt; if (Z.guT > AN.clips.getup.duration) Z.guT = -1; }
+  const dW = anW(Z, 'die', dying ? 1 : 0, dt, dying ? 18 : 4), gW = anW(Z, 'gu', Z.guT >= 0 ? 1 : 0, dt, Z.guT >= 0 ? 60 : 8) * (1 - dW);
   let aW = 0;
   const swing = !dying && m.s0 > 1e-3 && (m.atk > 0 || m.fol > 0 || m.s0 > 0.02) ? anAtkClip(m) : null;
   if (swing) Z.atkN = swing;
-  aW = anW(Z, 'atk', swing ? 1 : 0, dt, 16) * (1 - dW);
+  aW = anW(Z, 'atk', swing ? 1 : 0, dt, 16) * (1 - dW) * (1 - gW);
   Z.hitT += dt; if (m._anHit) { m._anHit = 0; if (Z.hitT > 0.15) { Z.hitT = 0; Z.hitN = (Z.hitN === 'hit' && AN.clips.hit_v2) ? 'hit_v2' : 'hit'; } }
   const hA = Z.hitN && AN.clips[Z.hitN] ? anAct(Z, S.kind, Z.hitN, true) : null, hd = hA ? hA.getClip().duration : 0.4;
   const hW = hA && Z.hitT < hd ? 0.75 * (1 - Z.hitT / hd) * (1 - dW) * (1 - aW * 0.5) : 0; // a hit flinches over a swing at half strength
@@ -187,7 +196,7 @@ function anDrive(m, dt) {
   if (cl) { Z.clT = (Z.clT || 0) + dt; Z.wasCl = 1; } else if (Z.wasCl) { Z.wasCl = 0; if (!dying && AN.clips.mantle) Z.mtT = 0; }
   if (Z.mtT !== undefined && Z.mtT >= 0) { Z.mtT += dt; if (Z.mtT > AN.clips.mantle.duration) Z.mtT = -1; }
   const cW = anW(Z, 'clb', cl ? 1 : 0, dt, 12) * (1 - dW), mW = anW(Z, 'mnt', Z.mtT >= 0 ? 1 : 0, dt, 12) * (1 - dW) * (1 - cW);
-  const lw = (1 - dW) * (1 - aW) * (1 - hW) * (1 - cW) * (1 - mW);
+  const lw = (1 - dW) * (1 - gW) * (1 - aW) * (1 - hW) * (1 - cW) * (1 - mW);
   for (const nm of Z.extra) Z.act[nm].setEffectiveWeight(0);
   act.idle.setEffectiveWeight(wS * (1 - i2) * lw); if (act.idle2) { act.idle2.setEffectiveWeight(wS * i2 * lw); act.idle2.time = Math.max(0, Z.i2T); }
   act.walk.setEffectiveWeight(wWk * lw); act.run.setEffectiveWeight(wRn * lw);
@@ -196,6 +205,7 @@ function anDrive(m, dt) {
   if (cW > 0.001) { const A = anAct(Z, S.kind, 'climb_up', false); if (A) { const d = A.getClip().duration; A.time = (Z.clT || 0) % d; A.setEffectiveWeight(cW); } }
   if (mW > 0.001) { const A = anAct(Z, S.kind, 'mantle', true); if (A) { A.time = Math.min(Math.max(0, Z.mtT), A.getClip().duration); A.setEffectiveWeight(mW); } }
   if (dW > 0.001 && Z.dieN) { const A = anAct(Z, S.kind, Z.dieN, true); if (A) { A.time = Math.min(Math.max(0, Z.dieT), A.getClip().duration); A.setEffectiveWeight(dW); } }
+  if (gW > 0.001) { const A = anAct(Z, S.kind, 'getup', true); if (A) { A.time = Math.min(Z.guT >= 0 ? Z.guT : A.getClip().duration, A.getClip().duration); A.setEffectiveWeight(gW); } }
   if (dying && E && E.down && E.kind === 'ally') m.g.rotation.z = 0; // the death clip lays them down; the game's sideways tip would double it
   act.walk.timeScale = clamp(v / nW, 0.45, 1.6); act.run.timeScale = clamp(v / nR, 0.6, 4.5); // play rate = actual speed ÷ the clip's own speed, so planted feet stay planted
   Z.legK = legK; Z.ts = [act.walk.timeScale, act.run.timeScale];
@@ -215,7 +225,8 @@ function anDrive(m, dt) {
     if (el && hb) {
       m.g.updateMatrixWorld(true);
       const palm = hb.localToWorld(new THREE.Vector3(0, 0.075, 0)), qh = hb.getWorldQuaternion(new THREE.Quaternion());
-      if (!Z.gq[wt] && wS > 0.9 && aW < 0.01 && hW < 0.01 && dW < 0.01 && !(m.s0 > 1e-3) && Z.k >= 1) Z.gq[wt] = qh.clone().invert().multiply(P.wp.getWorldQuaternion(new THREE.Quaternion()));
+      if (!Z.gq[wt] && AN.gq[S.kind + '|' + wt]) Z.gq[wt] = AN.gq[S.kind + '|' + wt]; // a grip one body of this kind took serves them all
+      if (!Z.gq[wt] && wS > 0.9 && aW < 0.01 && hW < 0.01 && dW < 0.01 && !(m.s0 > 1e-3) && Z.k >= 1) Z.gq[wt] = AN.gq[S.kind + '|' + wt] = qh.clone().invert().multiply(P.wp.getWorldQuaternion(new THREE.Quaternion()));
       if (Z.gq[wt]) {
         const pq = P.wp.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
         P.wp.quaternion.copy(pq.multiply(qh.multiply(Z.gq[wt])));
@@ -249,8 +260,10 @@ function anDrive(m, dt) {
     se(e, dt);
     const m = e && e.m; if (!m || !m._rc) return; m._anEnt = e;
     if (!(e.dead || e.down)) return;
-    const Z = m._rc.inst && m._rc.inst.an; if (!Z || !Z.on) return;
-    if (Z.lastF !== AN.frame) try { animateModel(m, G.time, 0, dt); } catch (x) {} // keep the body (and its race model) animated through the fall
+    m.atk = 0; m.fol = 0; m.s0 = 0; // a fallen fighter is not mid-swing (the AI stops clearing it when they drop)
+    if (!m._rc.inst) return; // no realistic body attached: the procedural tip stands, as before
+    const Z = m._rc.inst.an;
+    if (!Z || Z.lastF !== AN.frame) try { animateModel(m, G.time, 0, dt); } catch (x) {} // drive the fall even though the game stops animating the fallen (Walker, v119)
     if (e.dead && Z.dieN && Z.dieT >= 0 && AN.clips[Z.dieN] && Z.dieT < AN.clips[Z.dieN].duration + 0.6) e.fade = Math.max(e.fade || 0, 0.5 + dt); // the corpse settles before it fades
   };
   const tsk = tickSky;

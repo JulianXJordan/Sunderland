@@ -19,4 +19,12 @@ delete X.AN.clips.attack_dagger; delete X.AN.clips.attack_dagger_v2;
 chk(pick('dagger', 'melee') === null, 'a missing clip keeps the swing procedural');
 for (const n of ['attack_sword', 'attack_dagger', 'attack_fists_v2', 'attack_bow']) { const s = X.AN_STRIKE[n]; chk(Math.abs(X.anAtkU(0.38, s) - s) < 1e-9, n + ': the hit moment is the strike frame (' + s + ')'); }
 chk(X.anAtkU(0, 0.5) === 0 && Math.abs(X.anAtkU(1, 0.5) - 1) < 1e-9 && X.anAtkU(0.19, 0.476) < 0.476 && X.anAtkU(0.7, 0.476) > 0.476, 'wind before the strike, follow-through after, ending on the clip\'s idle');
+// Walker v119: a fighter that falls mid-swing (grip not yet taken, so the swing was procedural) still plays the fall
+X.AN.st = 2; G.gfx = 2; G.canonWorld = false; if (typeof X.THREE.AnimationMixer !== 'function') X.THREE.AnimationMixer = function () {};
+const fm = { _rc: { kind: 'human_m', inst: { an: { on: false, gq: {} } } }, parts: { wp: { visible: true } }, wtype: 'sword', akind: 'melee', s0: 0.2, atk: 0.5, combo: 0 };
+X.AN.clips.attack_sword = { duration: 1 };
+chk(!X.anUse(fm), 'mid-swing with no grip: procedural');
+fm._anEnt = { down: true }; chk(X.anUse(fm), 'the same fighter, fallen: on the clips');
+fm._anEnt = { dead: true }; chk(X.anUse(fm), 'and dead');
+fm._anEnt = null; fm._rc.inst.an.on = true; X.AN.gq['human_m|sword'] = {}; chk(X.anGrip(fm._rc.inst.an, 'human_m', 'sword') && X.anUse(fm), 'a grip taken by another body of the kind serves this one');
 console.log('test122: ' + ok + ' checks');
