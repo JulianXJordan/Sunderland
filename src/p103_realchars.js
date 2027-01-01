@@ -120,7 +120,7 @@ function rcAddSets(m) {
       const nm = rcPiece(o); if (!S.wish.has(nm)) { o.visible = false; continue; }
       // bind to the body instance's own bones (same rig, same rest pose): the set then follows every pose of the body
       const sk = new THREE.Skeleton(o.skeleton.bones.map((b) => I.by[b.name.replace(/[^A-Za-z]/g, '')] || b), o.skeleton.boneInverses);
-      o.bind(sk, o.bindMatrix); o.castShadow = true; o.frustumCulled = true;
+      o.bind(sk, o.bindMatrix); o.castShadow = true; o.frustumCulled = false; // skinned to the posed body: see rcMake
       if (nm === 'cape') o.material = rcTintMat(o.material, [0.78, 0.76, 0.72], S.capeC, 'cape');
       else if (S.gilt) o.material = rcTintMat(o.material, [1, 1, 1], S.gilt > 1 ? '#d8b070' : '#c4c6cc', 'gilt' + S.gilt);   // banneret warm steel, paragon gilt
     }
@@ -132,6 +132,13 @@ function rcAddSets(m) {
 }
 const RC_TROUSERS = ['#3e2e22', '#4a3626', '#36291f', '#45382a', '#3a3026', '#4c3a2a'];
 const RC_MATS = new Map();
+// the race's default skin tone for a body kind (dragonborn_m → dragonborn), or null
+const RC_HIDESKIN = {};
+function rcHideSkin(kind, root) {
+  if (RC_HIDESKIN[kind] === undefined) { const n = { skin: 0, hide: 0 }; root.traverse((q) => { if (q.isMesh) { const k = rcPiece(q); if (k in n) n[k] += q.geometry.attributes.position.count; } }); RC_HIDESKIN[kind] = n.hide > n.skin; }
+  return RC_HIDESKIN[kind];
+}
+function rcRaceSkin(kind) { const r = typeof RACE_BY_ID !== 'undefined' && RACE_BY_ID[String(kind).replace(/_[mf]$/, '')]; return (r && r.skin) || null; }
 function rcTintMat(mt, base, hex, key, mul, lum) {
   if (!hex) return mt;
   const k = mt.uuid + '|' + key + '|' + hex; let m = RC_MATS.get(k);
@@ -171,8 +178,15 @@ function rcMake(m) {
     if (o.isBone) by[o.name.replace(/[^A-Za-z]/g, '')] = o;
     if (!o.isMesh) return;
     const nm = rcPiece(o);
-    o.castShadow = true; o.frustumCulled = true;
-    if (RC_MUSE[S.kind]) return; // approved art: authored colours, every piece shown
+    o.castShadow = true; o.frustumCulled = false; // re-posed every frame: no bind-pose sphere is right for it (creator follow-up, Jan 1: the portrait cone culled whole torsos). RC.cap bounds the cost.
+    if (RC_MUSE[S.kind]) {
+      // approved art keeps its authored colours, except the chosen skin tone: a ratio against the race's default tone,
+      // so the default (every townsfolk and companion, and index 0 in the creator) stays exactly as authored
+      // A body whose 'hide' piece outweighs its 'skin' piece wears its skin there (Dragonborn: scaled head, arms, tail and feet),
+      // so the tone goes on both; elsewhere 'hide' is horn, hoof or trim and stays authored.
+      if ((nm === 'skin' || (nm === 'hide' && rcHideSkin(S.kind, root))) && S.skin) { const def = rcRaceSkin(S.kind); if (def) { const c = new THREE.Color(def); o.material = rcTintMat(o.material, [c.r, c.g, c.b], S.skin, nm); } }
+      return;
+    }
     if (nm === 'skin') { if (RC_SKIN[S.kind]) o.material = rcTintMat(o.material, RC_SKIN[S.kind].base, RC_SKIN[S.kind].pal[(S.h >>> 5) % RC_SKIN[S.kind].pal.length], 'skin'); else if (!RC_FIRE[S.kind] && !RC_AUTH[S.kind]) o.material = rcTintMat(o.material, RC_BASE.skin, S.skin, 'skin', RC_SKINMUL[S.kind]); }
     else if (nm === 'hair') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hair, rcHair(S), 'hair', RC_HAIRMUL); }
     else if (nm === 'hairc') { if (!RC_FIRE[S.kind]) o.material = rcTintMat(o.material, RC_BASE.hairc, rcHair(S), 'hairc', RC_HAIRMUL); o.castShadow = false; } // alpha-tested strand cards

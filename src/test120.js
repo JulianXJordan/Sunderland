@@ -8,10 +8,11 @@ const m = { _rc: { kind: 'human_m' }, hp: 10 };
 chk(!X.anUse(m), 'nothing plays clips before the library has loaded');
 X.AN.st = 2;
 chk(X.anUse(m), 'a townsperson outside a fight plays the clips');
-G.inArena = true; chk(!X.anUse(m), 'in a fight the procedural pose keeps the weapon work'); G.inArena = false;
-m.atk = 0.4; chk(!X.anUse(m), 'mid-swing keeps the procedural pose'); m.atk = 0;
-m.fol = 0.3; chk(!X.anUse(m), 'follow-through keeps it too'); m.fol = 0;
-m.dead = true; chk(!X.anUse(m), 'the dead keep it'); m.dead = false;
+// Jan 1: fighters go on the clips. A swing stays procedural only when no clip covers it (the harness loads none)
+G.inArena = true; chk(X.anUse(m), 'in a fight the clips still play (fighters on clips)'); G.inArena = false;
+m.s0 = 0.2; m.atk = 0.4; m.akind = 'melee'; chk(!X.anUse(m), 'a swing with no clip for it keeps the procedural pose'); m.atk = 0;
+m.fol = 0.3; chk(!X.anUse(m), 'its follow-through too'); m.fol = 0; m.s0 = 0;
+m.dead = true; chk(X.anUse(m), 'the dead stay on the clips (the death clip lays them down)'); m.dead = false;
 G.gfx = 0; chk(!X.anUse(m), 'Low graphics keeps the procedural pose'); G.gfx = 2;
 G.canonWorld = true; chk(!X.anUse(m), 'the canon world keeps it'); G.canonWorld = false;
 chk(!X.anUse({ hp: 10 }), 'a body without a race model is never clip-driven');

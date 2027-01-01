@@ -158,3 +158,8 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 ## Animation patch A7 (6f29a7e, Muse pass 3 Dec 31) — v118
 - Pilot library: death foot-dip repair taken (hips still in place). Variants library: 27 clips incl. `idle_v2_duergar`, which the variant assignment now prefers automatically for Duergar who draw idle_v2.
 - walk_v2 and walk_v4 still slide in game after the patch: planted foot at 138% / 144% of body speed on the Orc body and 119% / 122% on the Fey (A2 was ~95–117%); every other walk 26–71%, all runs 26–51%. Their backward foot travel per step is normal (0.5–0.8 m; own speeds 1.25 and 1.12 m/s), so the slip is not a speed mismatch — a slip above 100% means the planted foot moves faster than the body, which points to sideways or turning motion while the foot is down. Both stay out of assignment until revised.
+
+## Jan 1 — v119 (Claude)
+- A3–A6 live in game as assets/anim/{attacks,hitdeath,skills,climbing}.glb.json. Fighters swing on the A3 clips, with each clip's strike/release fraction placed on the game's hit moment; hit flinch, death/knockdown (death, death_v2, death_v3), climb_up + mantle on arena faces.
+- Creator follow-up: skin tone now a ratio tint on reworked bodies (default tone = authored look, townsfolk unchanged); RC bodies no longer frustum-culled (Portrait keeps the torso).
+- For Muse: on dragonborn_m the chest 'skin' piece also carries the sash/belt, so a non-default tone tints the sash too (visible at sk=1 red). The head/arms/tail skin sits in 'hide' (17,762 verts vs skin 3,923); the game tints 'hide' with the tone only where hide outweighs skin, so horn/hoof hide (minotaur) stays authored.
