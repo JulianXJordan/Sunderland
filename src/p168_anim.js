@@ -4,8 +4,8 @@
 // with each bone's motion carried over as a turn in world space from the library's rest pose onto that body's rest pose, so a Minotaur
 // or a Fey moves like itself rather than inheriting the human's bone rolls. Fights, attacks, the dead, Low graphics and a missing
 // library keep the procedural pose. Switching in or out blends over a quarter second.
-// walk_v2 and walk_v4 slide in game (a planted foot keeps ~95–115% of body speed on Orc and Fey bodies, against 26–55% for the other walks):
-// left out of assignment until Muse revises them
+// walk_v2 and walk_v4 slide in game (a planted foot keeps ~95–115% of body speed on Orc and Fey bodies in A2, 120–145% after the A7
+// patch, against 26–71% for the other walks): left out of assignment until revised
 const AN_SKIP = new Set(['walk_v2', 'walk_v4']);
 const AN = { st: 0, err: '', urls: ['assets/anim/library.glb.json', 'assets/anim/variants.glb.json'], src: null, clips: {}, baked: {}, spd: {}, n: 0, ms: 0 };
 function anOn() { return !G.canonWorld && (G.gfx === undefined || G.gfx >= 1) && typeof THREE.AnimationMixer === 'function'; }

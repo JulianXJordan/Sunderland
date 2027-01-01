@@ -4658,10 +4658,12 @@
           0.139,
           0.939
         ],
-        "note": "settles prone by ~1.15 s, holds still to end; no root travel"
+        "note": "settles prone by ~1.15 s, holds still to end; no root travel",
+        "patched": "2026-12-31 (A7): mid-fall foot dip repaired \u2014 worst foot penetration -0.271 m \u2192 -0.017 m; settle pose and duration unchanged"
       }
     ],
     "note": "Proof body is the delivered Human M (staging human/human_m.glb) with the same 7 clips embedded; rest pose verified identical to the delivered body (max rotation delta 0.04 deg). Claude validates the proof body against the library on receipt.",
+    "patch_a7": "2026-12-31: death clip repaired (Walker QA FIX-5) \u2014 worst foot penetration -0.271 m \u2192 -0.017 m; settle pose and duration unchanged; other six clips byte-equivalent at codec floor.",
     "attacks": {
       "library": "anim/anim_library_attacks.glb",
       "batch": "A3 attacks (pulled forward Dec 31, 2026)",
@@ -4847,6 +4849,7 @@
       "approval_date": "2026-12-31",
       "approval": "Approved by Muse at pass 3 under Julian's Dec 30, 2026 animation automation rule",
       "note": "All clips loop. Sources: CMU Motion Capture Database (free for all uses incl. commercial products; not resalable as data \u2014 these are retargeted game clips, the permitted use), authored, or parametric variants of a named base. idle_v6 is a wary raised-hands idle, NOT arms-crossed (the rig cannot reach a chest cross without elbow interpenetration). Stride speeds are estimates; clips are in place.",
+      "patch_a7": "2026-12-31: walk_v2 stance-slide repaired (residual 0.177 \u2192 0.053); walk_v4 stance-slide repaired (residual 1.978 \u2192 0.118, skate fraction 0.121 \u2192 0.000; implied speed 1.20 \u2192 1.56 m/s); idle_v2_duergar added. Other clips unchanged at codec floor.",
       "clips": [
         {
           "name": "idle_v3",
@@ -5133,6 +5136,17 @@
           ],
           "source": "parametric ex CMU 16_35",
           "style": "tired run, slumped"
+        },
+        {
+          "name": "idle_v2_duergar",
+          "loop": "loop",
+          "duration_s": 4.0,
+          "frames": 121,
+          "hips_y_m": [
+            0.935,
+            0.943
+          ],
+          "style": "race signature: hands-on-hips proportion-compensated for Duergar (Walker QA FIX-4); replaces idle_v2 for Duergar"
         }
       ]
     },

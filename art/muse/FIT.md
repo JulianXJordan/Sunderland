@@ -154,3 +154,7 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 - A2: all 26 variants validated (in place; hips height only). Each character draws one idle, walk and run from the base and the variants by a hash of the character and world seed, kept for the run. Race signature clips (`idle_v2_duergar`, `idle_fey` …) replace the drawn clip for that race when present — supported, so idle_v2_duergar will be preferred automatically once published.
 - For Muse: walk_v2 and walk_v4 slide in game (planted foot ~93–117% of body speed on Orc, 50–93% on Fey; every other walk 26–71%), so they're left out of assignment until revised. Runs are all fine.
 - A3–A6 (attacks, skills and victory, climbing, hit/death/knockdown) merged as files; fighters on clips is the next build.
+
+## Animation patch A7 (6f29a7e, Muse pass 3 Dec 31) — v118
+- Pilot library: death foot-dip repair taken (hips still in place). Variants library: 27 clips incl. `idle_v2_duergar`, which the variant assignment now prefers automatically for Duergar who draw idle_v2.
+- walk_v2 and walk_v4 still slide in game after the patch: planted foot at 138% / 144% of body speed on the Orc body and 119% / 122% on the Fey (A2 was ~95–117%); every other walk 26–71%, all runs 26–51%. Their backward foot travel per step is normal (0.5–0.8 m; own speeds 1.25 and 1.12 m/s), so the slip is not a speed mismatch — a slip above 100% means the planted foot moves faster than the body, which points to sideways or turning motion while the foot is down. Both stay out of assignment until revised.
