@@ -42,10 +42,11 @@ function weaponMesh(type, mats, glow, vr) {
       p.add('cloth', GEO.cyl8, 0, 0.55, 0, 0.08, 1.4, 0.08, wood).add('metal', GEO.cyl8, 0, -0.15, 0, 0.12, 0.08, 0.12, gold);
       wrap(0.0, 0.5, 6);
       p.add('metal', GEO.box, 0.04, 0.95, 0, 0.03, 0.55, 0.03, steel).add('metal', GEO.box, -0.04, 0.95, 0, 0.03, 0.55, 0.03, steel);
-      p.add('metal', GEO.box, 0, 1.22, 0, 0.5, 0.36, 0.34, steel).add('metal', GEO.box, 0.3, 1.22, 0, 0.1, 0.44, 0.44, gold).add('metal', GEO.box, -0.3, 1.22, 0, 0.1, 0.44, 0.44, gold)
-        .add('metal', GEO.box, 0.36, 1.22, 0, 0.03, 0.34, 0.34, '#f1f5f9').add('metal', GEO.box, -0.36, 1.22, 0, 0.03, 0.34, 0.34, '#f1f5f9')
-        .add('metal', GEO.cone4, 0, 1.55, 0, 0.2, 0.26, 0.2, steel).add('metal', GEO.cyl8, 0, 1.4, 0, 0.18, 0.06, 0.18, gold).add('metal', GEO.cyl8, 0, 1.04, 0, 0.18, 0.06, 0.18, gold);
-      p.add('metal', GEO.sph, 0, 1.22, -0.18, 0.06, 0.06, 0.03, gem).add('metal', GEO.sph, 0, 1.22, 0.18, 0.06, 0.06, 0.03, gem);
+      // head sized like a warhammer's (0.48 m across, was 0.75): the creator audit found it 2.6× a Goliath's head width
+      p.add('metal', GEO.box, 0, 1.22, 0, 0.3, 0.27, 0.27, steel).add('metal', GEO.box, 0.19, 1.22, 0, 0.08, 0.33, 0.33, gold).add('metal', GEO.box, -0.19, 1.22, 0, 0.08, 0.33, 0.33, gold)
+        .add('metal', GEO.box, 0.225, 1.22, 0, 0.03, 0.26, 0.26, '#f1f5f9').add('metal', GEO.box, -0.225, 1.22, 0, 0.03, 0.26, 0.26, '#f1f5f9')
+        .add('metal', GEO.cone4, 0, 1.5, 0, 0.15, 0.22, 0.15, steel).add('metal', GEO.cyl8, 0, 1.4, 0, 0.18, 0.06, 0.18, gold).add('metal', GEO.cyl8, 0, 1.04, 0, 0.18, 0.06, 0.18, gold);
+      p.add('metal', GEO.sph, 0, 1.22, -0.145, 0.06, 0.06, 0.03, gem).add('metal', GEO.sph, 0, 1.22, 0.18, 0.06, 0.06, 0.03, gem);
       break;
     case 'spear':
       p.add('cloth', GEO.cyl8, 0, 0.8, 0, 0.055, 2.3, 0.055, wood).add('metal', GEO.cone4, 0, -0.38, 0, 0.09, 0.2, 0.09, steel, Math.PI, 0, 0);

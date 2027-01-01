@@ -132,7 +132,9 @@ function samplePose(keys, s) {
   }
   const l = keys[keys.length - 1]; return lerpPose(l, l, 0);
 }
-function idlePose(m) { return mkKey(0, IDLEP[m.wtype || 'fists'] || {}, {}); }
+// standing idle: two-handed hafts rest with the off hand on the shaft at its lower hold (creator audit C2); attacks keep their own keys
+const IDLE_LO = { hammer: 1, spear: 1, staff: 1 };
+function idlePose(m) { const wt = m.wtype || 'fists'; return mkKey(0, IDLEP[wt] || {}, IDLE_LO[wt] ? { lo: IDLE_LO[wt] } : {}); }
 function beginWind(m, kind) { m.akind = kind; if (kind === 'melee') m.combo = ((m.combo | 0) + 1) % 6; }
 function endWind(m, kind) { m.atk = 0; m.fol = 1; m.fd = FOLD[kind] || 0.4; }
 function quickSwing(m, kind) { // for allies: windup is faked over the first part of the follow-through
