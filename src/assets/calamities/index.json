@@ -18,6 +18,22 @@
   "sun": false,
   "clouds": false,
   "celestial": false,
+  "models": {
+   "variants": {
+    "ob_colossus": "variant_colossus",
+    "ob_thornbriar": "variant_thornbriar",
+    "ob_ribcage": "variant_ribcage",
+    "roof_belltower": "variant_belltower"
+   },
+   "accents": [
+    "accent_lantern",
+    "accent_lantern_2",
+    "accent_shroud",
+    "accent_shroud_2",
+    "accent_bonepile",
+    "accent_bonepile_2"
+   ]
+  },
   "arena": {
    "obstacles": true,
    "ruins": true

@@ -16,5 +16,14 @@ chk(Math.abs(X.calxStrength(0, 0) - b) < 1e-9, 'far from the lair: the base stre
 chk(Math.abs(X.calxStrength(1000 - 40, 0) - 1) < 1e-9, 'beside the lair: full strength');
 const mid = X.calxStrength(1000 - 240, 0); chk(mid > b && mid < 1, 'between: rising (' + mid.toFixed(2) + ')');
 chk(X.calxSkyW(b) > 0.3 && X.calxSkyW(b) < 0.5 && X.calxSkyW(1) === 1 && X.calxSkyW(0) === 0, 'the painted sky shows partly at the base strength, fully at the lair');
+// the package's models: hero variants past half strength only; accents have a host for every obstacle
+const I = X.CALX.idx.hollow_oath;
+chk(I.models.variants.ob_colossus === 'variant_colossus' && I.models.variants.roof_belltower === 'variant_belltower' && I.models.accents.length === 6, 'four hero variants and six accents listed');
+X.CALX.key = 'hollow_oath'; X.CALX.st.hollow_oath = 2; X.CALX.pk.hollow_oath = { tex: {}, arena: {}, mst: 2, geo: { variant_colossus: {}, variant_colossus_lod: {} } };
+X.CALX.k = 0.45; chk(X.calxVariant('ob_colossus') === null, 'at the base strength the base piece stands');
+X.CALX.k = 0.8; const V = X.calxVariant('ob_colossus'); chk(V && V.geo && V.lod, 'past half strength the variant replaces it, with its LOD');
+chk(X.calxVariant('ob_brazier') === null, 'a piece with no variant stays');
+chk(Object.values(X.CALX_HOST).every((L) => L.every((n) => I.models.accents.includes(n))), 'every host names delivered accents');
+X.CALX.key = null; X.CALX.k = 0;
 X.applyThemeData(null);
 console.log('test124: ' + ok + ' checks');

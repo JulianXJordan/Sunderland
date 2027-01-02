@@ -108,6 +108,54 @@ function calxArena(P) {
     }
   }
 }
+// ---- the package's models: hero variants of the arena pieces (past half strength) and small accents beside them ----
+// Textures are stripped from the delivered GLBs (they carry the same atlas as the arena re-skin), so both wear the arena set's material.
+function calxModels(key, P) {
+  if (P.mst || typeof RC === 'undefined' || RC.st !== 'ready' || !RC.loader) return;
+  const I = CALX.idx[key], M = I.models || {}, files = Object.values(M.variants || {}).concat(M.accents && M.accents.length ? ['accents_' + key] : []);
+  P.mst = 1; P.geo = {}; if (!files.length) { P.mst = 2; return; }
+  let n = files.length;
+  for (const f of files) {
+    fetch('assets/calamities/' + key + '/models/' + f + '.glb.json').then((r) => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))))
+      .then((j) => { const b = atob(j.glb), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new Promise((ok, no) => RC.loader.parse(u.buffer, '', ok, no)); })
+      .then((gl) => { (gl.scene || gl.scenes[0]).traverse((o) => { if (!o.isMesh) return; const g = o.geometry; if (g.attributes.color) { g.setAttribute('amask', g.attributes.color); g.deleteAttribute('color'); } P.geo[o.name] = g; }); })
+      .catch((e) => { CALX.err = key + ' model ' + f + ': ' + (e && e.message); })
+      .then(() => { if (--n === 0) P.mst = 2; });
+  }
+}
+function calxVariant(name) {
+  const P = calxCur(); if (!P || P.mst !== 2 || CALX.k <= 0.5) return null;
+  const v = (CALX.idx[CALX.key].models || {}).variants || {}, f = v[name]; if (!f || !P.geo[f]) return null;
+  return { geo: P.geo[f], lod: P.geo[f + '_lod'] || null, tell: P.geo[f + '_tell'] || null };
+}
+// where each accent suits (Muse's host notes): obstacle → accents to stand beside it
+const CALX_HOST = {
+  ob_brazier: ['accent_lantern'], ob_obelisk: ['accent_lantern', 'accent_shroud'], ob_colossus: ['accent_lantern', 'accent_shroud_2', 'accent_bonepile_2'],
+  ob_portcullis: ['accent_lantern_2'], ob_thornbriar: ['accent_lantern_2', 'accent_bonepile'], ob_ribcage: ['accent_shroud', 'accent_bonepile'],
+  ob_pillars: ['accent_bonepile_2', 'accent_shroud_2'], ob_ballista: ['accent_bonepile_2'], ob_platform: ['accent_bonepile_2', 'accent_lantern'], ob_slabramp: ['accent_bonepile_2'],
+};
+function calxAccents(A, placed, seed) {
+  const P = calxCur(); if (!P || P.mst !== 2 || !ARN.lib.ob) return 0;
+  const have = ((CALX.idx[CALX.key].models || {}).accents || []).filter((n) => P.geo[n]); if (!have.length) return 0;
+  const mat = Object.values(ARN.lib.ob).find((q) => q && q.mat).mat, rng = new RNG(hashStr(String(seed) + '|calxacc')), R = A.r;
+  let put = 0;
+  for (const o of placed) {
+    const list = (CALX_HOST[o.n] || ['accent_bonepile_2']).filter((n) => have.includes(n)); if (!list.length) continue;
+    const C = A.colliders.filter((c) => c.arn === o.n && Math.hypot(c.x - o.x, c.z - o.z) < 9);
+    for (let i = rng.int(1, 2); i > 0; i--) {
+      const nm = rng.pick(list);
+      for (let t = 0; t < 12; t++) {
+        const c = C.length ? rng.pick(C) : { x: o.x, z: o.z, r: 1.5 }, a = rng.next() * TAU, d = c.r + rng.range(0.5, 1.3), x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d;
+        if (Math.hypot(x, z) > R - 2.5 || A.colliders.some((q) => Math.hypot(q.x - x, q.z - z) < q.r + 0.35)) continue; // on the floor, never in or on a host
+        const g = new THREE.Group(), near = new THREE.Mesh(P.geo[nm], mat), lo = P.geo[nm + '_lod'];
+        if (lo && THREE.LOD) { const L = new THREE.LOD(); L.addLevel(near, 0); L.addLevel(new THREE.Mesh(lo, mat), ARN_LOD); g.add(L); } else g.add(near);
+        g.position.set(x, A.h(x, z) - 0.02, z); g.rotation.y = Math.atan2(o.x - x, o.z - z) + rng.range(-0.5, 0.5); g.userData.calxAccent = nm; A.group.add(g); put++;
+        break;
+      }
+    }
+  }
+  return put;
+}
 function calxTick(dt) {
   const on = calxOn();
   if (on) calxIndex();
@@ -148,8 +196,18 @@ function calxTick(dt) {
     }
   }
   calxArena(P);
+  if (P) calxModels(CALX.key, P);
 }
 {
+  const am = arnModel;
+  arnModel = function (name, x, y, z, rot, s, tellMat) {
+    const V = calxVariant(name); if (!V) return am.apply(this, arguments);
+    const set = ARN_DEF[name].set, L = ARN.lib[set][name], keep = { geo: L.geo, lod: L.lod, tell: L.tell };
+    Object.assign(L, V); if (!V.tell) L.tell = keep.tell && !V.geo ? keep.tell : null; // a variant without handholds shows none of the base's
+    try { const g = am.apply(this, arguments); g.userData.calxVariant = name; return g; } finally { Object.assign(L, keep); }
+  };
+  const ao = arnObstacles;
+  arnObstacles = function (A, bk, seed) { const placed = ao.apply(this, arguments); try { A.calxAcc = calxAccents(A, placed, seed); } catch (e) { CALX.err = 'accents: ' + (e && e.message); } return placed; };
   const sm = surfMat;
   surfMat = function (bk) { const m = sm(bk); try { return calxSurfPatch(m); } catch (e) { CALX.err = 'surf: ' + (e && e.message); return m; } };
   const ts = tickSky;

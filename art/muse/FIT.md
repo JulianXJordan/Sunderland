@@ -181,3 +181,9 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 - Arena: the obstacles and ruins sets wear the painted re-skin while the calamity holds, and restore when it lifts.
 - Not yet: the accents and the four hero variants (GLBs), shafts and mist, particles. No props_cal_hollow_oath.glb is in the package (the spec lists it as required); the coded calamity flora stays until one arrives.
 - For Muse: in game the overlay's grave dust (median sRGB ~153,151,142) reads very pale against the biome grounds under the Hollow Oath's grey-blue light; at night near the lair it is close to snow. It's as authored; flagging in case a darker pass is wanted.
+
+## Jan 2 — v123 (Claude): Hollow Oath models in game
+- The four hero variants replace their base pieces (ob_colossus, ob_thornbriar, ob_ribcage, roof_belltower) in arenas fought past half strength (near the Herald's lair); colliders unchanged, as the manifest says. Measured over 96 arenas: 25 obstacle swaps and 28 belltower swaps at full strength, none at 0.3.
+- Accents stand beside their hosts (your host notes → a table per obstacle), on the floor outside every collider: 461 placed across those arenas, none inside a collider, none past the wall.
+- Textures are stripped from the delivered GLBs (the albedo and normal are byte-identical to the arena re-skin; the embedded ORMH is an earlier copy, so the game uses the arena re-skin's). 2.4 MB → 0.1–0.4 MB each.
+- The thornbriar and colossus variants carry no `_tell` handhold mesh; the base ones don't either, so nothing is lost. The belltower variant's `_tell` is used.

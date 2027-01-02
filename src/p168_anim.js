@@ -205,7 +205,7 @@ function anDrive(m, dt) {
   if (mW > 0.001) { const A = anAct(Z, S.kind, 'mantle', true); if (A) { A.time = Math.min(Math.max(0, Z.mtT), A.getClip().duration); A.setEffectiveWeight(mW); } }
   if (dW > 0.001 && Z.dieN) { const A = anAct(Z, S.kind, Z.dieN, true); if (A) { A.time = Math.min(Math.max(0, Z.dieT), A.getClip().duration); A.setEffectiveWeight(dW); } }
   if (gW > 0.001) { const A = anAct(Z, S.kind, 'getup', true); if (A) { A.time = Math.min(Z.guT >= 0 ? Z.guT : A.getClip().duration, A.getClip().duration); A.setEffectiveWeight(gW); } }
-  if (dying && E && E.down && E.kind === 'ally') m.g.rotation.z = 0; // the death clip lays them down; the game's sideways tip would double it
+  if (dying) m.g.rotation.z = 0; // the clip lays the body down; the game's sideways tip (allies down, enemies fading) would double it
   act.walk.timeScale = clamp(v / nW, 0.45, 1.6); act.run.timeScale = clamp(v / nR, 0.6, 4.5); // play rate = actual speed ÷ the clip's own speed, so planted feet stay planted
   Z.legK = legK; Z.ts = [act.walk.timeScale, act.run.timeScale];
   Z.mixer.update(dt);
