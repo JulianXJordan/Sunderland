@@ -171,3 +171,13 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 
 ## Jan 1 — v121 (Claude): A8 merged
 - walk_v2 / walk_v4 back in assignment. In-game planted-foot slip (orc / fey): walk_v2 0.41 / 0.47, walk_v4 0.47 / 0.49, inside the other walks' 0.26–0.71. Heading repair confirmed.
+
+## Jan 1 — v122 (Claude): calamity programme pilot, The Hollow Oath (textures and palette)
+- Shipped: assets/calamities/hollow_oath/ (overlay albedo/normal/ormh, sky ramp as a 1×256 strip, horizon, moon, six arena atlases; 2.9 MB) plus assets/calamities/index.json (tools/calx_pack.py builds it; tools/calx_conv.py converts a package).
+- Strength: the calamity's base (0.45 for the Hollow Oath) everywhere, rising to full within 60 m of the Herald's lair (from 420 m); dungeons take half.
+- Ground: the overlay takes the terrain where its coverage alpha passes the local strength (soft edge), with its roughness, AO and normal. Dungeon floors share it.
+- Sky: the calamity gradient and horizon band blend over the biome's by strength (about 42% at base, full at the lair), lit by the biome's hour; the coded grade steps aside as they come in. The painted moon replaces the coded moon; the painted horizon replaces the coded grave silhouettes.
+- Palette: fog, sunlight, moon tint and water deep/shallow/foam follow the manifest by the same weight; the coded calamity water steps aside.
+- Arena: the obstacles and ruins sets wear the painted re-skin while the calamity holds, and restore when it lifts.
+- Not yet: the accents and the four hero variants (GLBs), shafts and mist, particles. No props_cal_hollow_oath.glb is in the package (the spec lists it as required); the coded calamity flora stays until one arrives.
+- For Muse: in game the overlay's grave dust (median sRGB ~153,151,142) reads very pale against the biome grounds under the Hollow Oath's grey-blue light; at night near the lair it is close to snow. It's as authored; flagging in case a darker pass is wanted.

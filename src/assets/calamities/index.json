@@ -1,0 +1,26 @@
+{
+ "hollow_oath": {
+  "name": "The Hollow Oath",
+  "el": "shadow",
+  "pal": {
+   "fog": "#939da1",
+   "sun": "#bfc9cc",
+   "moon": "#c0d8e7",
+   "water_deep": "#232a30",
+   "water_shallow": "#6d7a80",
+   "water_foam": "#c4cdc9"
+  },
+  "tile": 4,
+  "overlay": true,
+  "ramp": true,
+  "horizon": true,
+  "moon": true,
+  "sun": false,
+  "clouds": false,
+  "celestial": false,
+  "arena": {
+   "obstacles": true,
+   "ruins": true
+  }
+ }
+}

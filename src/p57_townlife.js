@@ -112,7 +112,7 @@ function tickWalkers(b, dt, P) {
   updateExplore = function (dt) {
     // standing townsfolk are animated first, before the cutscene gate, so during a film they still enter the race-body
     // candidacy (a body attaches only to a model animated that frame); in a cut, the camera stands in for the hero
-    const P = G.P, cut = !!G.cut, at = cut && G.camera ? G.camera.getWorldPosition(new THREE.Vector3()) : P.pos;
+    const P = G.P, cut = !!G.cut, at = cut && G.camera ? (G.camera.getWorldPosition ? G.camera.getWorldPosition(new THREE.Vector3()) : G.camera.position) : P.pos;
     if (!G.sail) for (const [, b] of TOWNS) {
       const near = Math.min(Math.hypot(P.pos.x - b.t.x, P.pos.z - b.t.z), Math.hypot(at.x - b.t.x, at.z - b.t.z)); if (near > (b.city ? 170 : 110)) continue;
       if (b.riseT !== undefined && b.riseT < 2.4) continue;
