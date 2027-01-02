@@ -23,7 +23,7 @@ const drv = require('/tmp/pt/drv.js');
     for (const f of G.followers) out[f.m._rc ? f.m._rc.kind : '?'] = { slip: [], w: [], hov: [] };
     const fp = {}, gp0 = {};
     for (let i = 0; i < secs * 30; i++) {
-      G.time += dt; G.P.pos.x += speed * dt; G.P.yaw = -Math.PI / 2;
+      G.time += dt; if (typeof AN !== "undefined") AN.frame++; G.P.pos.x += speed * dt; G.P.yaw = -Math.PI / 2;
       updateFollowers(dt); try { rcSelect(); } catch (e) {}
       for (const f of G.followers) {
         const m = f.m, S = m._rc; if (!S || !S.inst || !S.inst.an || !S.inst.an.on) continue;

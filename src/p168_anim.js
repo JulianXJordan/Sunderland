@@ -4,9 +4,8 @@
 // with each bone's motion carried over as a turn in world space from the library's rest pose onto that body's rest pose, so a Minotaur
 // or a Fey moves like itself rather than inheriting the human's bone rolls. Fights, attacks, the dead, Low graphics and a missing
 // library keep the procedural pose. Switching in or out blends over a quarter second.
-// walk_v2 and walk_v4 slide in game (a planted foot keeps ~95–115% of body speed on Orc and Fey bodies in A2, 120–145% after the A7
-// patch, against 26–71% for the other walks): left out of assignment until revised
-const AN_SKIP = new Set(['walk_v2', 'walk_v4']);
+// walk_v2 and walk_v4 were left out while they slid; A8 (Jan 1) reversed them (they travelled backward) and they now plant like the rest
+const AN_SKIP = new Set([]);
 const AN_STRIKE = {"attack_sword": 0.476, "attack_sword_v2": 0.476, "attack_sword_heavy": 0.515, "attack_axe": 0.478, "attack_axe_heavy": 0.515, "attack_hammer": 0.458, "attack_hammer_heavy": 0.514, "attack_dagger": 0.333, "attack_dagger_v2": 0.471, "attack_fists": 0.5, "attack_fists_v2": 0.65, "attack_fists_heavy": 0.517, "attack_bow": 0.556, "attack_staff": 0.478, "cast_staff": 0.567, "attack_flask": 0.5, "cast_flask": 0.567, "skill": 0.611, "skill_v2": 0.515, "skill_buff": 0.571, "skill_dash_cast": 0.37};
 const AN = { gq: {}, frame: 0, st: 0, err: '', urls: ['assets/anim/library.glb.json', 'assets/anim/variants.glb.json', 'assets/anim/attacks.glb.json', 'assets/anim/hitdeath.glb.json', 'assets/anim/skills.glb.json', 'assets/anim/climbing.glb.json'], src: null, clips: {}, baked: {}, spd: {}, n: 0, ms: 0 };
 function anOn() { return !G.canonWorld && (G.gfx === undefined || G.gfx >= 1) && typeof THREE.AnimationMixer === 'function'; }

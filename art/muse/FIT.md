@@ -168,3 +168,6 @@ Batch 5 closer (muse-assets 6b68797 … 4dcfa67, Dec 26): felinari, kobold, mino
 - Reproduced: a companion downed mid-swing before her grip for that weapon was taken ran the swing procedurally, so the clips were off when she fell, and the fall branch never ran (mixer frozen standing).
 - Fixed: a fallen body is always driven on the clips (outside the swing gate); the swing state is cleared on the fall. Revivable falls play `knockdown`, real deaths a death variant; a revive plays `getup` from the prone pose, on the clips to the end. A grip taken by one body of a kind now serves every body of that kind.
 - Probe (tools/playtest/down_probe.js), Walker's case: knockdown head 2.3 → 0.4–0.5 m within 0.5 s, held; get-up back to standing height in ~0.9 s.
+
+## Jan 1 — v121 (Claude): A8 merged
+- walk_v2 / walk_v4 back in assignment. In-game planted-foot slip (orc / fey): walk_v2 0.41 / 0.47, walk_v4 0.47 / 0.49, inside the other walks' 0.26–0.71. Heading repair confirmed.
